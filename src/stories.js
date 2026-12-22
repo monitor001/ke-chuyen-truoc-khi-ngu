@@ -1,4 +1,4 @@
-// 30 câu chuyện trước khi ngủ dịu dàng cho trẻ mầm non (2–6 tuổi) + trình vẽ minh họa SVG ban đêm
+// 45 câu chuyện trước khi ngủ dịu dàng cho trẻ mầm non (2–6 tuổi) thuộc 7 thể loại + trình vẽ minh họa SVG ban đêm
 
 export const BEDTIME_STORIES = [
   {
@@ -661,6 +661,341 @@ export const BEDTIME_STORIES = [
     goodnight: 'Cả bầu trời đã yên giấc rồi, chúc bé yêu ngủ thật sâu và ngon giấc nhé! 🌕⭐',
     sceneType: 'full-moon-stars',
   },
+  // ===== THỂ LOẠI MỚI 5: CỔ TÍCH VIỆT NAM (dịu nhẹ cho mầm non) =====
+  {
+    id: 'chu-cuoi-ngoi-goc-cay-da',
+    title: 'Chú Cuội Ngồi Gốc Cây Đa',
+    subtitle: 'Ánh trăng rằm quê hương tỏa sáng êm đềm',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#0f172a', '#1e3a5f', '#fef08a'],
+    emoji: '🏮',
+    summary: 'Trên cung trăng sáng tỏ, chú Cuội ngồi tựa lưng dưới tán cây đa mát rượi, thổi sáo tre thật êm ru các bạn nhỏ ngủ ngon.',
+    pages: [
+      'Đêm rằm sáng trong, vầng trăng tròn vành vạnh treo lơ lửng trên bầu trời như chiếc đèn lồng vàng thật to.',
+      'Nhìn kỹ vào mặt trăng, bé sẽ thấy bóng dáng một cây đa cổ thụ tán rộng xanh mướt và chú Cuội hiền lành ngồi bên gốc cây.',
+      'Chú Cuội mang chiếc sáo tre nhỏ lên môi, thổi một khúc nhạc đồng quê thật chậm rãi và ngọt ngào.',
+      'Tiếng sáo theo ánh trăng vàng rơi nhẹ xuống từng mái nhà, qua hàng tre xanh, lướt êm vào khung cửa sổ phòng bé.',
+      'Chị Hằng và chú Cuội khẽ vẫy tay chúc các bạn nhỏ dưới mặt đất một đêm thật bình yên và giấc mơ ngọt lịm.'
+    ],
+    whisper: 'Tối nay trăng tròn sáng đẹp lắm, con có muốn vẫy tay chào chú Cuội trước khi ngủ không?',
+    goodnight: 'Chúc bé ngủ thật ngon dưới ánh trăng rằm dịu hiền của quê hương nhé! 🏮🌕',
+    sceneType: 'cuoi-banyan',
+  },
+  {
+    id: 'co-tam-va-chu-ca-bong-nho',
+    title: 'Cô Tấm Và Chú Cá Bống Nhỏ',
+    subtitle: 'Tấm lòng dịu dàng làm nên tình bạn ngọt ngào',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#082f49', '#164e63', '#fde68a'],
+    emoji: '🐠',
+    summary: 'Mỗi chiều cô Tấm dịu dàng mang những hạt cơm trắng ra giếng nhỏ gọi chú cá Bống lên trò chuyện thật vui.',
+    pages: [
+      'Ngày xưa ở một ngôi làng yên bình có cô Tấm rất hiền lành, lúc nào cũng nói năng nhỏ nhẹ và thương yêu mọi loài vật.',
+      'Trong chiếc giếng nước trong vắt sau vườn có một chú cá Bống nhỏ xíu, vảy óng ánh như hạt cườm bạc.',
+      'Mỗi chiều sau khi làm xong việc nhà, cô Tấm lại ra bên thành giếng gọi khẽ bằng giọng thật êm: "Bống bống bang bang, lên ăn cơm vàng cơm bạc nhà ta!"',
+      'Nghe tiếng gọi thân quen, chú cá Bống liền ngoi lên mặt nước, vẫy đuôi tròn xoe vui mừng đón từng hạt cơm thơm.',
+      'Khi mặt trời lặn xuống, cá Bống chúc cô Tấm ngủ ngon rồi bơi xuống đáy giếng mát lành khép mắt nghỉ ngơi.'
+    ],
+    whisper: 'Khi nói chuyện thật dịu dàng với mọi người và thú cưng, con thấy vui lắm đúng không?',
+    goodnight: 'Chúc bé yêu có trái tim dịu dàng như cô Tấm và ngủ thật ngoan nhé! 🐠💛',
+    sceneType: 'bongs-well',
+  },
+  {
+    id: 'cay-khe-ngot-va-chim-phuong-hoang',
+    title: 'Cây Khế Ngọt Và Chim Hiền',
+    subtitle: 'Lòng tốt bụng mang lại những điều ấm áp',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#14281d', '#1e3a2f', '#fde047'],
+    emoji: '⭐',
+    summary: 'Người em tốt bụng chăm sóc cây khế trĩu quả vàng ươm và vui vẻ chia sẻ cùng chú chim lớn đến thăm vườn.',
+    pages: [
+      'Bên mái nhà tranh nhỏ có một cây khế cao lớn, mùa nào cũng nở hoa tím dịu rồi kết đầy những quả khế vàng hình ngôi sao.',
+      'Người em trai hiền lành ngày ngày tưới nước, bắt sâu cho cây nên quả khế nào cũng mọng nước và ngọt lịm.',
+      'Một buổi chiều đẹp trời, có chú chim lớn lông ngũ sắc bay đến đậu trên cành khế thưởng thức những quả chín thơm.',
+      'Người em không hề xua đuổi mà còn mỉm cười mời chim ăn thật no. Chú chim cảm động hứa sẽ luôn mang niềm vui đến cho khu vườn nhỏ.',
+      'Đêm xuống, tán lá khế xào xạc trong gió mát, những quả khế vàng đung đưa như hàng chục ngôi sao nhỏ ru cả ngôi nhà ngủ say.'
+    ],
+    whisper: 'Con có biết quả khế khi cắt ngang có hình giống ngôi sao nhỏ trên trời không?',
+    goodnight: 'Chúc bé ngủ thật ngọt lành dưới bầu trời đầy sao vàng nhé! ⭐🌿',
+    sceneType: 'starfruit-tree',
+  },
+  {
+    id: 'tho-ngoc-gia-huong-hoa-cuc',
+    title: 'Thỏ Ngọc Giã Hương Hoa Cúc',
+    subtitle: 'Làn hương thanh mát từ cung trăng gửi xuống bé',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#3b0764', '#fef08a'],
+    emoji: '🐇',
+    summary: 'Bạn Thỏ Ngọc trắng muốt trên cung trăng khẽ giã những cánh hoa cúc vàng để gửi làn hương dịu nhẹ ru các bạn nhỏ.',
+    pages: [
+      'Trên cung trăng êm ả có một bạn Thỏ Ngọc bộ lông trắng muốt như bông gòn và đôi tai dài thật mềm.',
+      'Mỗi tối khi trời vừa mát dịu, Thỏ Ngọc lại hái những cánh hoa cúc vàng tươi đặt vào chiếc cối ngọc nhỏ xinh.',
+      'Thỏ Ngọc cầm chày gỗ nhỏ giã thật đều và nhẹ: "Cốc... cốc... thơm êm... cốc... cốc... ngủ ngoan..."',
+      'Làn hương hoa cúc thanh mát bay theo ánh trăng xuống từng căn phòng nhỏ, giúp các bạn bé thả lỏng đôi vai và thấy dễ chịu vô cùng.',
+      'Xong việc, Thỏ Ngọc dựa lưng vào chiếc cối ngọc, cuộn tròn đôi chân nhỏ và nhắm mắt ngủ thật ngon.'
+    ],
+    whisper: 'Con hít thử một hơi thật nhẹ nào, có thấy phòng ngủ tối nay thật dễ chịu không?',
+    goodnight: 'Chúc bé ngủ thật ngon và êm ái như bạn Thỏ Ngọc trên cung trăng nhé! 🐇🌙',
+    sceneType: 'jade-rabbit',
+  },
+  {
+    id: 'hat-gao-trang-ben-dam-sen',
+    title: 'Hạt Gạo Trắng Bên Đầm Sen',
+    subtitle: 'Biết ơn cánh đồng quê nuôi bé lớn khôn mỗi ngày',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#132a13', '#1e3a2f', '#fde68a'],
+    emoji: '🌾',
+    summary: 'Cánh đồng lúa chín vàng rì rào trong gió đêm, kể cho bé nghe hành trình hạt gạo trắng thơm đến bữa cơm ấm áp của gia đình.',
+    pages: [
+      'Ngoài rìa làng yên bình có một cánh đồng lúa chín vàng ươm, tỏa mùi thơm dịu dàng mỗi khi gió chiều thổi qua.',
+      'Từng bông lúa trĩu hạt cúi đầu nhẹ nhàng như đang mỉm cười chào ông Trăng vừa nhô lên sau lũy tre xanh.',
+      'Nhờ có nắng ấm, mưa mát và bàn tay chăm chỉ của các bác nông dân, những hạt gạo trắng ngần mới tròn đầy và thơm ngọt đến thế.',
+      'Mỗi tối ăn bát cơm dẻo thơm mẹ nấu, bé thấy cái bụng thật no ấm và cơ thể lớn thêm từng chút một.',
+      'Đêm đã khuya, cánh đồng lúa ngừng xào xạc, cả đồng quê bình yên chìm vào giấc ngủ dịu mát đến tận sáng mai.'
+    ],
+    whisper: 'Tối nay bữa cơm của con có món gì ngon nhất nào?',
+    goodnight: 'Cái bụng no ấm rồi, chúc bé yêu ngủ thật sâu để mau lớn nhé! 🌾💛',
+    sceneType: 'rice-field',
+  },
+
+  // ===== THỂ LOẠI MỚI 6: NỀ NẾP & TỰ LẬP =====
+  {
+    id: 'gau-nho-danh-rang-xinh-truoc-ngu',
+    title: 'Gấu Nhỏ Đánh Răng Xinh Trước Khi Ngủ',
+    subtitle: 'Hàm răng trắng sáng thơm mùi dâu ngọt ngào',
+    category: 'routine',
+    categoryLabel: 'Nề nếp & Tự lập',
+    age: '2–5 tuổi',
+    duration: '3 phút',
+    palette: ['#0f172a', '#1e3a5f', '#bae6fd'],
+    emoji: '🪥',
+    summary: 'Trước khi lên giường, Gấu Nhỏ tự lấy bàn chải màu xanh chải sạch từng chiếc răng xinh để nụ cười thơm tho suốt đêm.',
+    pages: [
+      'Ăn tối và chơi xong, Gấu Nhỏ nhớ ngay đến người bạn quen thuộc trong phòng tắm: chiếc bàn chải đánh răng màu xanh da trời.',
+      'Gấu Nhỏ bóp một hạt kem nhỏ xíu thơm mùi dâu tây lên bàn chải rồi đứng trước chiếc gương tròn.',
+      'Chú chải nhẹ nhàng theo vòng tròn nhỏ: "Chải mặt ngoài... chải mặt trong... sạch từng chiếc răng xinh!"',
+      'Súc miệng bằng nước mát xong, Gấu Nhỏ cười toe toét trong gương. Hàm răng trắng bong và hơi thở thơm mát làm chú thích mê.',
+      'Răng sạch sẽ rồi, Gấu Nhỏ trèo lên giường kéo chăn ấm, mỉm cười thật tươi rồi khép mắt ngủ ngon.'
+    ],
+    whisper: 'Tối nay bạn răng xinh của con đã được chải sạch thơm tho chưa nào?',
+    goodnight: 'Hàm răng sạch bong rồi, chúc bé yêu ngủ ngon với nụ cười thật xinh! 🪥✨',
+    sceneType: 'bear-brush',
+  },
+  {
+    id: 'be-may-tam-nuoc-am-thom-tho',
+    title: 'Bé Mây Tắm Nước Ấm Thơm Tho',
+    subtitle: 'Làn nước ấm áp xua tan mệt mỏi cả ngày dài',
+    category: 'routine',
+    categoryLabel: 'Nề nếp & Tự lập',
+    age: '2–5 tuổi',
+    duration: '3 phút',
+    palette: ['#0c2d48', '#164e63', '#fde68a'],
+    emoji: '🛁',
+    summary: 'Sau một ngày chạy nhảy ngoài sân, bé Mây được tắm nước ấm thơm mùi hoa bưởi và mặc bộ đồ ngủ bông mềm mại.',
+    pages: [
+      'Cả ngày hôm nay bé Mây đã chạy nhảy và chơi đùa rất vui nên chiếc áo thấm đầy mồ hôi.',
+      'Buổi chiều tối, mẹ pha một chậu nước ấm vừa đủ, thả thêm chú vịt cao su màu vàng nổi bồng bềnh trên mặt nước.',
+      'Làn nước ấm áp và bọt xà phòng thơm dịu nhẹ lướt qua đôi vai nhỏ, làm mọi mệt mỏi của cả ngày tan biến hết.',
+      'Tắm xong, mẹ lau khô cho bé bằng chiếc khăn bông to mềm rồi mặc cho bé bộ đồ ngủ dài tay in hình ngôi sao.',
+      'Người vừa sạch sẽ vừa thơm mùi sữa tắm dịu nhẹ, bé Mây nằm lên giường thấy dễ chịu vô cùng và ngủ thật sâu.'
+    ],
+    whisper: 'Mặc bộ đồ ngủ mềm mại và sạch thơm làm con thấy dễ chịu lắm đúng không?',
+    goodnight: 'Chúc bé yêu thơm tho ngủ một giấc thật êm đềm đến sáng mai nhé! 🛁💛',
+    sceneType: 'warm-bath',
+  },
+  {
+    id: 'cun-con-cat-doi-dep-xinh',
+    title: 'Cún Con Xếp Đôi Dép Xinh Ngay Ngắn',
+    subtitle: 'Đôi dép nhỏ cũng cần về đúng kệ nghỉ ngơi',
+    category: 'routine',
+    categoryLabel: 'Nề nếp & Tự lập',
+    age: '2–5 tuổi',
+    duration: '3 phút',
+    palette: ['#1e293b', '#334155', '#fed7aa'],
+    emoji: '👟',
+    summary: 'Về đến nhà, chú Cún Con tự cởi đôi dép màu đỏ xếp thẳng hàng lên kệ rồi chúc đôi dép ngủ ngon.',
+    pages: [
+      'Cả ngày hôm nay, đôi dép màu đỏ đã cùng chú Cún Con bước đi khắp sân chơi, công viên và lớp học mầm non.',
+      'Khi trở về ngôi nhà ấm áp, Cún Con dừng lại ở bậc cửa, tự tay cởi từng chiếc dép ra thật khéo léo.',
+      'Cún Con đặt chiếc dép trái đứng cạnh chiếc dép phải thật ngay ngắn trên chiếc kệ gỗ nhỏ góc cửa.',
+      'Chú khẽ vỗ nhẹ lên mũi dép và nói: "Cảm ơn đôi dép đã đi cùng mình cả ngày nhé, tối nay bạn cũng nghỉ ngơi thật ngoan nha!"',
+      'Nhìn hàng dép gọn gàng thẳng tắp, Cún Con thấy lòng thật vui rồi vui vẻ vào phòng chuẩn bị đi ngủ.'
+    ],
+    whisper: 'Khi tự mình xếp dép gọn gàng, con thấy mình lớn và khéo léo lắm đúng không?',
+    goodnight: 'Đôi dép đã nghỉ ngơi rồi, chúc đôi chân nhỏ của bé cũng ngủ thật ngon nhé! 👟🌙',
+    sceneType: 'neat-shoes',
+  },
+  {
+    id: 'tho-nho-uong-ly-sua-am',
+    title: 'Thỏ Nhỏ Uống Ly Sữa Ấm',
+    subtitle: 'Vị sữa ngọt lành sưởi ấm cái bụng tròn trước giờ ngủ',
+    category: 'routine',
+    categoryLabel: 'Nề nếp & Tự lập',
+    age: '2–5 tuổi',
+    duration: '3 phút',
+    palette: ['#2c1a2d', '#4c1d95', '#fef3c7'],
+    emoji: '🥛',
+    summary: 'Trước giờ đọc truyện, Thỏ Nhỏ cầm hai tay uống từng ngụm sữa ấm thơm lừng, lau miệng sạch sẽ rồi sẵn sàng lên giường.',
+    pages: [
+      'Buổi tối trước giờ kể chuyện, mẹ Thỏ rót một ly sữa trắng thơm lừng, ấm vừa đủ để sưởi ấm đôi bàn tay nhỏ.',
+      'Thỏ Nhỏ cầm ly sữa bằng cả hai tay thật cẩn thận, uống từng ngụm nhỏ chậm rãi.',
+      'Dòng sữa ấm ngọt lành chảy xuống làm chiếc bụng tròn của Thỏ Nhỏ thấy êm dịu và dễ chịu lạ thường.',
+      'Uống xong, Thỏ Nhỏ dùng chiếc khăn mềm lau nhẹ bộ ria sữa trắng quanh miệng rồi súc miệng nước lọc sạch sẽ.',
+      'Cái bụng vừa ấm vừa ngoan, Thỏ Nhỏ cuộn mình vào chăn bông và chìm vào giấc ngủ thật nhanh.'
+    ],
+    whisper: 'Con thích cảm giác ấm áp trong bụng sau khi ăn tối và uống sữa ấm không?',
+    goodnight: 'Chúc bé yêu ngủ thật say để lớn nhanh và khỏe mạnh mỗi ngày nhé! 🥛⭐',
+    sceneType: 'warm-milk',
+  },
+  {
+    id: 'ban-tay-sach-cua-be-soc',
+    title: 'Đôi Bàn Tay Sạch Của Bé Sóc',
+    subtitle: 'Rửa tay rửa chân mát lành trước khi bước lên giường',
+    category: 'routine',
+    categoryLabel: 'Nề nếp & Tự lập',
+    age: '2–5 tuổi',
+    duration: '3 phút',
+    palette: ['#0f2933', '#1e3a5f', '#a5f3fc'],
+    emoji: '🧼',
+    summary: 'Bé Sóc rửa sạch đôi tay nhỏ và đôi chân xinh dưới vòi nước mát, lau khô thật kỹ rồi mới bước lên chiếc đệm trắng.',
+    pages: [
+      'Trước khi trèo lên chiếc giường trải ga trắng tinh, bé Sóc luôn nhớ một bí quyết nhỏ để ngủ thật ngon.',
+      'Đó là rửa đôi bàn tay nhỏ và đôi bàn chân xinh bằng nước ấm cùng một chút xà phòng thơm dịu.',
+      'Những quả bong bóng xà phòng trong suốt nhảy múa trên từng đầu ngón tay, cuốn trôi hết bụi bẩn của cả ngày vui chơi.',
+      'Bé Sóc lau khô tay chân bằng chiếc khăn bông mềm mịn. Đôi chân sạch mát chạm vào chiếc chăn mềm thích ơi là thích!',
+      'Nằm trên chiếc giường thơm sạch, bé Sóc khẽ mỉm cười, khép mắt lại và ngủ một giấc thật yên bình.'
+    ],
+    whisper: 'Đôi bàn tay và bàn chân sạch sẽ giúp con ngủ ngon hơn hẳn đấy!',
+    goodnight: 'Chúc đôi tay nhỏ và đôi chân xinh của bé ngủ thật ngoan nhé! 🧼🌙',
+    sceneType: 'clean-hands',
+  },
+
+  // ===== THỂ LOẠI MỚI 7: CẢM XÚC & TÌNH BẠN =====
+  {
+    id: 'con-gian-nho-tan-nhu-dam-may',
+    title: 'Cơn Giận Nhỏ Tan Như Đám Mây',
+    subtitle: 'Hít thở thật chậm để trái tim trở lại dịu êm',
+    category: 'feelings',
+    categoryLabel: 'Cảm xúc & Tình bạn',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#312e81', '#93c5fd'],
+    emoji: '🌬️',
+    summary: 'Ban ngày chú Hổ Con hơi bực khi tháp gỗ bị đổ, nhờ học cách hít thở sâu mà cơn giận tan biến nhẹ như đám mây.',
+    pages: [
+      'Buổi chiều nay khi đang xếp tháp gỗ cao thật cao, bỗng một khối gỗ trượt xuống làm tháp đổ lăn lóc. Hổ Con thấy hai má nóng bừng lên.',
+      'Mẹ Hổ nhẹ nhàng ngồi xuống bên cạnh, ôm lấy Hổ Con và bảo: "Mẹ biết con đang hơi bực một chút. Mình cùng thổi đám mây nóng đi nhé!"',
+      'Hổ Con nghe lời mẹ, hít vào một hơi thật sâu như đang ngửi bông hoa thơm, rồi thổi ra thật chậm như đang thổi chiếc chong chóng.',
+      'Hít vào một... thở ra thật chậm... Chỉ sau ba nhịp thở, đám mây nóng trong lòng Hổ Con tan biến đâu mất, nhường chỗ cho cảm giác thật nhẹ nhàng.',
+      'Tối nay trước khi đi ngủ, Hổ Con mỉm cười nhớ lại bí quyết hít thở êm dịu ấy rồi chìm vào giấc ngủ bình an.'
+    ],
+    whisper: 'Mình cùng thử hít vào như ngửi hoa và thở ra thật chậm một lần trước khi ngủ nhé!',
+    goodnight: 'Trái tim con thật bình yên rồi, chúc bé ngủ thật sâu và ngon giấc nhé! 🌬️💙',
+    sceneType: 'calm-breath',
+  },
+  {
+    id: 'loi-xin-loi-diu-dang-cua-meo-con',
+    title: 'Lời Xin Lỗi Dịu Dàng Của Mèo Con',
+    subtitle: 'Làm hòa với bạn giúp lòng nhẹ tênh và vui vẻ',
+    category: 'feelings',
+    categoryLabel: 'Cảm xúc & Tình bạn',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#2e1065', '#4c1d95', '#fbcfe8'],
+    emoji: '💗',
+    summary: 'Mèo Con lỡ làm rơi chiếc bút màu của Thỏ Trắng, chú dũng cảm nói lời xin lỗi dịu dàng và hai bạn lại vui vẻ bên nhau.',
+    pages: [
+      'Ở lớp mầm non chiều nay, lúc chạy hơi vội, Mèo Con lỡ chạm tay làm rơi hộp bút màu của bạn Thỏ Trắng xuống sàn.',
+      'Mèo Con hơi ngượng một chút, nhưng chú nhớ lời cô dạy: khi lỡ làm sai, mình chỉ cần nhặt lên và nói lời xin lỗi chân thành.',
+      'Mèo Con cúi xuống nhặt từng cây bút màu xếp ngay ngắn lại vào hộp rồi đưa bằng hai tay: "Mình xin lỗi Thỏ Trắng nhé, mình không cố ý đâu!"',
+      'Thỏ Trắng mỉm cười thật hiền: "Không sao đâu Mèo Con ơi, chúng mình cùng vẽ tiếp nhé!" Cả hai bạn lại vui vẻ cười khúc khích.',
+      'Tối nay nằm trên giường, Mèo Con thấy lòng thật nhẹ nhàng và ấm áp vì đã biết nói lời hay với bạn.'
+    ],
+    whisper: 'Khi biết nói lời xin lỗi và làm hòa, trái tim mình thấy nhẹ nhàng lắm đúng không con?',
+    goodnight: 'Chúc bé yêu luôn dịu dàng, dũng cảm và ngủ thật ngon nhé! 💗🌙',
+    sceneType: 'sorry-friends',
+  },
+  {
+    id: 'cai-om-am-ap-khi-ban-buon',
+    title: 'Cái Ôm Ấm Áp Của Bạn Gấu Bông',
+    subtitle: 'Một cái ôm nhẹ nhàng có sức mạnh kỳ diệu',
+    category: 'feelings',
+    categoryLabel: 'Cảm xúc & Tình bạn',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#3b1d2e', '#581c45', '#fde68a'],
+    emoji: '🤗',
+    summary: 'Thấy bạn Sóc Nhỏ hơi buồn vì nhớ mẹ lúc mới đi học, Gấu Bông đến ngồi cạnh và tặng một cái ôm thật ấm áp.',
+    pages: [
+      'Hôm nay là ngày đầu tiên bạn Sóc Nhỏ đến lớp mầm non. Ngồi ở góc đồ chơi, Sóc Nhỏ hơi rưng rưng vì nhớ mẹ.',
+      'Thấy vậy, Gấu Bông đi thật khẽ tới ngồi xuống ngay bên cạnh bạn Sóc, không nói gì ồn ào cả.',
+      'Gấu Bông nhẹ nhàng dang hai cánh tay bông mềm ra ôm lấy bạn Sóc một cái thật ấm áp rồi thì thầm: "Chiều nay mẹ sẽ đến đón bạn ngay thôi, mình chơi cùng bạn nhé!"',
+      'Cái ôm ấm áp làm bạn Sóc mỉm cười ngay lập tức. Hai bạn cùng xếp những khối gỗ màu sắc thật vui cho đến giờ ba mẹ đón về.',
+      'Tối nay, cả Sóc Nhỏ và Gấu Bông đều nằm trong chăn ấm, nhớ về tình bạn ngọt ngào rồi ngủ thật say.'
+    ],
+    whisper: 'Trước khi nhắm mắt, con muốn tặng ba mẹ một cái ôm thật ấm giống bạn Gấu Bông không?',
+    goodnight: 'Một cái ôm ấm áp thay cho ngàn lời yêu thương. Chúc bé ngủ ngon! 🤗💛',
+    sceneType: 'warm-hug',
+  },
+  {
+    id: 'trai-tim-chia-se-cua-huou-cao-co',
+    title: 'Hươu Cao Cổ Chia Sẻ Lá Non',
+    subtitle: 'Chia sẻ điều tốt đẹp làm khu rừng thêm vui',
+    category: 'feelings',
+    categoryLabel: 'Cảm xúc & Tình bạn',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#14281d', '#1e3a2f', '#fde047'],
+    emoji: '🦒',
+    summary: 'Hươu Cao Cổ có chiếc cổ dài với tới những chồi lá non trên cao và luôn vui vẻ chia xuống cho bạn Thỏ và bạn Rùa.',
+    pages: [
+      'Trong khu rừng xanh mát có bạn Hươu Cao Cổ với chiếc cổ dài thật dài, có thể chạm tới cả những tán lá cao nhất.',
+      'Dưới gốc cây, bạn Thỏ Nhỏ và bạn Rùa Con chỉ đứng tới ngang cỏ nên không thể với lên những chồi lá non mềm trên cành cao.',
+      'Hươu Cao Cổ mỉm cười hiền hậu, vươn cổ hái những chiếc lá non xanh mướt nhất rồi cúi thấp đầu xuống tặng cho hai người bạn nhỏ.',
+      'Cả ba bạn cùng ngồi quây quần dưới bóng cây thưởng thức bữa chiều ngọt lành, tiếng cười vang nhẹ khắp bãi cỏ.',
+      'Khi màn đêm buông xuống, Hươu Cao Cổ gập chân nằm êm dưới gốc cây, trái tim ấm áp vì hôm nay đã giúp được bạn bè.'
+    ],
+    whisper: 'Hôm nay con có chia sẻ đồ chơi hay niềm vui gì cùng ai không nào?',
+    goodnight: 'Trái tim biết chia sẻ luôn tỏa sáng dịu dàng. Chúc bé ngủ thật ngon! 🦒🌿',
+    sceneType: 'giraffe-share',
+  },
+  {
+    id: 'bong-hoa-khen-ngoi-cua-be',
+    title: 'Bông Hoa Khen Ngợi Trước Giờ Ngủ',
+    subtitle: 'Mỗi việc tốt nhỏ bé đều nở thành một cánh hoa xinh',
+    category: 'feelings',
+    categoryLabel: 'Cảm xúc & Tình bạn',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#4338ca', '#fbcfe8'],
+    emoji: '🌸',
+    summary: 'Trước khi ngủ, bé cùng mẹ đếm lại những việc ngoan nhỏ bé trong ngày để nở thành một bông hoa năm cánh rực rỡ trong tim.',
+    pages: [
+      'Mỗi tối khi ánh đèn ngủ vàng dịu bật lên, trong trái tim nhỏ bé của con lại nở ra một bông hoa khen ngợi thật xinh.',
+      'Cánh hoa thứ nhất nở khi hôm nay con biết chào hỏi lễ phép ông bà, cô giáo và mọi người xung quanh.',
+      'Cánh hoa thứ hai nở khi con tự xúc ăn thật ngoan và biết nói lời cảm ơn lúc nhận đồ từ người khác.',
+      'Cánh hoa thứ ba, thứ tư và thứ năm nở rộ khi con chơi hòa thuận với bạn, biết thu dọn đồ chơi và nằm lên giường đúng giờ.',
+      'Bông hoa năm cánh thơm ngát đã nở trọn vẹn rồi! Con thật đáng yêu và xứng đáng có một giấc ngủ thật ngọt ngào.'
+    ],
+    whisper: 'Hôm nay con tự hào nhất về việc ngoan nào của chính mình nào?',
+    goodnight: 'Ba mẹ luôn tự hào và yêu thương con rất nhiều. Chúc bé ngủ ngon! 🌸✨',
+    sceneType: 'praise-flower',
+  },
 ];
 
 // Tạo hình minh họa SVG ban đêm theo từng truyện và số trang
@@ -979,6 +1314,136 @@ export function renderStoryIllustration(story, pageIndex = 0) {
         <path d="M202 135 Q210 142 218 135" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         <circle cx="136" cy="108" r="6" fill="#fef08a"/><circle cx="284" cy="112" r="6" fill="#fef08a"/>
         <circle cx="154" cy="166" r="5" fill="#e9d5ff"/><circle cx="268" cy="164" r="5" fill="#e9d5ff"/>
+      `;
+      break;
+    case 'cuoi-banyan':
+      centerArt = `
+        <circle cx="210" cy="124" r="62" fill="#fef08a" opacity="0.24"/>
+        <circle cx="210" cy="124" r="46" fill="#fde68a" opacity="0.9"/>
+        <rect x="202" y="114" width="16" height="44" rx="4" fill="#78350f"/>
+        <circle cx="210" cy="104" r="24" fill="#15803d"/>
+        <circle cx="192" cy="114" r="16" fill="#166534"/>
+        <circle cx="228" cy="114" r="16" fill="#166534"/>
+      `;
+      break;
+    case 'bongs-well':
+      centerArt = `
+        <ellipse cx="210" cy="168" rx="76" ry="26" fill="#0ea5e9"/>
+        <ellipse cx="210" cy="168" rx="64" ry="18" fill="#38bdf8"/>
+        <ellipse cx="210" cy="158" rx="22" ry="11" fill="#fb923c"/>
+        <polygon points="228,158 244,148 244,168" fill="#f97316"/>
+        <circle cx="198" cy="155" r="2.4" fill="#1e293b"/>
+      `;
+      break;
+    case 'starfruit-tree':
+      centerArt = `
+        <rect x="196" y="130" width="28" height="80" rx="6" fill="#78350f"/>
+        <circle cx="210" cy="112" r="50" fill="#15803d"/>
+        <polygon points="184,104 189,115 201,116 192,124 195,135 184,129 173,135 176,124 167,116 179,115" fill="#fde047"/>
+        <polygon points="236,108 240,117 250,118 242,124 245,134 236,128 227,134 230,124 222,118 232,117" fill="#facc15"/>
+      `;
+      break;
+    case 'jade-rabbit':
+      centerArt = `
+        <ellipse cx="192" cy="150" rx="24" ry="28" fill="#f8fafc"/>
+        <ellipse cx="182" cy="108" rx="7" ry="22" fill="#f8fafc"/>
+        <ellipse cx="202" cy="108" rx="7" ry="22" fill="#f8fafc"/>
+        <ellipse cx="242" cy="166" rx="20" ry="14" fill="#a7f3d0"/>
+        <circle cx="242" cy="144" r="9" fill="#fde047"/>
+      `;
+      break;
+    case 'rice-field':
+      centerArt = `
+        <path d="M0 165 Q140 142 280 165 T420 158 L420 220 L0 220 Z" fill="#ca8a04"/>
+        <path d="M0 185 Q140 165 280 185 T420 178 L420 220 L0 220 Z" fill="#eab308"/>
+        <path d="M120 185 Q132 145 152 152 M200 185 Q212 142 232 150 M280 185 Q292 145 312 152" stroke="#fef08a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      `;
+      break;
+    case 'bear-brush':
+      centerArt = `
+        <circle cx="190" cy="136" r="34" fill="#b45309"/>
+        <circle cx="166" cy="110" r="11" fill="#b45309"/><circle cx="214" cy="110" r="11" fill="#b45309"/>
+        <ellipse cx="190" cy="146" rx="14" ry="10" fill="#fde68a"/>
+        <rect x="224" y="144" width="66" height="10" rx="5" fill="#38bdf8"/>
+        <circle cx="232" cy="140" r="9" fill="#ffffff"/>
+      `;
+      break;
+    case 'warm-bath':
+      centerArt = `
+        <path d="M106 146 L314 146 L296 196 Q210 206 124 196 Z" fill="#e0f2fe"/>
+        <circle cx="156" cy="134" r="14" fill="#ffffff" opacity="0.8"/>
+        <circle cx="188" cy="126" r="18" fill="#ffffff" opacity="0.85"/>
+        <circle cx="232" cy="130" r="16" fill="#ffffff" opacity="0.8"/>
+        <circle cx="268" cy="136" r="12" fill="#fde047"/>
+      `;
+      break;
+    case 'neat-shoes':
+      centerArt = `
+        <rect x="86" y="176" width="248" height="16" rx="6" fill="#92400e"/>
+        <ellipse cx="168" cy="162" rx="30" ry="16" fill="#ef4444"/>
+        <ellipse cx="252" cy="162" rx="30" ry="16" fill="#ef4444"/>
+        <rect x="148" y="158" width="18" height="6" rx="3" fill="#fef08a"/>
+        <rect x="232" y="158" width="18" height="6" rx="3" fill="#fef08a"/>
+      `;
+      break;
+    case 'warm-milk':
+      centerArt = `
+        <rect x="176" y="106" width="68" height="84" rx="12" fill="#e2e8f0" opacity="0.45"/>
+        <rect x="182" y="124" width="56" height="62" rx="8" fill="#fffbeb"/>
+        <path d="M196 96 Q202 82 208 96 M216 94 Q222 80 228 94" stroke="#fde68a" stroke-width="2.5" fill="none" opacity="0.75"/>
+      `;
+      break;
+    case 'clean-hands':
+      centerArt = `
+        <circle cx="210" cy="136" r="46" fill="#38bdf8" opacity="0.22"/>
+        <circle cx="176" cy="126" r="16" fill="#bae6fd" opacity="0.85"/>
+        <circle cx="218" cy="112" r="20" fill="#e0f2fe" opacity="0.9"/>
+        <circle cx="246" cy="142" r="14" fill="#fbcfe8" opacity="0.85"/>
+        <circle cx="198" cy="158" r="12" fill="#a5f3fc" opacity="0.9"/>
+      `;
+      break;
+    case 'calm-breath':
+      centerArt = `
+        <circle cx="165" cy="136" r="26" fill="#93c5fd" opacity="0.7"/>
+        <circle cx="205" cy="126" r="34" fill="#bfdbfe" opacity="0.8"/>
+        <circle cx="248" cy="138" r="24" fill="#dbeafe" opacity="0.7"/>
+        <path d="M130 176 Q175 162 220 176 T300 172" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      `;
+      break;
+    case 'sorry-friends':
+      centerArt = `
+        <circle cx="166" cy="144" r="26" fill="#fb923c"/>
+        <circle cx="254" cy="144" r="26" fill="#f8fafc"/>
+        <ellipse cx="246" cy="108" rx="6" ry="18" fill="#f8fafc"/>
+        <ellipse cx="262" cy="108" rx="6" ry="18" fill="#f8fafc"/>
+        <path d="M210 124 C210 116 222 116 222 124 C222 132 210 140 210 140 C210 140 198 132 198 124 C198 116 210 116 210 124 Z" fill="#f472b6"/>
+      `;
+      break;
+    case 'warm-hug':
+      centerArt = `
+        <circle cx="210" cy="136" r="54" fill="#f472b6" opacity="0.18"/>
+        <circle cx="186" cy="142" r="28" fill="#b45309"/>
+        <circle cx="232" cy="146" r="24" fill="#d97706"/>
+        <path d="M164 166 Q210 186 254 166" stroke="#fde68a" stroke-width="8" fill="none" stroke-linecap="round"/>
+      `;
+      break;
+    case 'giraffe-share':
+      centerArt = `
+        <rect x="200" y="96" width="20" height="96" rx="8" fill="#facc15"/>
+        <circle cx="210" cy="92" r="18" fill="#facc15"/>
+        <circle cx="206" cy="130" r="5" fill="#b45309"/><circle cx="214" cy="154" r="5" fill="#b45309"/>
+        <ellipse cx="246" cy="104" rx="22" ry="10" fill="#22c55e"/>
+        <ellipse cx="166" cy="184" rx="20" ry="14" fill="#16a34a"/>
+      `;
+      break;
+    case 'praise-flower':
+      centerArt = `
+        <circle cx="210" cy="92" r="22" fill="#f472b6"/>
+        <circle cx="244" cy="116" r="22" fill="#fb923c"/>
+        <circle cx="232" cy="156" r="22" fill="#facc15"/>
+        <circle cx="188" cy="156" r="22" fill="#4ade80"/>
+        <circle cx="176" cy="116" r="22" fill="#c084fc"/>
+        <circle cx="210" cy="126" r="20" fill="#fef08a"/>
       `;
       break;
     default:
