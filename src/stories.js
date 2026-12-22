@@ -1,4 +1,4 @@
-// 65 câu chuyện trước khi ngủ dịu dàng cho trẻ mầm non (2–6 tuổi) thuộc 7 thể loại + trình vẽ minh họa SVG ban đêm
+// 85 câu chuyện trước khi ngủ dịu dàng cho trẻ mầm non (2–6 tuổi) thuộc 7 thể loại + trình vẽ minh họa SVG ban đêm
 
 export const BEDTIME_STORIES = [
   {
@@ -1436,6 +1436,446 @@ export const BEDTIME_STORIES = [
     goodnight: 'Chúc bé ngủ thật ấm áp và an lành trong vòng tay yêu thương của gia đình nhé! 🦢💙',
     sceneType: 'geese-sleeping',
   },
+  {
+    id: 'su-tich-cay-neu-ngay-tet',
+    title: 'Sự Tích Cây Nêu Ngày Tết',
+    subtitle: 'Chiếc chuông gió nhỏ trên ngọn tre mang bình an đầu năm',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#052e16', '#14532d', '#fde047'],
+    emoji: '🎋',
+    summary: 'Nhờ sự thông minh và lời khuyên của ông Bụt, người dân dựng cây nêu tre cao treo chuông đất kêu leng keng để đón năm mới bình yên.',
+    pages: [
+      'Ngày xưa có một xóm làng hiền lành trồng lúa quanh năm, nhưng có một bầy quỷ tinh nghịch hay đến trêu chọc và đòi chia phần mùa màng.',
+      'Người dân hiền hậu không biết làm sao nên tìm đến ông Bụt râu tóc bạc phơ để xin lời khuyên. Ông Bụt mỉm cười dạy bà con cách dùng trí thông minh để ứng xử thật khéo.',
+      'Mùa đầu tiên, bà con trồng khoai lang lấy củ dưới đất; mùa sau lại trồng lúa lấy bông trên ngọn. Bầy quỷ thấy người dân thông minh, chăm chỉ nên đành chịu thua và bỏ đi thật xa.',
+      'Để giữ cho xóm làng luôn êm ấm mỗi dịp xuân về, ông Bụt dặn bà con dựng một cây tre cao trước sân, trên ngọn treo chiếc đèn nhỏ và vài chiếc khánh đất.',
+      'Mỗi khi gió xuân thổi qua, tiếng chuông đất ngân lên leng keng êm tai như lời chúc năm mới bình an, vui vẻ đến với mọi gia đình.'
+    ],
+    whisper: 'Con thích nghe tiếng chuông gió leng keng nhẹ nhàng trước khi đi ngủ không nào?',
+    goodnight: 'Chúc bé ngủ thật ngon trong tiếng gió xuân dịu êm và bình an nhé! 🎋✨',
+    sceneType: 'tet-bamboo-pole',
+  },
+  {
+    id: 'su-tich-ong-cong-ong-tao',
+    title: 'Sự Tích Ông Công Ông Táo',
+    subtitle: 'Chú cá chép vàng chở hơi ấm căn bếp nhỏ bay lên trời cao',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#7c2d12', '#fb923c'],
+    emoji: '🐟',
+    summary: 'Ba vị thần bếp luôn gìn giữ ngọn lửa ấm áp trong mỗi gia đình, hằng năm cưỡi cá chép vàng lên trời kể những điều tốt đẹp của nhà mình.',
+    pages: [
+      'Ngày xửa ngày xưa có ba người bạn rất thương yêu, thủy chung và luôn chăm lo cho nhau từng bữa cơm nóng hổi bên bếp lửa hồng.',
+      'Cảm động trước tấm lòng nhân hậu và sự gắn bó của họ, Ngọc Hoàng ban cho cả ba trở thành Táo Quân — những vị thần hiền từ trông nom căn bếp ấm áp của mọi nhà.',
+      'Suốt một năm dài, ông Công ông Táo lặng lẽ quan sát từng lời nói lễ phép, những bữa cơm sum vầy và bao việc ngoan của các bạn nhỏ trong gia đình.',
+      'Đến ngày hai mươi ba tháng Chạp cuối năm, mọi nhà lại thả những chú cá chép vàng óng xuống dòng sông mát để cá hóa rồng đưa ông Táo bay lên bầu trời.',
+      'Ông Táo kể cho Ngọc Hoàng nghe bao điều tốt đẹp dưới trần gian, rồi đêm Giao thừa lại trở về bên gian bếp nhỏ giữ hơi ấm bình yên cho cả nhà.'
+    ],
+    whisper: 'Hôm nay con có việc ngoan nào muốn kể cho ông Táo nghe không nhỉ?',
+    goodnight: 'Chúc bé ngủ thật ấm áp và mơ thấy chú cá chép vàng bơi giữa trời sao nhé! 🐟🌙',
+    sceneType: 'kitchen-carp',
+  },
+  {
+    id: 'su-tich-ho-tay',
+    title: 'Sự Tích Hồ Tây',
+    subtitle: 'Mặt hồ xanh mênh mông gắn với truyền thuyết chú Trâu Vàng',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#082f49', '#0e7490', '#fde047'],
+    emoji: '🌊',
+    summary: 'Truyền thuyết về tiếng chuông đồng ngân vang gọi chú Trâu Vàng từ phương xa tới, tạo nên mặt hồ Tây rộng lớn soi bóng mây trời Hà Nội.',
+    pages: [
+      'Ngày xưa ở vùng đất phía tây kinh thành Thăng Long có một cánh rừng xanh mướt, nơi muôn loài chim chóc về làm tổ và hót vang mỗi sáng.',
+      'Có một vị thiền sư hiền từ đúc được một quả chuông đồng lớn. Mỗi lần tiếng chuông ngân lên, âm thanh trầm ấm vang xa khắp núi sông.',
+      'Nghe tiếng chuông vang êm ái như tiếng mẹ gọi, chú Trâu Vàng hiền lành từ phương xa liền chạy đến tìm. Chú dạo quanh bãi cỏ xanh, bước chân đi đến đâu mặt đất khẽ trũng xuống đến đó.',
+      'Nước suối trong lành từ lòng đất ùa về lấp đầy khoảng trũng rộng lớn ấy, tạo thành một mặt hồ mênh mông, lấp lánh ánh bạc mỗi khi trăng lên.',
+      'Người dân gọi đó là Hồ Tây — nơi mỗi buổi tối gió mát thổi rì rào, soi bóng ánh trăng vàng và giữ cho thành phố thật bình yên.'
+    ],
+    whisper: 'Con đã từng nhìn thấy ánh trăng tròn soi xuống mặt hồ phẳng lặng chưa nào?',
+    goodnight: 'Chúc bé ngủ thật êm ả như mặt hồ Tây lặng sóng dưới ánh trăng nhé! 🌊✨',
+    sceneType: 'west-lake-buffalo',
+  },
+  {
+    id: 'su-tich-chua-mot-cot',
+    title: 'Sự Tích Chùa Một Cột',
+    subtitle: 'Ngôi chùa nhỏ thanh tao vươn lên giữa đầm sen như búp hoa hồng',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#155e75', '#fbcfe8'],
+    emoji: '🏛️',
+    summary: 'Từ giấc mơ đẹp về một tòa sen tỏa sáng giữa hồ nước trong, nhà vua hiền từ đã cho dựng ngôi chùa Một Cột thanh tao giữa lòng Hà Nội.',
+    pages: [
+      'Ngày xưa, vào thời vua Lý Thái Tông, đất nước yên vui và mọi người sống chan hòa với nhau. Nhà vua rất thương dân và luôn mong điều tốt lành cho trẻ nhỏ.',
+      'Một đêm trăng sáng dịu dàng, nhà vua mơ thấy một tòa sen hồng rực rỡ vươn lên từ giữa hồ nước trong xanh, tỏa ra thứ ánh sáng thật ấm áp và an lành.',
+      'Sáng hôm sau thức dậy, nhà vua vẫn nhớ mãi vẻ đẹp thanh tao của giấc mơ ấy nên bàn cùng các bác thợ khéo tay dựng lại một ngôi chùa nhỏ y như đóa sen giữa hồ.',
+      'Các bác thợ dựng một chiếc cột đá vững chãi ngay giữa mặt nước, rồi khéo léo dựng mái ngói cong cong phía trên, xung quanh thả thật nhiều hoa sen hồng thơm ngát.',
+      'Ngôi chùa nhỏ xinh ấy được gọi là Chùa Một Cột — giống như một bông hoa bình an nở mãi giữa mặt hồ tĩnh lặng suốt ngàn năm.'
+    ],
+    whisper: 'Tối nay con muốn mơ thấy một khung cảnh đẹp đẽ và yên bình như thế nào nhỉ?',
+    goodnight: 'Chúc bé có một giấc mơ thật đẹp và thanh bình như đóa sen giữa hồ nhé! 🏛️🪷',
+    sceneType: 'one-pillar-pagoda',
+  },
+  {
+    id: 'su-tich-hoa-co-may',
+    title: 'Sự Tích Hoa Cỏ May',
+    subtitle: 'Những bông cỏ tím nhỏ xinh luôn khẽ níu chân người đi ngang',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#2e1065', '#3b0764', '#e9d5ff'],
+    emoji: '🌾',
+    summary: 'Loài hoa cỏ tím mộc mạc ven bờ đê luôn nhẹ nhàng vương trên gấu áo như lời nhắc nhớ quê hương và những người thân thương.',
+    pages: [
+      'Ngày xưa bên triền đê xanh mát có một cô gái hiền hậu rất yêu cánh đồng quê hương. Mỗi chiều gió mát, nàng thường ngồi bên bờ cỏ ngắm mây trắng trôi êm đềm.',
+      'Khi người bạn thân phải lên đường đi học phương xa, cô gái buồn lắm nhưng vẫn mỉm cười chúc bạn chăm chỉ học giỏi và sớm quay trở về thăm làng.',
+      'Mỗi buổi chiều mùa thu, nàng lại ra đầu đê ngóng về phía con đường nhỏ. Cỏ xanh dưới chân nàng bỗng nở ra những bông hoa nhỏ xíu màu tím phớt dịu dàng.',
+      'Mỗi khi có bước chân đi ngang qua triền đê, những hạt hoa cỏ nhỏ nhẹ nhàng bám lên gấu áo như một cái nắm tay khẽ khàng đầy lưu luyến.',
+      'Người dân gọi loài hoa mộc mạc ấy là hoa Cỏ May — để nhắc mọi người dù đi đâu xa cũng luôn nhớ về ngôi nhà ấm áp và người thân yêu.'
+    ],
+    whisper: 'Khi xa nhà một chút, điều gì ở nhà làm con nhớ nhất nào?',
+    goodnight: 'Chúc bé ngủ thật ngon giữa vòng tay ấm áp của ngôi nhà thân yêu nhé! 🌾💜',
+    sceneType: 'comay-meadow',
+  },
+  {
+    id: 'su-tich-hoa-mao-ga',
+    title: 'Sự Tích Hoa Mào Gà',
+    subtitle: 'Chú gà Mơ tốt bụng tặng chiếc mào đỏ cho cây nhỏ bên vườn',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#7f1d1d', '#fda4af'],
+    emoji: '🌺',
+    summary: 'Chú gà Mơ sẵn lòng sẻ chia chiếc mào đỏ xinh đẹp của mình cho bạn cây nhỏ chưa có hoa, tạo nên loài hoa mào gà rực rỡ.',
+    pages: [
+      'Ngày xưa, bạn gà nào trong vườn cũng đội một chiếc mào đỏ tươi thật xinh trên đầu. Sáng nào gà Mơ cũng soi mình bên vũng nước trong và vui vẻ ca hát.',
+      'Một hôm, gà Mơ nghe thấy tiếng khóc thút thít bên hàng rào. Thì ra là một bạn cây nhỏ buồn bã vì khắp vườn ai cũng có hoa đẹp, chỉ riêng mình mãi chưa nở hoa.',
+      'Gà Mơ thương bạn lắm. Suy nghĩ một lát, gà Mơ mỉm cười dịu dàng nhấc chiếc mào đỏ thắm trên đầu mình đặt nhẹ lên ngọn cành của bạn cây nhỏ.',
+      'Kỳ diệu thay, chiếc mào đỏ liền nở bung thành một bông hoa mịn màng như nhung, rực rỡ dưới ánh nắng khiến bạn cây nhỏ mừng vui khôn xiết.',
+      'Từ ngày ấy, gà Mơ tuy không còn chiếc mào to nhưng ai cũng yêu quý tấm lòng sẻ chia của bạn, còn bông hoa đỏ thắm kia được gọi là hoa Mào Gà.'
+    ],
+    whisper: 'Khi con chia sẻ một món đồ đẹp cho bạn đang buồn, con thấy lòng mình ấm áp thế nào nhỉ?',
+    goodnight: 'Trái tim biết sẻ chia luôn thật đáng yêu. Chúc bé ngủ thật ngoan nhé! 🌺🌙',
+    sceneType: 'cockscomb-flower',
+  },
+  {
+    id: 'su-tich-hoa-muong-bien',
+    title: 'Sự Tích Hoa Muống Biển',
+    subtitle: 'Sắc hoa tím dịu dàng trải thảm dọc bờ cát trắng ven biển',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#082f49', '#312e81', '#d8b4fe'],
+    emoji: '🏖️',
+    summary: 'Những dây hoa muống biển màu tím phớt mọc kiên cường trên bãi cát nắng gió, điểm tô cho bờ biển quê hương thêm dịu êm.',
+    pages: [
+      'Ở một làng chài ven biển có những bãi cát trắng trải dài mênh mông. Tiếng sóng vỗ rì rào ngày đêm như bản nhạc ru êm ái của đại dương.',
+      'Bờ cát vốn chỉ có nắng vàng và gió biển mặn mòi nên rất ít loài cây cỏ chịu mọc lên. Các bạn nhỏ trong làng luôn ước có một thảm hoa xinh để ngồi ngắm biển chiều.',
+      'Thế rồi một loài dây leo lá xanh hình trái tim lặng lẽ vươn mình bò khắp triền cát, giữ chặt từng hạt cát mịn không bị gió cuốn đi.',
+      'Mỗi sáng sớm, những nụ hoa hình chiếc chuông màu tím hồng khẽ hé nở rực rỡ dưới nắng ban mai, đung đưa chào đón từng con sóng nhỏ.',
+      'Bà con làng chài gọi đó là hoa Muống Biển — loài hoa dịu dàng nhưng thật kiên cường, làm đẹp mãi cho bờ cát quê hương.'
+    ],
+    whisper: 'Con có thích cảm giác đi chân trần trên bãi cát mịn nghe tiếng sóng biển vỗ không?',
+    goodnight: 'Chúc bé ngủ thật êm theo tiếng sóng biển rì rào ngoài khơi xa nhé! 🏖️💜',
+    sceneType: 'sea-morning-glory',
+  },
+  {
+    id: 'su-tich-hoa-ngo-dong',
+    title: 'Sự Tích Hoa Ngô Đồng',
+    subtitle: 'Gỗ cây ngân vang tiếng đàn dịu ngọt ru cả khu rừng đêm',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#4c1d95', '#fde68a'],
+    emoji: '🎶',
+    summary: 'Tiếng đàn trầm ấm vang lên giữa rừng xanh đã đánh thức loài cây ngô đồng tỏa hương hoa dịu nhẹ, nơi chim phượng hoàng hay về đậu.',
+    pages: [
+      'Ngày xưa có một người nghệ sĩ hiền lành đánh đàn rất hay. Mỗi tối trăng lên, tiếng đàn trong trẻo của ông vang vọng khắp thung lũng khiến gió cũng ngừng thổi để lắng nghe.',
+      'Gần ngôi nhà nhỏ của ông có một cây cổ thụ dáng cao thanh thoát. Đêm nào cây cũng nghiêng tán lá lắng nghe từng giai điệu êm đềm thấm sâu vào từng thớ gỗ.',
+      'Một mùa xuân nọ, cây cổ thụ bỗng nở ra những chùm hoa màu tím hồng dịu mắt, hương thơm thoang thoảng bay xa trong làn gió mát.',
+      'Khi người nghệ sĩ khẽ gảy đàn dưới gốc cây, từng cánh hoa khẽ rung rinh theo nhịp điệu, còn đàn chim quý từ phương xa cũng bay về đậu trên cành cao.',
+      'Người đời gọi đó là cây Ngô Đồng — loài cây của âm nhạc, sự bình yên và những giai điệu ngọt ngào ru giấc ngủ đêm.'
+    ],
+    whisper: 'Con thích nghe tiếng đàn dịu nhẹ hay tiếng hát ru của ba mẹ trước khi ngủ hơn nào?',
+    goodnight: 'Chúc bé chìm vào giấc mơ êm ái theo tiếng đàn ngọt ngào dưới gốc ngô đồng nhé! 🎶🌙',
+    sceneType: 'parasol-tree-lute',
+  },
+  {
+    id: 'su-tich-cay-thi-la',
+    title: 'Sự Tích Cây Thì Là',
+    subtitle: 'Bạn cây nhỏ đến muộn nhưng vẫn có một cái tên thật đáng yêu',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#062c24', '#166534', '#bbf7d0'],
+    emoji: '🌿',
+    summary: 'Cây nhỏ lá mảnh đến gặp ông Trời hơi muộn nên ông Trời ngập ngừng "thì là...", thế là bạn có ngay cái tên Thì Là thật vui tai.',
+    pages: [
+      'Ngày xửa ngày xưa, các loài cây cỏ trong vườn đều chưa có tên gọi. Một hôm, ông Trời mở ngày hội thật vui để đặt tên cho từng bạn cây nhỏ.',
+      'Nào là cây Hoa Hồng, cây Bàng, cây Tre, cây Rau Muống... bạn nào cũng háo hức nhận tên đẹp rồi vui vẻ chạy về khu vườn của mình.',
+      'Đến tận lúc hoàng hôn buông xuống, một bạn cây nhỏ xíu có bộ lá mảnh mai thơm dịu mới hớt hải chạy tới vì trên đường còn dừng lại giúp một chú bọ rùa lạc mẹ.',
+      'Ông Trời mỉm cười hiền hậu nhưng nghĩ mãi chưa ra tên mới, bèn gật gù nói: "Tên của con... thì là... thì là...". Bạn cây nhỏ reo lên vui sướng: "A, tên con là Thì Là ạ!"',
+      'Thế là từ hôm đó, cây Thì Là mang cái tên ngộ nghĩnh dễ thương và tỏa mùi hương thơm dịu trong bao món canh ngon của mẹ.'
+    ],
+    whisper: 'Con thấy câu chuyện đặt tên cho bạn cây Thì Là có vui và dễ thương không nào?',
+    goodnight: 'Chúc bé ngủ thật ngon với nụ cười tươi rói trên môi nhé! 🌿✨',
+    sceneType: 'dill-herb-cloud',
+  },
+  {
+    id: 'su-tich-con-kien',
+    title: 'Sự Tích Chú Kiến Chăm Chỉ',
+    subtitle: 'Đoàn kết và siêng năng giúp đàn kiến nhỏ xây ngôi nhà vững vàng',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1c1917', '#78350f', '#fde68a'],
+    emoji: '🐜',
+    summary: 'Từ bài học về sự chăm chỉ và biết hợp sức cùng nhau, những chú kiến nhỏ bé luôn xếp hàng ngay ngắn tha mồi về tổ trước cơn mưa.',
+    pages: [
+      'Ngày xưa có một anh chàng vốn hơi lười biếng nhưng lại rất hay than phiền vì trong nhà không có nhiều thức ăn ngon.',
+      'Một hôm, anh được bác nông dân hiền hậu khuyên rằng muốn có cuộc sống ấm no thì phải biết tự tay lao động và giúp đỡ mọi người xung quanh.',
+      'Từ đó anh thay đổi hẳn, hóa thân thành những chú kiến nhỏ bé nhưng vô cùng siêng năng. Suốt ngày nắng đẹp, đàn kiến nối đuôi nhau đi tìm từng hạt gạo, vụn bánh mang về tổ.',
+      'Gặp mẩu bánh lớn hơn thân mình nhiều lần, một chú kiến không khiêng nổi liền khẽ chạm râu gọi thêm các bạn đến cùng chung sức khiêng về thật nhẹ nhàng.',
+      'Nhờ chăm chỉ và đoàn kết, tổ kiến lúc nào cũng đầy ắp thức ăn và thật ấm áp mỗi khi đêm mưa gió kéo về.'
+    ],
+    whisper: 'Khi có việc hơi nặng, con có thích cùng ba mẹ hoặc bạn bè chung sức làm cho vui không?',
+    goodnight: 'Chúc chú kiến chăm chỉ nhỏ bé của ba mẹ ngủ thật ngon giấc nhé! 🐜🌙',
+    sceneType: 'busy-ant-hill',
+  },
+  {
+    id: 'su-tich-cay-che',
+    title: 'Sự Tích Cây Chè Xanh',
+    subtitle: 'Những búp lá xanh non tỏa hương thanh mát trên đồi cao',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#052e16', '#15803d', '#a7f3d0'],
+    emoji: '🍵',
+    summary: 'Những lá chè xanh mơn mởn mọc lên giữa sườn đồi sương sớm, mang đến tách trà ấm thơm để ông bà và mọi người trò chuyện sum vầy.',
+    pages: [
+      'Ngày xưa trên ngọn núi cao quanh năm mây trắng bao phủ có một vị thiền sư hiền hậu luôn cầu mong bình an cho muôn loài dưới thung lũng.',
+      'Giữa sườn núi mát lành bỗng mọc lên những khóm cây xanh mướt có búp lá non mềm, mỗi sáng đều đọng những giọt sương trong vắt như hạt ngọc.',
+      'Người dân lên núi hái vài lá non mang về đun với nước suối trong. Kỳ lạ thay, làn khói ấm bay lên tỏa hương thơm dịu mát làm tan biến hết mọi mệt mỏi.',
+      'Mỗi buổi chiều yên ả, ông bà lại pha một ấm chè xanh thơm dịu, ngồi bên hiên nhà kể chuyện cổ tích cho các cháu nhỏ lắng nghe.',
+      'Cây chè xanh từ đó mọc khắp những triền đồi quê hương, trở thành hương vị thân thương của sự tĩnh lặng và tình cảm gia đình ấm áp.'
+    ],
+    whisper: 'Con thích ngồi nghe ông bà, ba mẹ kể chuyện mỗi buổi tối không nào?',
+    goodnight: 'Chúc bé ngủ thật thư thái như làn gió mát trên đồi chè xanh nhé! 🍵✨',
+    sceneType: 'green-tea-mountain',
+  },
+  {
+    id: 'su-tich-mua-xuan',
+    title: 'Sự Tích Mùa Xuân',
+    subtitle: 'Chiếc cầu vồng ấm áp đánh thức ngàn hoa sau mùa đông lạnh',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#0f4c5c', '#f9a8d4'],
+    emoji: '🌷',
+    summary: 'Cậu bé hiếu thảo cùng muôn loài chim muông đã gọi nắng ấm trở về, tạo nên mùa Xuân rực rỡ với trăm hoa khoe sắc.',
+    pages: [
+      'Ngày xửa ngày xưa, trái đất chỉ có mùa đông lạnh giá kéo dài nên cây cối ngủ im lìm, còn các bạn chim nhỏ phải rúc sát vào nhau trong tổ cho đỡ rét.',
+      'Có một cậu bé rất thương mẹ đang bị cảm lạnh. Cậu ước ao có một làn gió ấm áp và ánh nắng dịu dàng để mẹ mau khỏe lại.',
+      'Thấy tấm lòng hiếu thảo của cậu bé, các bạn chim én, chim sơn ca và chú sóc nhỏ liền rủ nhau bay lên đỉnh núi cao gọi tia nắng mặt trời thức dậy.',
+      'Mặt trời mỉm cười gửi xuống những tia nắng vàng ấm áp cùng làn mưa bụi dịu nhẹ. Ngay lập tức, cỏ cây đâm chồi xanh biếc và trăm hoa đua nhau bung nở khắp khu vườn.',
+      'Mùa đẹp đẽ, ấm áp nhất trong năm ấy được đặt tên là Mùa Xuân — mùa của yêu thương, sức sống mới và những nụ cười rạng rỡ.'
+    ],
+    whisper: 'Khi trời ấm áp và hoa nở khắp nơi, con thích được đi chơi ở đâu nhất?',
+    goodnight: 'Chúc bé ngủ thật ngon và mơ thấy khu vườn mùa xuân đầy hoa thơm nhé! 🌷🌙',
+    sceneType: 'spring-arrival',
+  },
+  {
+    id: 'su-tich-nui-ngu-hanh',
+    title: 'Sự Tích Núi Ngũ Hành',
+    subtitle: 'Năm ngọn núi đá cẩm thạch lung linh bên bờ biển miền Trung',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#0f172a', '#1e3a5f', '#fde68a'],
+    emoji: '⛰️',
+    summary: 'Truyền thuyết kỳ diệu về ông cụ hiền lành bên bờ biển trông nom quả trứng thần nở ra năm ngọn núi đá tuyệt đẹp che gió cho làng chài.',
+    pages: [
+      'Ngày xưa bên bãi biển cát trắng mịn có một ông cụ hiền hậu sống trong túp lều nhỏ. Cụ rất yêu biển cả và luôn giúp đỡ các loài sinh vật nhỏ bé.',
+      'Một đêm trăng sáng lung linh, một con rồng hiền từ ngoài khơi xa bơi vào bờ gửi lại một quả trứng lớn phát sáng lấp lánh như ngọc rồi nhờ ông cụ trông nom giúp.',
+      'Ông cụ nâng niu che nắng chắn gió cho quả trứng mỗi ngày. Ít lâu sau, quả trứng khẽ tách ra thành năm mảnh vỏ lung linh ngũ sắc.',
+      'Kỳ diệu thay, năm mảnh vỏ ấy lớn dần thành năm ngọn núi đá cẩm thạch vững chãi đứng kề bên nhau, che chắn bão gió cho cả vùng biển bình yên.',
+      'Người dân đặt tên cho năm ngọn núi ấy là Ngũ Hành Sơn — nơi mỗi đêm ánh trăng chiếu xuống mặt đá lấp lánh như những ngôi sao trên mặt đất.'
+    ],
+    whisper: 'Con có thấy những câu chuyện về núi non, biển cả quê mình thật kỳ diệu không?',
+    goodnight: 'Chúc bé ngủ thật bình an bên tiếng sóng vỗ dịu êm dưới chân núi nhé! ⛰️✨',
+    sceneType: 'five-marble-peaks',
+  },
+  {
+    id: 'su-tich-cay-dua',
+    title: 'Sự Tích Cây Dừa Xanh',
+    subtitle: 'Tàu lá xanh reo trong gió và trái dừa chứa dòng nước ngọt lành',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#062c24', '#0e7490', '#86efac'],
+    emoji: '🌴',
+    summary: 'Cậu bé hiếu thảo thương mẹ đã hóa thành cây dừa xanh vươn cao, tỏa bóng mát và kết những trái tròn chứa dòng nước trong mát ngọt lành.',
+    pages: [
+      'Ngày xưa ở một làng quê nắng ấm có hai mẹ con sống bên nhau rất yêu thương. Cậu bé tuy còn nhỏ nhưng lúc nào cũng ngoan ngoãn và biết phụ giúp mẹ việc nhà.',
+      'Một mùa hè trời nắng hạn kéo dài, dòng suối nhỏ gần nhà cạn dần nước. Cậu bé thương mẹ đi làm về khát nước nên ngày nào cũng đi thật xa tìm nguồn nước mát cho mẹ.',
+      'Cảm động trước tấm lòng hiếu thảo trong sáng ấy, đất trời ban tặng cho góc vườn nhà cậu một loài cây thân cao thẳng tắp, có những tàu lá xanh dài như chiếc lược chải mây trời.',
+      'Trên ngọn cây kết thành từng chùm trái tròn xanh bóng, bên trong cất giữ dòng nước trong vắt, mát lành và cùi trắng ngọt bùi.',
+      'Người dân gọi đó là cây Dừa — mỗi tối tàu lá dừa khẽ đung đưa theo gió biển như đang hát ru cho các bạn nhỏ ngủ thật ngon.'
+    ],
+    whisper: 'Con có thích uống nước dừa ngọt mát vào những ngày trời nắng không nào?',
+    goodnight: 'Chúc bé ngủ thật êm dưới bóng tàu dừa xanh rì rào gió mát nhé! 🌴🌙',
+    sceneType: 'coconut-palm-night',
+  },
+  {
+    id: 'su-tich-than-nui-tan-vien',
+    title: 'Sự Tích Thần Núi Tản Viên',
+    subtitle: 'Chàng tiều phu hiền lành có tấm lòng nhân hậu giữ bình yên cho núi rừng',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#14281d', '#1e3a5f', '#fde047'],
+    emoji: '🏔️',
+    summary: 'Chàng tiều phu Nguyễn Tuấn tốt bụng cứu giúp muôn loài và được ban chiếc gậy thần, trở thành vị thần núi Tản Viên che chở cho dân làng.',
+    pages: [
+      'Ngày xưa dưới chân núi Ba Vì xanh thẳm có chàng tiều phu hiền lành tên là Nguyễn Tuấn. Sáng nào chàng cũng lên rừng nhặt củi khô mà không bao giờ chặt phá cây non.',
+      'Một hôm, chàng nhìn thấy một chú rắn nhỏ bị mắc kẹt dưới hòn đá ven suối liền nhẹ nhàng nhấc đá cứu giúp rồi thả chú về với dòng nước mát.',
+      'Hóa ra đó là con trai của Long Vương. Để cảm ơn tấm lòng nhân hậu của chàng, Long Vương tặng chàng một cuốn sách ước kỳ diệu giúp chữa lành vết thương và mang lại mùa màng tốt tươi.',
+      'Có phép màu trong tay, chàng không dùng cho riêng mình mà đi khắp nơi giúp dân làng đắp đê, trồng lúa và bảo vệ khu rừng xanh tươi.',
+      'Nhờ tấm lòng cao đẹp ấy, chàng trở thành Thần Núi Tản Viên — ngọn núi cao sừng sững luôn đứng giữa mây trắng che chở cho đồng bằng bình yên.'
+    ],
+    whisper: 'Khi thấy một con vật nhỏ gặp khó khăn, con sẽ đối xử với bạn ấy thật nhẹ nhàng đúng không?',
+    goodnight: 'Chúc bé ngủ thật ngon và an lành dưới bầu trời đầy sao nhé! 🏔️✨',
+    sceneType: 'tan-vien-mountain',
+  },
+  {
+    id: 'su-tich-hat-thoc',
+    title: 'Sự Tích Hạt Thóc Vàng',
+    subtitle: 'Vì sao chúng mình luôn nâng niu từng hạt cơm trắng trên mâm',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1c1917', '#854d0e', '#fde047'],
+    emoji: '🌾',
+    summary: 'Câu chuyện nhẹ nhàng dạy bé biết quý trọng hạt thóc vàng và công sức vất vả của bác nông dân để mỗi bữa cơm thêm ngon miệng.',
+    pages: [
+      'Ngày xửa ngày xưa, hạt thóc trên cánh đồng to tròn và tự lăn về tận sân nhà mỗi khi mùa gặt đến, nên mọi người có sẵn cơm thơm mà không tốn nhiều công sức.',
+      'Có một cậu bé quen được chiều chuộng nên đôi khi ăn cơm còn làm rơi vãi và chưa biết quý trọng những hạt gạo trắng ngần.',
+      'Một hôm, hạt thóc thấy mình không được nâng niu nên buồn bã thu nhỏ lại thành những hạt thóc vàng nhỏ xíu như ngày nay, nép mình trên những bông lúa cong cong ngoài đồng.',
+      'Từ đó, mọi người cùng nhau cày cấy, tưới nước và chăm sóc từng thửa ruộng xanh mướt. Khi tự tay làm ra hạt gạo, cậu bé mới hiểu hạt cơm thơm quý giá biết nhường nào.',
+      'Cậu bé ngoan ngoãn ăn hết bát cơm của mình không để rơi một hạt nào, và luôn cảm ơn bác nông dân cùng ba mẹ trước mỗi bữa ăn.'
+    ],
+    whisper: 'Hôm nay con có ăn hết bát cơm thật ngoan và không làm rơi vãi không nào?',
+    goodnight: 'Chúc bé ngủ thật say và mơ thấy cánh đồng lúa chín vàng thơm ngát nhé! 🌾💛',
+    sceneType: 'golden-paddy-grain',
+  },
+  {
+    id: 'su-tich-trai-thom-qua-dua',
+    title: 'Sự Tích Quả Dứa Thơm',
+    subtitle: 'Trái ngọt vàng ươm có chiếc vương miện lá xanh nhỏ xinh',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#14281d', '#78350f', '#facc15'],
+    emoji: '🍍',
+    summary: 'Cô bé Huyền Nương học cách kiên nhẫn và chăm chỉ giúp đỡ gia đình, mang đến câu chuyện thú vị về trái dứa vàng thơm dịu ngọt.',
+    pages: [
+      'Ngày xưa có cô bé tên là Huyền Nương rất thích ca hát và chạy nhảy ngoài vườn nhưng đôi khi lại hơi mải chơi, hay quên phụ giúp mẹ những việc nhỏ trong nhà.',
+      'Một buổi chiều, cô bé ngồi dưới gốc cây nghe tiếng chim hót và nhận ra chim mẹ cũng phải bay đi bay lại thật chăm chỉ để xây tổ ấm cho đàn con.',
+      'Huyền Nương chợt hiểu ra rằng ai cũng cần chăm chỉ và quan tâm đến mọi người xung quanh thì cuộc sống mới thật ngọt ngào.',
+      'Ngay bên hiên nhà bỗng mọc lên một khóm cây lá dài xanh mướt, kết ra một trái vàng ươm có nhiều mắt nhỏ lấp lánh và đội một chiếc vương miện lá xanh xinh xắn trên đầu.',
+      'Khi bổ ra, trái dứa tỏa hương thơm lừng, vị vừa ngọt vừa thanh mát — giống như phần thưởng dịu dàng cho những đôi tay biết chăm chỉ mỗi ngày.'
+    ],
+    whisper: 'Ngày mai con muốn phụ ba mẹ một việc nhỏ xíu nào để cả nhà cùng vui nhỉ?',
+    goodnight: 'Chúc bé ngủ thật ngon và mơ những giấc mơ ngọt lành như hương dứa chín nhé! 🍍✨',
+    sceneType: 'pineapple-garden',
+  },
+  {
+    id: 'su-tich-cay-du-du',
+    title: 'Sự Tích Cây Đu Đủ',
+    subtitle: 'Chú chim nhỏ biết ơn mang tặng hạt giống trái ngọt đầy cành',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#052e16', '#166534', '#fb923c'],
+    emoji: '🍈',
+    summary: 'Bác nông dân hiền lành thương yêu chú chim nhỏ, và chú chim đã mang về hạt giống quý mọc nên cây đu đủ sai trĩu quả ngọt vàng ươm.',
+    pages: [
+      'Ngày xưa có một bác nông dân hiền hậu sống trong ngôi nhà nhỏ. Bác rất yêu thiên nhiên và thường rắc những hạt thóc thơm ngoài sân cho đàn chim nhỏ đến ăn.',
+      'Có một chú chim nhỏ bị thương ở cánh được bác nông dân chăm sóc tận tình cho đến khi khỏe hẳn và bay lượn trở lại trên bầu trời xanh.',
+      'Để cảm ơn người bạn tốt bụng, chú chim bay đến khu vườn cổ tích xa xôi, ngậm về ba hạt giống tròn nhỏ mang thả xuống mảnh đất trước sân nhà bác nông dân.',
+      'Chẳng bao lâu, từ ba hạt giống ấy mọc lên những cây thân cao thẳng, lá xòe rộng như bàn tay, quanh thân kết đầy những trái tròn căng mọng.',
+      'Khi chín, ruột quả có màu cam rực rỡ, mềm ngọt và thơm dịu. Bác nông dân vui vẻ chia cho cả xóm cùng thưởng thức, ai cũng thấy đủ đầy nên gọi là cây Đu Đủ.'
+    ],
+    whisper: 'Khi mình yêu thương và giúp đỡ các bạn nhỏ xung quanh, điều kỳ diệu gì sẽ quay lại nhỉ?',
+    goodnight: 'Chúc bé ngủ thật ngoan và luôn có trái tim nhân hậu, ấm áp nhé! 🍈🌙',
+    sceneType: 'papaya-bird-tree',
+  },
+  {
+    id: 'su-tich-meo-va-chuot',
+    title: 'Sự Tích Mèo Và Chuột',
+    subtitle: 'Vì sao bạn Mèo giữ kho thóc cẩn thận còn bạn Chuột cứ hay trốn',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#312e81', '#fcd34d'],
+    emoji: '🐱',
+    summary: 'Chú Mèo trung thực được giao nhiệm vụ trông nom kho thóc giúp bác nông dân, nhắc bé bài học về sự thật thà và giữ lời hứa.',
+    pages: [
+      'Ngày xưa, bác nông dân có một kho thóc thơm đầy ắp để dành cho cả mùa đông. Ban đầu, bạn Chuột nhỏ được tin tưởng giao giữ chìa khóa kho thóc.',
+      'Thế nhưng vì hơi tham ăn và quên lời hứa, thỉnh thoảng Chuột lại lén nhấm nháp mất những hạt thóc ngon trong kho rồi giấu đi không dám nhận lỗi.',
+      'Biết chuyện, bác nông dân nhẹ nhàng khuyên nhủ Chuột phải biết thật thà, đồng thời nhờ bạn Mèo Mướp cẩn thận và trung thực sang trông coi kho thóc giúp nhà.',
+      'Bạn Mèo Mướp làm việc rất có trách nhiệm: ban ngày sưởi nắng thật ngoan, ban đêm mở đôi mắt sáng long lanh canh giữ kho thóc bình yên cho cả nhà ngủ ngon.',
+      'Từ đó, mỗi khi thấy Mèo Mướp đi tuần, bạn Chuột ngượng ngùng chạy trốn vào góc nhỏ. Còn Mèo Mướp luôn được cả nhà yêu quý vì tính thật thà, chăm chỉ.'
+    ],
+    whisper: 'Nếu lỡ làm sai một chuyện nhỏ, mình nên dũng cảm nói thật với ba mẹ đúng không con?',
+    goodnight: 'Chúc bé ngủ thật ngon bên tiếng gừ gừ ấm áp của bạn Mèo Mướp nhé! 🐱✨',
+    sceneType: 'cat-mouse-granary',
+  },
+  {
+    id: 'su-tich-cay-ngo',
+    title: 'Sự Tích Cây Ngô Vàng',
+    subtitle: 'Bắp ngô gói kỹ trong lớp áo lá xanh như em bé nằm trong chăn',
+    category: 'folktale',
+    categoryLabel: 'Cổ tích Việt Nam',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#14281d', '#365314', '#fde047'],
+    emoji: '🌽',
+    summary: 'Bắp ngô vàng óng được bọc ấm áp trong nhiều lớp áo lá xanh mướt cùng chùm râu mềm, mang hương vị ngọt bùi đến với mọi gia đình.',
+    pages: [
+      'Ngày xưa trên vùng đồi cao, bà con chỉ mới biết trồng vài loại củ nhỏ nên mùa đông về thường thiếu lương thực ấm bụng.',
+      'Một đêm trăng tròn, cô tiên Mùa Màng ghé thăm bản làng và tặng cho các bạn nhỏ những hạt giống màu vàng óng như những hạt nắng thu nhỏ.',
+      'Bà con gieo hạt xuống đất nâu màu mỡ, ngày ngày tưới nước mát. Cây lớn lên thật nhanh, thân vươn cao vững chãi và trổ cờ mềm mại đung đưa trong gió.',
+      'Bên nách lá mọc ra những bắp tròn được quấn kỹ trong nhiều lớp áo lá xanh ấm áp, phía trên có chùm râu tơ mềm mượt. Bóc lớp áo xanh ra là hàng trăm hạt ngô vàng đều tăm tắp.',
+      'Mỗi tối trời se lạnh, cả nhà quây quần bên bếp lửa nướng bắp ngô thơm lừng, cảm thấy mùa đông bỗng ấm áp và hạnh phúc biết bao.'
+    ],
+    whisper: 'Con có thấy bắp ngô cuộn tròn trong lớp áo lá xanh giống như con đang đắp chăn ấm không?',
+    goodnight: 'Cuộn tròn trong chiếc chăn êm và ngủ thật ngon như hạt ngô vàng nhé bé yêu! 🌽🌙',
+    sceneType: 'golden-corn-field',
+  },
 ];
 
 // Tạo hình minh họa SVG ban đêm theo từng truyện và số trang
@@ -2092,6 +2532,192 @@ export function renderStoryIllustration(story, pageIndex = 0, scope = 'card') {
         <ellipse cx="246" cy="160" rx="42" ry="22" fill="#e2e8f0"/>
         <circle cx="270" cy="144" r="14" fill="#f8fafc"/>
         <path d="M196 150 Q210 138 224 150" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      `;
+      break;
+    case 'tet-bamboo-pole':
+      centerArt = `
+        <rect x="204" y="48" width="12" height="164" rx="5" fill="#22c55e"/>
+        <line x1="168" y1="78" x2="252" y2="78" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+        <line x1="184" y1="78" x2="184" y2="112" stroke="#fef08a" stroke-width="2"/>
+        <circle cx="184" cy="120" r="11" fill="#ef4444" stroke="#fde047" stroke-width="2"/>
+        <line x1="236" y1="78" x2="236" y2="108" stroke="#fef08a" stroke-width="2"/>
+        <polygon points="226,108 246,108 242,126 230,126" fill="#f59e0b"/>
+        <ellipse cx="234" cy="60" rx="22" ry="8" transform="rotate(-18 234 60)" fill="#4ade80"/>
+      `;
+      break;
+    case 'kitchen-carp':
+      centerArt = `
+        <path d="M0 174 Q105 158 210 174 T420 174 L420 220 L0 220 Z" fill="#1e3a8a" opacity="0.65"/>
+        <ellipse cx="204" cy="138" rx="46" ry="22" fill="#f97316"/>
+        <polygon points="246,138 278,116 274,160" fill="#fb923c"/>
+        <polygon points="196,116 218,98 220,120" fill="#fde047"/>
+        <circle cx="176" cy="134" r="3.5" fill="#1e293b"/>
+        <circle cx="138" cy="122" r="5" fill="#fef08a" opacity="0.8"/><circle cx="122" cy="104" r="7" fill="#bae6fd" opacity="0.6"/>
+      `;
+      break;
+    case 'west-lake-buffalo':
+      centerArt = `
+        <rect x="0" y="156" width="420" height="64" fill="#0369a1" opacity="0.78"/>
+        <ellipse cx="210" cy="168" rx="96" ry="12" fill="#38bdf8" opacity="0.35"/>
+        <ellipse cx="210" cy="136" rx="44" ry="24" fill="#eab308"/>
+        <circle cx="164" cy="126" r="16" fill="#facc15"/>
+        <path d="M154 114 Q142 96 158 104 M172 114 Q182 96 168 104" stroke="#fef08a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      `;
+      break;
+    case 'one-pillar-pagoda':
+      centerArt = `
+        <rect x="0" y="168" width="420" height="52" fill="#0e7490" opacity="0.72"/>
+        <rect x="200" y="130" width="20" height="58" rx="4" fill="#cbd5e1"/>
+        <rect x="164" y="106" width="92" height="28" rx="4" fill="#991b1b"/>
+        <path d="M142 108 Q210 68 278 108 Z" fill="#b45309" stroke="#fde68a" stroke-width="2.5"/>
+        <ellipse cx="144" cy="186" rx="28" ry="8" fill="#15803d"/><circle cx="144" cy="176" r="9" fill="#f472b6"/>
+        <ellipse cx="276" cy="186" rx="28" ry="8" fill="#15803d"/><circle cx="276" cy="176" r="9" fill="#fbcfe8"/>
+      `;
+      break;
+    case 'comay-meadow':
+      centerArt = `
+        <path d="M0 176 Q140 156 280 176 T420 168 L420 220 L0 220 Z" fill="#166534"/>
+        <line x1="150" y1="184" x2="144" y2="112" stroke="#4ade80" stroke-width="3"/>
+        <line x1="210" y1="184" x2="210" y2="96" stroke="#4ade80" stroke-width="3.5"/>
+        <line x1="270" y1="184" x2="276" y2="116" stroke="#4ade80" stroke-width="3"/>
+        <ellipse cx="144" cy="108" rx="10" ry="20" fill="#c084fc"/>
+        <ellipse cx="210" cy="92" rx="12" ry="24" fill="#d8b4fe"/>
+        <ellipse cx="276" cy="112" rx="10" ry="20" fill="#a855f7"/>
+      `;
+      break;
+    case 'cockscomb-flower':
+      centerArt = `
+        <rect x="205" y="138" width="10" height="76" rx="4" fill="#16a34a"/>
+        <ellipse cx="182" cy="174" rx="22" ry="9" transform="rotate(-24 182 174)" fill="#22c55e"/>
+        <ellipse cx="238" cy="174" rx="22" ry="9" transform="rotate(24 238 174)" fill="#22c55e"/>
+        <path d="M168 138 Q166 94 190 108 Q210 74 230 108 Q254 94 252 138 Z" fill="#ef4444"/>
+        <path d="M180 138 Q186 106 210 96 Q234 106 240 138 Z" fill="#fb7185"/>
+      `;
+      break;
+    case 'sea-morning-glory':
+      centerArt = `
+        <rect x="0" y="148" width="420" height="32" fill="#0284c7" opacity="0.65"/>
+        <path d="M0 174 Q210 158 420 174 L420 220 L0 220 Z" fill="#ca8a04" opacity="0.82"/>
+        <path d="M90 194 Q170 178 240 190 T350 186" stroke="#16a34a" stroke-width="4" fill="none"/>
+        <circle cx="148" cy="176" r="16" fill="#c084fc"/><circle cx="148" cy="176" r="6" fill="#fef08a"/>
+        <circle cx="222" cy="172" r="18" fill="#d8b4fe"/><circle cx="222" cy="172" r="6" fill="#fef08a"/>
+        <circle cx="292" cy="180" r="15" fill="#a855f7"/><circle cx="292" cy="180" r="5" fill="#fef08a"/>
+      `;
+      break;
+    case 'parasol-tree-lute':
+      centerArt = `
+        <rect x="198" y="128" width="24" height="84" rx="6" fill="#78350f"/>
+        <circle cx="210" cy="102" r="52" fill="#15803d"/>
+        <circle cx="182" cy="96" r="14" fill="#c084fc"/><circle cx="236" cy="98" r="14" fill="#e9d5ff"/>
+        <circle cx="210" cy="82" r="15" fill="#f472b6"/>
+        <text x="122" y="124" font-size="22" fill="#fde047">♪</text>
+        <text x="292" y="114" font-size="24" fill="#fef08a">♫</text>
+      `;
+      break;
+    case 'dill-herb-cloud':
+      centerArt = `
+        <path d="M0 182 Q210 166 420 182 L420 220 L0 220 Z" fill="#14532d"/>
+        <line x1="210" y1="196" x2="210" y2="96" stroke="#4ade80" stroke-width="4"/>
+        <path d="M210 156 L172 132 M210 144 L248 122 M210 124 L178 102 M210 116 L242 96" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="172" cy="130" r="7" fill="#fef08a"/><circle cx="248" cy="120" r="7" fill="#fef08a"/>
+        <circle cx="210" cy="92" r="10" fill="#fde047"/>
+      `;
+      break;
+    case 'busy-ant-hill':
+      centerArt = `
+        <path d="M88 220 Q210 112 332 220 Z" fill="#92400e"/>
+        <ellipse cx="186" cy="164" rx="10" ry="7" fill="#1c1917"/>
+        <ellipse cx="202" cy="164" rx="8" ry="6" fill="#1c1917"/>
+        <circle cx="216" cy="162" r="7" fill="#1c1917"/>
+        <circle cx="204" cy="144" r="12" fill="#fde047"/>
+      `;
+      break;
+    case 'green-tea-mountain':
+      centerArt = `
+        <path d="M0 176 Q110 120 220 170 T420 152 L420 220 L0 220 Z" fill="#166534"/>
+        <path d="M0 196 Q140 148 280 188 T420 174 L420 220 L0 220 Z" fill="#15803d"/>
+        <ellipse cx="210" cy="126" rx="22" ry="12" fill="#86efac" transform="rotate(-24 210 126)"/>
+        <ellipse cx="232" cy="126" rx="22" ry="12" transform="rotate(24 232 126)" fill="#4ade80"/>
+        <path d="M206 96 Q212 80 218 96 M224 94 Q230 78 236 94" stroke="#e0f2fe" stroke-width="2.5" fill="none" opacity="0.8"/>
+      `;
+      break;
+    case 'spring-arrival':
+      centerArt = `
+        <path d="M0 178 Q210 156 420 178 L420 220 L0 220 Z" fill="#15803d"/>
+        <circle cx="210" cy="116" r="32" fill="#fde047" opacity="0.88"/>
+        <circle cx="144" cy="166" r="14" fill="#f472b6"/><circle cx="144" cy="166" r="5" fill="#fef08a"/>
+        <circle cx="210" cy="162" r="16" fill="#fbcfe8"/><circle cx="210" cy="162" r="6" fill="#fde047"/>
+        <circle cx="276" cy="166" r="14" fill="#c084fc"/><circle cx="276" cy="166" r="5" fill="#fef08a"/>
+      `;
+      break;
+    case 'five-marble-peaks':
+      centerArt = `
+        <rect x="0" y="176" width="420" height="44" fill="#0369a1" opacity="0.75"/>
+        <polygon points="48,184 96,118 144,184" fill="#475569"/>
+        <polygon points="108,184 156,102 204,184" fill="#64748b"/>
+        <polygon points="164,184 210,84 256,184" fill="#94a3b8"/>
+        <polygon points="216,184 264,106 312,184" fill="#64748b"/>
+        <polygon points="276,184 324,122 372,184" fill="#475569"/>
+      `;
+      break;
+    case 'coconut-palm-night':
+      centerArt = `
+        <path d="M0 182 Q210 166 420 182 L420 220 L0 220 Z" fill="#0e7490" opacity="0.72"/>
+        <path d="M214 206 Q198 152 210 100" stroke="#92400e" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M210 100 Q154 84 128 116 M210 100 Q168 68 148 82 M210 100 Q266 84 292 116 M210 100 Q252 68 272 82" stroke="#22c55e" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="202" cy="112" r="10" fill="#15803d"/><circle cx="218" cy="112" r="10" fill="#166534"/>
+      `;
+      break;
+    case 'tan-vien-mountain':
+      centerArt = `
+        <polygon points="74,220 168,104 262,220" fill="#166534"/>
+        <polygon points="154,220 248,88 342,220" fill="#15803d"/>
+        <polygon points="222,122 248,88 274,122" fill="#e2e8f0" opacity="0.75"/>
+        <ellipse cx="144" cy="146" rx="44" ry="12" fill="#f8fafc" opacity="0.35"/>
+        <ellipse cx="288" cy="134" rx="48" ry="12" fill="#f8fafc" opacity="0.35"/>
+      `;
+      break;
+    case 'golden-paddy-grain':
+      centerArt = `
+        <path d="M0 174 Q210 156 420 174 L420 220 L0 220 Z" fill="#ca8a04"/>
+        <path d="M164 196 Q178 122 220 104" stroke="#fde047" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M256 196 Q242 122 200 104" stroke="#facc15" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="210" cy="108" rx="14" ry="22" fill="#fef08a"/>
+      `;
+      break;
+    case 'pineapple-garden':
+      centerArt = `
+        <path d="M210 92 L192 64 L206 82 L210 54 L214 82 L228 64 Z" fill="#22c55e"/>
+        <ellipse cx="210" cy="144" rx="38" ry="48" fill="#eab308"/>
+        <path d="M182 126 L238 162 M182 162 L238 126 M192 108 L236 138 M184 148 L228 178" stroke="#b45309" stroke-width="2.5" opacity="0.65"/>
+      `;
+      break;
+    case 'papaya-bird-tree':
+      centerArt = `
+        <rect x="200" y="102" width="20" height="110" rx="6" fill="#78350f"/>
+        <circle cx="176" cy="94" r="24" fill="#15803d"/><circle cx="210" cy="80" r="28" fill="#16a34a"/><circle cx="244" cy="94" r="24" fill="#15803d"/>
+        <ellipse cx="192" cy="126" rx="12" ry="18" fill="#fb923c"/>
+        <ellipse cx="228" cy="126" rx="12" ry="18" fill="#f97316"/>
+        <ellipse cx="210" cy="136" rx="11" ry="16" fill="#facc15"/>
+      `;
+      break;
+    case 'cat-mouse-granary':
+      centerArt = `
+        <rect x="116" y="138" width="188" height="72" rx="12" fill="#92400e" opacity="0.65"/>
+        <circle cx="210" cy="142" r="30" fill="#fb923c"/>
+        <polygon points="184,126 190,102 204,118" fill="#fb923c"/>
+        <polygon points="236,126 230,102 216,118" fill="#fb923c"/>
+        <circle cx="199" cy="138" r="4" fill="#fef08a"/><circle cx="221" cy="138" r="4" fill="#fef08a"/>
+        <path d="M204 150 Q210 156 216 150" stroke="#431407" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      `;
+      break;
+    case 'golden-corn-field':
+      centerArt = `
+        <ellipse cx="210" cy="134" rx="28" ry="52" fill="#facc15"/>
+        <path d="M188 118 L232 118 M184 134 L236 134 M188 150 L232 150" stroke="#ca8a04" stroke-width="2.5" opacity="0.7"/>
+        <path d="M178 144 Q182 192 210 198 Q194 172 178 144 Z" fill="#22c55e"/>
+        <path d="M242 144 Q238 192 210 198 Q226 172 242 144 Z" fill="#16a34a"/>
+        <path d="M204 82 Q210 66 216 82" stroke="#fde68a" stroke-width="3" fill="none"/>
       `;
       break;
     default:
