@@ -999,7 +999,7 @@ export const BEDTIME_STORIES = [
 ];
 
 // Tạo hình minh họa SVG ban đêm theo từng truyện và số trang
-export function renderStoryIllustration(story, pageIndex = 0) {
+export function renderStoryIllustration(story, pageIndex = 0, scope = 'card') {
   const [c1, c2, accent] = story.palette || ['#1e1b4b', '#312e81', '#fde68a'];
   const moonX = 330 - (pageIndex % 4) * 18;
   const moonY = 54 + (pageIndex % 3) * 6;
@@ -1467,15 +1467,17 @@ export function renderStoryIllustration(story, pageIndex = 0) {
     `<text x="318" y="96" font-size="18" fill="#fde68a" font-weight="700" opacity="0.9">z</text><text x="334" y="82" font-size="22" fill="#fef08a" font-weight="700" opacity="0.85">Z</text><text x="352" y="68" font-size="16" fill="#e9d5ff" opacity="0.8">✨</text>`,
   ][pageIndex % 5];
 
+  const gradId = `sky-${scope}-${story.id}-${pageIndex}`;
+
   return `
     <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${story.title}">
       <defs>
-        <linearGradient id="sky-${story.id}-${pageIndex}" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="${c1}"/>
           <stop offset="100%" stop-color="${c2}"/>
         </linearGradient>
       </defs>
-      <rect width="420" height="220" fill="url(#sky-${story.id}-${pageIndex})"/>
+      <rect width="420" height="220" fill="url(#${gradId})"/>
       <circle cx="54" cy="36" r="2.2" fill="#fffbeb" opacity="0.85"/>
       <circle cx="118" cy="52" r="1.8" fill="#e9d5ff" opacity="0.8"/>
       <circle cx="192" cy="28" r="2.5" fill="#fde68a" opacity="0.9"/>

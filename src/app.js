@@ -11,11 +11,19 @@ const state = {
   currentStory: null,
   pageIndex: 0,
   autoPlay: false,
+  autoPlayTimer: null,
   dimMode: false,
   timerSec: 0,
   timerInterval: null,
   progress: loadProgress(),
 };
+
+function clearAutoPlayTimer() {
+  if (state.autoPlayTimer) {
+    clearTimeout(state.autoPlayTimer);
+    state.autoPlayTimer = null;
+  }
+}
 
 function loadProgress() {
   try {
@@ -111,7 +119,7 @@ function renderStoriesGrid() {
       return `
         <article class="story-card" data-story-id="${story.id}" tabindex="0" role="button" aria-label="Đọc truyện ${story.title}">
           <div class="story-cover">
-            ${renderStoryIllustration(story, 0)}
+            ${renderStoryIllustration(story, 0, 'card')}
             <div class="card-badges">
               <span class="badge-pill">${story.emoji} ${story.duration}</span>
               ${isDone ? '<span class="badge-pill badge-done">⭐ Đã nghe</span>' : ''}
@@ -146,6 +154,7 @@ function openStory(storyId) {
   const story = BEDTIME_STORIES.find((s) => s.id === storyId);
   if (!story) return;
 
+  clearAutoPlayTimer();
   audioEngine.stopSpeech();
   state.currentStory = story;
   state.pageIndex = 0;
@@ -160,6 +169,7 @@ function openStory(storyId) {
 }
 
 function closeStory() {
+  clearAutoPlayTimer();
   audioEngine.stopSpeech();
   state.autoPlay = false;
   state.currentStory = null;
@@ -204,7 +214,7 @@ function renderReader() {
   $('#btnToggleFav').textContent = isFav ? '❤️' : '🤍';
   $('#readerTitle').textContent = story.title;
   $('#readerSubtitle').textContent = story.subtitle;
-  $('#readerIllustration').innerHTML = renderStoryIllustration(story, idx);
+  $('#readerIllustration').innerHTML = renderStoryIllustration(story, idx, 'stage');
   $('#pageLabel').textContent = `Trang ${idx + 1} / ${totalPages}`;
   $('#readerText').textContent = story.pages[idx];
 
@@ -225,6 +235,7 @@ function renderReader() {
 }
 
 function speakCurrentPage() {
+  clearAutoPlayTimer();
   const story = state.currentStory;
   if (!story) return;
   const isLast = state.pageIndex === story.pages.length - 1;
@@ -242,8 +253,10 @@ function speakCurrentPage() {
         if (state.pageIndex < state.currentStory.pages.length - 1) {
           state.pageIndex += 1;
           renderReader();
-          setTimeout(() => {
-            if (state.autoPlay) speakCurrentPage();
+          clearAutoPlayTimer();
+          state.autoPlayTimer = setTimeout(() => {
+            state.autoPlayTimer = null;
+            if (state.autoPlay && state.currentStory) speakCurrentPage();
           }, 850);
         } else {
           state.autoPlay = false;
@@ -253,6 +266,7 @@ function speakCurrentPage() {
       }
     },
     onError: (msg) => {
+      clearAutoPlayTimer();
       state.autoPlay = false;
       updateSpeakButtons();
       if (msg) showToast(msg);
@@ -260,6 +274,7 @@ function speakCurrentPage() {
   });
 
   if (!ok) {
+    clearAutoPlayTimer();
     state.autoPlay = false;
     updateSpeakButtons();
   }
@@ -301,8 +316,9 @@ function startSleepTimer(minutes) {
     if (state.timerSec <= 0) {
       clearInterval(state.timerInterval);
       state.timerInterval = null;
+      clearAutoPlayTimer();
       state.autoPlay = false;
-      audioEngine.fadeOutAll();
+      audioEngine.fadeOutAll(() => updateAmbientUI());
       updateSpeakButtons();
       updateAmbientUI();
       $('#timerStatus').textContent = '🌙 Đã hết giờ — nhạc và giọng đọc đã tắt êm dịu.';
@@ -314,7 +330,14 @@ function startSleepTimer(minutes) {
 }
 
 function bindEvents() {
-  $('#brandHome').addEventListener('click', closeStory);
+  const brandHome = $('#brandHome');
+  brandHome.addEventListener('click', closeStory);
+  brandHome.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      closeStory();
+    }
+  });
   $('#btnBackLibrary').addEventListener('click', closeStory);
 
   $('#btnRandomStory').addEventListener('click', () => {
@@ -334,6 +357,7 @@ function bindEvents() {
   // Điều khiển trong Reader
   $('#btnPrevPage').addEventListener('click', () => {
     if (!state.currentStory || state.pageIndex === 0) return;
+    clearAutoPlayTimer();
     audioEngine.stopSpeech();
     state.autoPlay = false;
     state.pageIndex -= 1;
@@ -342,6 +366,7 @@ function bindEvents() {
 
   $('#btnNextPage').addEventListener('click', () => {
     if (!state.currentStory) return;
+    clearAutoPlayTimer();
     audioEngine.stopSpeech();
     state.autoPlay = false;
     if (state.pageIndex < state.currentStory.pages.length - 1) {
@@ -370,9 +395,12 @@ function bindEvents() {
 
   $('#btnSpeakToggle').addEventListener('click', () => {
     if (audioEngine.isSpeaking) {
+      clearAutoPlayTimer();
       state.autoPlay = false;
       audioEngine.stopSpeech();
       updateSpeakButtons();
+    } else if (audioEngine.isSpeechPending) {
+      return;
     } else {
       speakCurrentPage();
     }
@@ -380,10 +408,12 @@ function bindEvents() {
 
   $('#btnAutoPlay').addEventListener('click', () => {
     if (state.autoPlay) {
+      clearAutoPlayTimer();
       state.autoPlay = false;
       audioEngine.stopSpeech();
       updateSpeakButtons();
     } else {
+      clearAutoPlayTimer();
       state.autoPlay = true;
       speakCurrentPage();
     }
@@ -391,7 +421,7 @@ function bindEvents() {
 
   $$('.speed-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
-      audioEngine.speechRate = Number(btn.dataset.rate) || 0.85;
+      audioEngine.setSpeechRate(Number(btn.dataset.rate) || 0.82);
       $$('.speed-chip').forEach((b) => b.classList.toggle('active', b === btn));
       showToast(`Đã chỉnh giọng đọc: ${btn.textContent.trim()}`);
     });
