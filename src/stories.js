@@ -1,4 +1,4 @@
-// 20 câu chuyện trước khi ngủ dịu dàng cho trẻ mầm non (2–6 tuổi) + trình vẽ minh họa SVG ban đêm
+// 30 câu chuyện trước khi ngủ dịu dàng cho trẻ mầm non (2–6 tuổi) + trình vẽ minh họa SVG ban đêm
 
 export const BEDTIME_STORIES = [
   {
@@ -441,6 +441,226 @@ export const BEDTIME_STORIES = [
     goodnight: 'Cảm ơn con đã đến bên ba mẹ! Chúc con một giấc ngủ tràn đầy yêu thương! 💖🌙',
     sceneType: 'gratitude-heart',
   },
+  {
+    id: 'chu-voi-con-ngu-giuong-rieng',
+    title: 'Voi Con Ngủ Trên Chiếc Giường Riêng',
+    subtitle: 'Giường nhỏ của riêng mình thật êm và ấm áp',
+    category: 'family',
+    categoryLabel: 'Yêu thương gia đình',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#312e81', '#fde68a'],
+    emoji: '🐘',
+    summary: 'Voi Con rất tự hào khi có chiếc giường gỗ nhỏ xinh của riêng mình, có bạn gấu ôm và ba mẹ ở ngay phòng bên cạnh.',
+    pages: [
+      'Hôm nay Voi Con lớn thêm một chút rồi. Chú có một chiếc giường gỗ nhỏ xinh trải ga màu xanh nhạt in hình những đám mây cười.',
+      'Voi Con đặt bạn thỏ bông vào góc gối, kéo chiếc chăn mỏng lên tận vai rồi vẫy vòi thật khẽ: "Chăn êm quá đi thôi!"',
+      'Mẹ Voi ngồi bên mép giường hôn nhẹ lên trán chú và mỉm cười: "Con giỏi lắm! Ba mẹ ở ngay phòng bên cạnh, lúc nào cũng luôn ở gần con."',
+      'Voi Con ôm bạn thỏ bông vào lòng, hít một hơi thật sâu mùi chăn thơm nắng mới rồi thả lỏng cả bốn chân.',
+      'Trên chiếc giường nhỏ của riêng mình, Voi Con thấy vừa ấm áp vừa tự hào, và chú ngủ say sưa đến tận sáng mai.'
+    ],
+    whisper: 'Chiếc giường của con tối nay có chỗ nào êm nhất nào?',
+    goodnight: 'Con thật giỏi và luôn được ba mẹ yêu thương. Chúc bé ngủ thật ngon! 🐘💛',
+    sceneType: 'elephant-bed',
+  },
+  {
+    id: 'hai-anh-em-nha-gau-chuc-ngu-ngon',
+    title: 'Hai Anh Em Gấu Chúc Nhau Ngủ Ngon',
+    subtitle: 'Có anh em ở bên, buổi tối thêm thật vui và ấm',
+    category: 'family',
+    categoryLabel: 'Yêu thương gia đình',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#2e1d3b', '#4c1d95', '#fed7aa'],
+    emoji: '🐻‍❄️',
+    summary: 'Gấu Anh đắp lại góc chăn cho Gấu Em và hai anh em cùng gửi nhau lời chúc ngủ ngon ngọt ngào trước khi khép mắt.',
+    pages: [
+      'Trong ngôi nhà gỗ ấm cúng trên đồi tuyết êm, Gấu Anh và Gấu Em đã đánh răng sạch sẽ và mặc bộ đồ ngủ thật mềm.',
+      'Gấu Em nằm trên chiếc đệm bông bên trái, còn Gấu Anh nằm ngay bên cạnh. Cả hai cùng ngước nhìn ngôi sao dán trên trần nhà.',
+      'Gấu Anh nhẹ nhàng kéo lại góc chăn cho em rồi thì thầm: "Em ngủ ngon nhé, sáng mai anh sẽ cùng em nặn người tuyết nhỏ."',
+      'Gấu Em cười tít mắt, đưa bàn tay nhỏ nắm khẽ tay anh một cái: "Anh cũng ngủ ngon nha!"',
+      'Hai anh em nhà Gấu cùng hít thở đều đặn, chìm vào giấc ngủ bình yên dưới ánh đèn vàng dịu nhẹ.'
+    ],
+    whisper: 'Tối nay con muốn gửi lời chúc ngủ ngon đến ai trong nhà mình nào?',
+    goodnight: 'Chúc bé yêu và cả nhà mình một đêm thật ấm áp và bình an! 🐻‍❄️✨',
+    sceneType: 'two-bears',
+  },
+  {
+    id: 'khuc-hat-ru-cua-ba-ngoai',
+    title: 'Chiếc Quạt Nan Và Lời Ru Của Bà',
+    subtitle: 'Làn gió mát từ bàn tay bà đưa bé vào mơ',
+    category: 'family',
+    categoryLabel: 'Yêu thương gia đình',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1f2937', '#334155', '#fde68a'],
+    emoji: '👵',
+    summary: 'Đêm hè dịu mát, bà ngoại phe phẩy chiếc quạt nan tre và ngân nga câu hát ru êm đềm bên chiếc giường của bé.',
+    pages: [
+      'Đêm mùa hè ngoài hiên có tiếng gió thổi qua hàng cau thật khẽ. Trong nhà, bé nằm ngoan bên cạnh bà ngoại hiền từ.',
+      'Bà cầm chiếc quạt nan tre mộc mạc, phe phẩy từng nhịp thật chậm rãi: "Phẩy nhẹ... mát êm... phẩy nhẹ... mát êm..."',
+      'Mùi hương dầu tràm dịu nhẹ và giọng hát ru ngân nga của bà làm cả căn phòng trở nên thật bình yên.',
+      'Làn gió mát từ chiếc quạt nan lướt qua mái tóc mềm, làm đôi mí mắt của bé dần dần nặng trĩu.',
+      'Bé mỉm cười nép sát vào cánh tay bà và ngủ một giấc thật sâu trong lời ru ngọt ngào.'
+    ],
+    whisper: 'Con có thích nghe ba mẹ hoặc ông bà hát ru thật khẽ trước khi ngủ không?',
+    goodnight: 'Chúc bé ngủ thật mát lành và êm đềm như trong vòng tay của bà nhé! 🌙💛',
+    sceneType: 'grandma-fan',
+  },
+  {
+    id: 'chu-vit-con-tim-chiec-goi-mem',
+    title: 'Vịt Con Bơi Về Tổ Ấm',
+    subtitle: 'Đôi cánh mềm của mẹ ôm trọn cả đàn vịt nhỏ',
+    category: 'nature',
+    categoryLabel: 'Bạn nhỏ thiên nhiên',
+    age: '2–5 tuổi',
+    duration: '3 phút',
+    palette: ['#0c2d48', '#145374', '#fef08a'],
+    emoji: '🦆',
+    summary: 'Hết một ngày bơi lội vui vẻ dưới ao, chú Vịt Con lông vàng rũ sạch nước rồi chui vào dưới đôi cánh ấm áp của Vịt Mẹ.',
+    pages: [
+      'Cả ngày hôm nay, chú Vịt Con lông vàng đã bơi vòng quanh chiếc ao nhỏ, đuổi theo những chiếc lá rơi trên mặt nước.',
+      'Khi nắng chiều tắt dần, mặt ao trở nên êm ả. Vịt Mẹ gọi khẽ: "Cạp... cạp... trời tối rồi, các con về tổ thôi nào!"',
+      'Vịt Con lạch bạch bước lên bờ cỏ mềm, lắc nhẹ bộ lông bông cho khô ráo rồi chạy tới bên mẹ.',
+      'Vịt Mẹ dang rộng đôi cánh êm ái như chiếc chăn lông vũ. Vịt Con rúc cái mỏ nhỏ xinh vào dưới cánh mẹ thật ấm.',
+      'Ngoài ao chỉ còn tiếng nước vỗ rì rào thật khẽ, còn trong tổ ấm, Vịt Con đã ngủ say từ lúc nào.'
+    ],
+    whisper: 'Con có muốn rúc vào chăn ấm giống chú Vịt Con nằm dưới cánh mẹ không?',
+    goodnight: 'Chúc chú Vịt Con nhỏ của ba mẹ ngủ thật ấm áp và ngon giấc nhé! 🦆🌙',
+    sceneType: 'duck-nest',
+  },
+  {
+    id: 'chu-ca-heo-va-bong-bong-trang',
+    title: 'Cá Heo Nhỏ Thổi Bong Bóng Trăng',
+    subtitle: 'Những quả bóng nước tròn xoe bay lên bầu trời đêm',
+    category: 'nature',
+    categoryLabel: 'Bạn nhỏ thiên nhiên',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#082f49', '#0369a1', '#bae6fd'],
+    emoji: '🐬',
+    summary: 'Dưới làn nước biển mát lành, chú Cá Heo Nhỏ thổi những bong bóng tròn phản chiếu ánh trăng rồi nhẹ nhàng chìm vào giấc ngủ.',
+    pages: [
+      'Đêm xuống, mặt biển xanh thẳm trở nên phẳng lặng như một tấm lụa mềm. Ánh trăng tròn soi xuống mặt nước lấp lánh.',
+      'Chú Cá Heo Nhỏ bơi thật chậm cùng đàn cá bạc, khẽ thổi ra từng quả bong bóng nước tròn xoe và trong veo.',
+      'Quả bong bóng thứ nhất nổi lên mặt biển, mang theo ánh sáng dịu của vầng trăng. Quả thứ hai nhẹ nhàng tan vào làn gió mát.',
+      'Cá Heo Nhỏ bơi chậm lại, chậm lại nữa... đôi vây khẽ khàng thả lỏng theo nhịp sóng biển ru êm.',
+      'Giữa lòng đại dương bình yên, chú Cá Heo Nhỏ nhắm mắt trôi êm trong giấc mơ toàn những hạt ngọc lung linh.'
+    ],
+    whisper: 'Mình cùng thử thổi một hơi thật nhẹ giống chú Cá Heo thổi bong bóng nhé!',
+    goodnight: 'Chúc bé ngủ thật êm và nhẹ nhàng như dòng nước biển đêm nay! 🐬✨',
+    sceneType: 'dolphin-bubbles',
+  },
+  {
+    id: 'chu-buom-nho-dau-tren-canh-hoa',
+    title: 'Bướm Nhỏ Xếp Cánh Trên Bông Hoa',
+    subtitle: 'Đôi cánh xinh nghỉ ngơi sau một ngày bay lượn',
+    category: 'nature',
+    categoryLabel: 'Bạn nhỏ thiên nhiên',
+    age: '2–5 tuổi',
+    duration: '3 phút',
+    palette: ['#1a1a3d', '#312e81', '#fbcfe8'],
+    emoji: '🦋',
+    summary: 'Chú Bướm Nhỏ cánh tím đi chào tạm biệt các bông hoa trong vườn rồi xếp gọn đôi cánh ngủ trên nụ hoa hồng.',
+    pages: [
+      'Ban ngày, chú Bướm Nhỏ có đôi cánh màu tím nhạt bay lượn khắp khu vườn đầy nắng và hương hoa.',
+      'Khi những ngôi sao đầu tiên xuất hiện trên bầu trời, đôi cánh nhỏ của Bướm cũng bắt đầu thấy mỏi rồi.',
+      'Bướm Nhỏ bay nhẹ đến một nụ hoa hồng mềm mịn, khẽ hỏi: "Hoa hồng ơi, đêm nay cho mình ngủ nhờ nhé!"',
+      'Bông hoa hồng tỏa hương thơm dịu dàng như gật đầu đồng ý. Bướm Nhỏ xếp gọn hai cánh lại thật ngay ngắn.',
+      'Gió đêm đung đưa cành hoa thật khẽ như chiếc nôi êm, ru cả Bướm Nhỏ và bông hoa ngủ thật sâu.'
+    ],
+    whisper: 'Đôi tay và đôi chân của con đã sẵn sàng nằm yên nghỉ ngơi như đôi cánh Bướm Nhỏ chưa?',
+    goodnight: 'Ngủ thật ngon và mơ về khu vườn đầy hoa thơm nhé bé yêu! 🦋🌸',
+    sceneType: 'butterfly-flower',
+  },
+  {
+    id: 'chiec-thuyen-giay-tren-song-sao',
+    title: 'Chiếc Thuyền Giấy Trên Dòng Sông Sao',
+    subtitle: 'Trôi thật êm qua bầu trời lấp lánh ánh bạc',
+    category: 'dream',
+    categoryLabel: 'Bầu trời & Giấc mơ',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#0f172a', '#1e3a8a', '#fef08a'],
+    emoji: '⛵',
+    summary: 'Chiếc thuyền giấy trắng bé gấp buổi chiều bỗng hóa thành con thuyền mơ chở bé lướt êm trên dòng sông đầy sao.',
+    pages: [
+      'Buổi chiều hôm nay, bé đã gấp một chiếc thuyền giấy màu trắng thật xinh đặt ở góc bàn học.',
+      'Khi màn đêm buông xuống và cả nhà đã yên tĩnh, chiếc thuyền giấy khẽ tỏa ra ánh sáng dịu nhẹ như ánh trăng.',
+      'Thuyền nhẹ nhàng lướt trên một dòng sông mềm mại làm từ những đám mây và bụi sao lấp lánh.',
+      'Không có sóng lớn, chỉ có làn nước êm ru đẩy chiếc thuyền trôi thật chậm, thật chậm qua những ngọn đồi yên bình.',
+      'Bé nằm trên chiếc gối mềm mà như đang trôi êm trên con thuyền nhỏ, bình yên chìm vào giấc ngủ ngọt ngào.'
+    ],
+    whisper: 'Con có thấy nằm trên chiếc giường êm giống như đang nằm trên chiếc thuyền trôi nhẹ không?',
+    goodnight: 'Chúc con thuyền giấc mơ đưa bé đến vùng đất thật êm đềm nhé! ⛵⭐',
+    sceneType: 'paper-boat',
+  },
+  {
+    id: 'khinh-khi-cau-cua-nhung-giac-mo',
+    title: 'Khinh Khí Cầu Của Những Giấc Mơ',
+    subtitle: 'Bay thật chậm giữa bầu trời mềm như bông',
+    category: 'dream',
+    categoryLabel: 'Bầu trời & Giấc mơ',
+    age: '3–6 tuổi',
+    duration: '3 phút',
+    palette: ['#1e1b4b', '#3b0764', '#fed7aa'],
+    emoji: '🎈',
+    summary: 'Chiếc khinh khí cầu màu vàng kem bay lững lờ qua những đám mây êm, mang theo một giỏ đầy giấc mơ ngọt ngào.',
+    pages: [
+      'Mỗi buổi tối, một chiếc khinh khí cầu tròn trịa màu vàng kem lại từ từ bay lên giữa bầu trời đêm êm ả.',
+      'Bên dưới chiếc giỏ mây nhỏ có chở đầy những giấc mơ xinh xắn: giấc mơ có cánh đồng hoa, giấc mơ có chú cún con hiền lành.',
+      'Khinh khí cầu bay thật chậm qua những đám mây bông mềm, chẳng hề vội vã một chút nào.',
+      'Đi ngang qua mái nhà của bé, khinh khí cầu thả nhẹ xuống một chiếc lông vũ ánh sáng đậu êm lên chiếc gối trắng.',
+      'Bé khép đôi mắt lại, mỉm cười thật hiền và đón lấy giấc mơ ngọt ngào nhất dành riêng cho mình.'
+    ],
+    whisper: 'Con thích mơ thấy một bạn thú bông đáng yêu hay một khu vườn đầy hoa đẹp?',
+    goodnight: 'Chúc bé bay vào giấc mơ thật nhẹ nhàng và ấm áp nhé! 🎈🌙',
+    sceneType: 'dream-balloon',
+  },
+  {
+    id: 'chiec-chuong-gio-hat-ru',
+    title: 'Chiếc Chuông Gió Hát Ru Bên Hiên',
+    subtitle: 'Tiếng leng keng thật nhỏ hòa cùng gió đêm',
+    category: 'fairy',
+    categoryLabel: 'Cổ tích dịu dàng',
+    age: '2–6 tuổi',
+    duration: '3 phút',
+    palette: ['#172554', '#312e81', '#a5f3fc'],
+    emoji: '🎐',
+    summary: 'Chiếc chuông gió vỏ sò treo bên cửa sổ khẽ ngân lên những tiếng "leng keng" trong trẻo ru bé ngủ thật sâu.',
+    pages: [
+      'Bên khung cửa sổ phòng bé có treo một chiếc chuông gió làm từ những chiếc vỏ sò trắng tinh và hạt cườm xanh biếc.',
+      'Ban ngày, chuông gió đứng im ngắm nắng vàng. Nhưng khi đêm về, cô Gió Mát khẽ ghé qua chạm nhẹ vào từng chiếc vỏ sò.',
+      'Chuông gió ngân lên âm thanh thật trong và nhỏ xíu: "Leng... keng... ngủ ngoan... leng... keng... ngủ ngoan..."',
+      'Mỗi tiếng leng keng dịu dàng rơi xuống như những giọt nhạc nhỏ xíu, vỗ về cho căn phòng thêm phần yên tĩnh.',
+      'Bé lắng nghe tiếng chuông gió thật khẽ rồi từ từ nhắm mắt, thấy lòng nhẹ bẫng và ngủ say lúc nào không hay.'
+    ],
+    whisper: 'Con có thích tiếng chuông gió leng keng thật nhỏ vào buổi tối không?',
+    goodnight: 'Chúc bé ngủ thật bình yên cùng khúc nhạc dịu dàng của gió đêm nhé! 🎐✨',
+    sceneType: 'wind-chime',
+  },
+  {
+    id: 'ong-trang-ke-chuyen-cho-sao-nho',
+    title: 'Ông Trăng Hiền Hậu Và Đàn Sao Nhỏ',
+    subtitle: 'Cả bầu trời cùng nhau đi ngủ thật ngoan',
+    category: 'fairy',
+    categoryLabel: 'Cổ tích dịu dàng',
+    age: '2–5 tuổi',
+    duration: '3 phút',
+    palette: ['#0f172a', '#1e1b4b', '#fde68a'],
+    emoji: '🌕',
+    summary: 'Ông Trăng tròn hiền hậu kể một câu chuyện ngắn thật êm cho đàn sao nhỏ nghe, rồi cả bầu trời cùng yên giấc.',
+    pages: [
+      'Đêm nay ông Trăng tròn vành vạnh, tỏa ra ánh sáng vàng dịu ấm áp khắp bầu trời xanh thẫm.',
+      'Xung quanh ông Trăng là hàng trăm ngôi sao nhỏ xíu đang quây quần nghe ông kể chuyện trước giờ nghỉ ngơi.',
+      'Ông Trăng nói bằng giọng thật trầm và ấm: "Hôm nay các cháu đã tỏa sáng ngoan lắm rồi, giờ mình cùng hạ ánh đèn xuống cho dịu mắt nhé."',
+      'Từng ngôi sao nhỏ nghe lời ông, khẽ nhấp nháy một cái thật hiền rồi kéo những đám mây mỏng đắp lên người.',
+      'Ông Trăng mỉm cười nhìn xuống mặt đất, gửi một tia sáng vàng êm dịu chúc bé yêu cũng ngủ thật ngon.'
+    ],
+    whisper: 'Ông Trăng đang mỉm cười chúc con ngủ ngon đấy, con có muốn vẫy tay chào ông Trăng không?',
+    goodnight: 'Cả bầu trời đã yên giấc rồi, chúc bé yêu ngủ thật sâu và ngon giấc nhé! 🌕⭐',
+    sceneType: 'full-moon-stars',
+  },
 ];
 
 // Tạo hình minh họa SVG ban đêm theo từng truyện và số trang
@@ -661,6 +881,104 @@ export function renderStoryIllustration(story, pageIndex = 0) {
         <circle cx="144" cy="92" r="5" fill="#fef08a"/>
         <circle cx="276" cy="96" r="6" fill="#fef08a"/>
         <circle cx="210" cy="186" r="4" fill="#fde68a"/>
+      `;
+      break;
+    case 'elephant-bed':
+      centerArt = `
+        <rect x="92" y="138" width="236" height="62" rx="14" fill="#93c5fd"/>
+        <rect x="86" y="122" width="16" height="80" rx="6" fill="#92400e"/>
+        <rect x="318" y="134" width="16" height="68" rx="6" fill="#92400e"/>
+        <circle cx="185" cy="134" r="28" fill="#94a3b8"/>
+        <ellipse cx="158" cy="136" rx="16" ry="22" fill="#cbd5e1"/>
+        <path d="M208 136 Q226 142 222 158" stroke="#94a3b8" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M180 128 Q184 132 188 128" stroke="#1e293b" stroke-width="2.4" fill="none"/>
+      `;
+      break;
+    case 'two-bears':
+      centerArt = `
+        <rect x="75" y="152" width="270" height="54" rx="18" fill="#a78bfa"/>
+        <circle cx="165" cy="134" r="26" fill="#f8fafc"/>
+        <circle cx="146" cy="112" r="9" fill="#f8fafc"/><circle cx="184" cy="112" r="9" fill="#f8fafc"/>
+        <circle cx="255" cy="140" r="22" fill="#e2e8f0"/>
+        <circle cx="238" cy="122" r="8" fill="#e2e8f0"/><circle cx="272" cy="122" r="8" fill="#e2e8f0"/>
+        <path d="M156 132 Q160 136 164 132 M168 132 Q172 136 176 132" stroke="#1e293b" stroke-width="2.2" fill="none"/>
+        <path d="M247 138 Q251 142 255 138 M257 138 Q261 142 265 138" stroke="#1e293b" stroke-width="2.2" fill="none"/>
+      `;
+      break;
+    case 'grandma-fan':
+      centerArt = `
+        <path d="M135 162 Q210 72 285 162 Q210 184 135 162 Z" fill="#fde68a" opacity="0.9"/>
+        <line x1="210" y1="168" x2="210" y2="206" stroke="#92400e" stroke-width="7" stroke-linecap="round"/>
+        <path d="M165 156 Q210 110 255 156" stroke="#d97706" stroke-width="2.5" fill="none"/>
+        <path d="M90 105 Q125 95 145 108" stroke="#bae6fd" stroke-width="2.5" fill="none" opacity="0.7"/>
+        <path d="M275 105 Q310 95 330 108" stroke="#bae6fd" stroke-width="2.5" fill="none" opacity="0.7"/>
+      `;
+      break;
+    case 'duck-nest':
+      centerArt = `
+        <path d="M0 172 Q105 160 210 172 T420 172 L420 220 L0 220 Z" fill="#0369a1" opacity="0.7"/>
+        <ellipse cx="210" cy="176" rx="92" ry="26" fill="#92400e"/>
+        <ellipse cx="195" cy="154" rx="40" ry="24" fill="#fef08a"/>
+        <circle cx="164" cy="134" r="18" fill="#fef08a"/>
+        <polygon points="146,134 134,139 148,143" fill="#f97316"/>
+        <circle cx="232" cy="154" r="14" fill="#fde047"/>
+      `;
+      break;
+    case 'dolphin-bubbles':
+      centerArt = `
+        <path d="M0 158 Q105 144 210 158 T420 158 L420 220 L0 220 Z" fill="#0284c7" opacity="0.75"/>
+        <path d="M140 165 Q195 112 275 148 Q242 162 222 174 Q182 158 140 165 Z" fill="#7dd3fc"/>
+        <circle cx="268" cy="108" r="10" fill="#e0f2fe" opacity="0.65"/>
+        <circle cx="290" cy="86" r="14" fill="#e0f2fe" opacity="0.45"/>
+        <circle cx="246" cy="88" r="7" fill="#fef08a" opacity="0.7"/>
+      `;
+      break;
+    case 'butterfly-flower':
+      centerArt = `
+        <rect x="206" y="148" width="8" height="72" fill="#16a34a"/>
+        <circle cx="210" cy="144" r="28" fill="#f472b6"/>
+        <circle cx="210" cy="144" r="12" fill="#fde047"/>
+        <ellipse cx="188" cy="112" rx="22" ry="14" transform="rotate(-25 188 112)" fill="#c4b5fd"/>
+        <ellipse cx="232" cy="112" rx="22" ry="14" transform="rotate(25 232 112)" fill="#c4b5fd"/>
+        <rect x="207" y="102" width="6" height="24" rx="3" fill="#4c1d95"/>
+      `;
+      break;
+    case 'paper-boat':
+      centerArt = `
+        <path d="M0 168 Q105 154 210 168 T420 168 L420 220 L0 220 Z" fill="#1e40af" opacity="0.65"/>
+        <polygon points="130,152 290,152 262,184 158,184" fill="#f8fafc"/>
+        <polygon points="210,88 166,152 254,152" fill="#e0f2fe"/>
+        <circle cx="112" cy="186" r="3" fill="#fef08a"/><circle cx="310" cy="190" r="3.5" fill="#fef08a"/>
+      `;
+      break;
+    case 'dream-balloon':
+      centerArt = `
+        <ellipse cx="210" cy="108" rx="46" ry="52" fill="#fde68a"/>
+        <path d="M210 56 Q182 108 210 160 Q238 108 210 56 Z" fill="#fb923c" opacity="0.75"/>
+        <line x1="194" y1="158" x2="198" y2="178" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="226" y1="158" x2="222" y2="178" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="194" y="178" width="32" height="22" rx="5" fill="#92400e"/>
+      `;
+      break;
+    case 'wind-chime':
+      centerArt = `
+        <rect x="148" y="66" width="124" height="10" rx="5" fill="#cbd5e1"/>
+        <line x1="172" y1="76" x2="172" y2="148" stroke="#e2e8f0" stroke-width="2"/>
+        <line x1="210" y1="76" x2="210" y2="164" stroke="#e2e8f0" stroke-width="2"/>
+        <line x1="248" y1="76" x2="248" y2="142" stroke="#e2e8f0" stroke-width="2"/>
+        <circle cx="172" cy="154" r="12" fill="#a5f3fc"/>
+        <circle cx="210" cy="170" r="14" fill="#fef08a"/>
+        <circle cx="248" cy="148" r="12" fill="#fbcfe8"/>
+      `;
+      break;
+    case 'full-moon-stars':
+      centerArt = `
+        <circle cx="210" cy="126" r="56" fill="#fde68a" opacity="0.18"/>
+        <circle cx="210" cy="126" r="38" fill="#fef08a"/>
+        <path d="M196 122 Q200 126 204 122 M216 122 Q220 126 224 122" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M202 135 Q210 142 218 135" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="136" cy="108" r="6" fill="#fef08a"/><circle cx="284" cy="112" r="6" fill="#fef08a"/>
+        <circle cx="154" cy="166" r="5" fill="#e9d5ff"/><circle cx="268" cy="164" r="5" fill="#e9d5ff"/>
       `;
       break;
     default:
