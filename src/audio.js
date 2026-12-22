@@ -9,7 +9,7 @@ class BedtimeAudioEngine {
     this.lullabyTimer = null;
     this.fadeTimer = null;
     this.noiseNode = null;
-    this.speechRate = 0.82;
+    this.speechRate = 0.85;
     this.isSpeaking = false;
     this.isSpeechPending = false;
     this.speechToken = 0;
@@ -42,7 +42,7 @@ class BedtimeAudioEngine {
 
   setSpeechRate(rate) {
     const num = Number(rate);
-    const clamped = Number.isFinite(num) ? Math.max(0.75, Math.min(1.25, num)) : 0.82;
+    const clamped = Number.isFinite(num) ? Math.max(0.75, Math.min(1.25, num)) : 0.85;
     this.speechRate = clamped;
     if (this.voiceEl) {
       this.voiceEl.playbackRate = clamped;

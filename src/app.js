@@ -421,7 +421,7 @@ function bindEvents() {
 
   $$('.speed-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
-      audioEngine.setSpeechRate(Number(btn.dataset.rate) || 0.82);
+      audioEngine.setSpeechRate(Number(btn.dataset.rate) || 0.85);
       $$('.speed-chip').forEach((b) => b.classList.toggle('active', b === btn));
       showToast(`Đã chỉnh giọng đọc: ${btn.textContent.trim()}`);
     });
