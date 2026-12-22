@@ -1459,6 +1459,14 @@ export function renderStoryIllustration(story, pageIndex = 0) {
       `;
   }
 
+  const pageOverlay = [
+    `<circle cx="72" cy="84" r="3" fill="#fef08a" opacity="0.65"/><circle cx="355" cy="108" r="2.5" fill="#e9d5ff" opacity="0.7"/>`,
+    `<circle cx="96" cy="70" r="3.5" fill="#fef08a" opacity="0.75"/><path d="M55 92 Q78 82 95 96" stroke="#fde68a" stroke-width="2" fill="none" opacity="0.5"/>`,
+    `<circle cx="348" cy="96" r="4" fill="#fde047" opacity="0.7"/><circle cx="88" cy="116" r="3" fill="#bae6fd" opacity="0.7"/>`,
+    `<circle cx="124" cy="64" r="3.5" fill="#fef08a" opacity="0.8"/><text x="330" y="102" font-size="18" fill="#fef08a" opacity="0.8">✦</text>`,
+    `<text x="318" y="96" font-size="18" fill="#fde68a" font-weight="700" opacity="0.9">z</text><text x="334" y="82" font-size="22" fill="#fef08a" font-weight="700" opacity="0.85">Z</text><text x="352" y="68" font-size="16" fill="#e9d5ff" opacity="0.8">✨</text>`,
+  ][pageIndex % 5];
+
   return `
     <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${story.title}">
       <defs>
@@ -1476,6 +1484,7 @@ export function renderStoryIllustration(story, pageIndex = 0) {
       <circle cx="${moonX}" cy="${moonY}" r="24" fill="${accent}" opacity="0.92"/>
       <circle cx="${moonX + 10}" cy="${moonY - 5}" r="20" fill="${c1}"/>
       ${centerArt}
+      ${pageOverlay}
     </svg>
   `;
 }

@@ -556,6 +556,12 @@ body.dim-active .dim-overlay {
   width: 100%;
   height: 240px;
   display: block;
+  animation: pageSceneFade 0.45s ease;
+}
+
+@keyframes pageSceneFade {
+  from { opacity: 0.4; transform: scale(0.99); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .stage-text-card {
