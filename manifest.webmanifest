@@ -1,0 +1,16 @@
+{
+  "name": "Kể Chuyện Trước Khi Ngủ",
+  "short_name": "Chuyện Ru Ngủ",
+  "description": "10 câu chuyện trước khi ngủ dịu êm cho bé, có giọng đọc tiếng Việt, nhạc ru ngủ offline và hẹn giờ tắt.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1124",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

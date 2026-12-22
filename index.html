@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kể Chuyện Trước Khi Ngủ — Chuyện Ru Ngủ Dịu Êm Cho Bé</title>
+  <meta name="description" content="20 câu chuyện trước khi ngủ dịu dàng cho bé mầm non, có giọng đọc tiếng Việt, nhạc ru ngủ offline, âm thanh thiên nhiên và hẹn giờ tắt." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Bầu trời sao lung linh -->
+  <div class="night-sky" aria-hidden="true">
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="moon-glow"></div>
+    <span class="night-cloud nc1"></span>
+    <span class="night-cloud nc2"></span>
+  </div>
+
+  <!-- Lớp lọc ánh sáng dịu cho chế độ đèn ngủ -->
+  <div class="dim-overlay" id="dimOverlay" aria-hidden="true"></div>
+
+  <!-- Thanh đầu trang -->
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Về thư viện truyện ru ngủ">
+      <span class="brand-moon" aria-hidden="true">🌙</span>
+      <div class="brand-text">
+        <span class="brand-title">Chuyện Ru Ngủ</span>
+        <span class="brand-sub">Giấc mơ êm đềm cho bé</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-pill" id="btnLullabyQuick" type="button" aria-pressed="false" title="Bật/tắt nhạc ru ngủ">
+        <span aria-hidden="true">🎵</span>
+        <span class="pill-label">Nhạc ru</span>
+      </button>
+      <button class="icon-pill" id="btnDimMode" type="button" aria-pressed="false" title="Chế độ đèn ngủ dịu mắt">
+        <span aria-hidden="true">🕯️</span>
+        <span class="pill-label">Đèn ngủ</span>
+      </button>
+      <div class="star-counter" id="starCounter" title="Số truyện bé đã nghe">
+        <span aria-hidden="true">⭐</span>
+        <span id="topProgressCount">0/20</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Màn hình chính: Thư viện truyện -->
+  <main class="container" id="libraryView">
+    <section class="hero" aria-label="Chào bé trước giờ đi ngủ">
+      <div class="hero-content">
+        <span class="hero-badge">✨ Chúc bé ngủ ngon</span>
+        <h1>Tối nay bé muốn nghe <span class="gold-text">chuyện gì nào?</span></h1>
+        <p class="hero-desc">
+          20 câu chuyện trước khi ngủ ấm áp, dịu dàng dành cho trẻ mầm non cùng nhạc ru ngủ êm ái và hẹn giờ tắt tự động — giúp bé thư giãn và chìm vào giấc ngủ sâu.
+        </p>
+
+        <div class="hero-controls">
+          <button class="btn-primary" id="btnRandomStory" type="button">
+            <span aria-hidden="true">🌟</span> Chọn truyện ngẫu nhiên
+          </button>
+          <button class="btn-ghost" id="btnOpenAmbient" type="button">
+            <span aria-hidden="true">🎶</span> Hộp nhạc &amp; Hẹn giờ
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="Tiến độ giấc ngủ">
+        <div class="mascot-moon" aria-hidden="true">🐻🌙</div>
+        <div class="progress-stats">
+          <div class="stat-box">
+            <strong id="statReadCount">0 / 20</strong>
+            <span>Truyện đã nghe</span>
+          </div>
+          <div class="stat-box">
+            <strong id="statFavCount">0</strong>
+            <span>Yêu thích</span>
+          </div>
+        </div>
+        <p class="hero-tip" id="heroTip">Bật nhạc ru nhẹ và chọn một câu chuyện để cùng bé thư giãn nhé.</p>
+      </div>
+    </section>
+
+    <!-- Bộ lọc danh mục -->
+    <section class="filter-section" aria-label="Lọc theo chủ đề">
+      <div class="filter-bar" id="categoryFilters" role="group" aria-label="Chủ đề truyện">
+        <button class="filter-chip active" data-cat="all" type="button">✨ Tất cả (20)</button>
+        <button class="filter-chip" data-cat="nature" type="button">🌿 Bạn nhỏ thiên nhiên</button>
+        <button class="filter-chip" data-cat="dream" type="button">☁️ Bầu trời &amp; Giấc mơ</button>
+        <button class="filter-chip" data-cat="fairy" type="button">🧚 Cổ tích dịu dàng</button>
+        <button class="filter-chip" data-cat="family" type="button">💛 Yêu thương gia đình</button>
+        <button class="filter-chip" data-cat="fav" type="button">❤️ Yêu thích</button>
+      </div>
+    </section>
+
+    <!-- Lưới thẻ truyện -->
+    <section class="stories-grid" id="storiesGrid" aria-label="Danh sách truyện trước khi ngủ"></section>
+  </main>
+
+  <!-- Màn hình đọc & nghe kể chuyện -->
+  <main class="container reader-view" id="readerView" hidden aria-label="Trình đọc truyện trước khi ngủ">
+    <div class="reader-top">
+      <button class="btn-back" id="btnBackLibrary" type="button">← Thư viện</button>
+      <div class="reader-meta">
+        <span class="reader-cat" id="readerCat">Chủ đề</span>
+        <span class="reader-time" id="readerDuration">4 phút</span>
+      </div>
+      <button class="btn-fav" id="btnToggleFav" type="button" aria-label="Thêm vào yêu thích">🤍</button>
+    </div>
+
+    <article class="story-stage">
+      <div class="stage-header">
+        <h2 id="readerTitle">Tên truyện</h2>
+        <p class="stage-subtitle" id="readerSubtitle"></p>
+      </div>
+
+      <div class="stage-illustration" id="readerIllustration" aria-hidden="true"></div>
+
+      <div class="stage-text-card">
+        <div class="page-indicator">
+          <span id="pageLabel">Trang 1 / 5</span>
+          <div class="page-dots" id="pageDots"></div>
+        </div>
+        <p class="story-paragraph" id="readerText"></p>
+      </div>
+
+      <!-- Gợi ý thì thầm ở trang cuối -->
+      <div class="whisper-box" id="whisperBox" hidden>
+        <div class="whisper-title">🌙 Thì thầm trước khi ngủ</div>
+        <p id="whisperPrompt"></p>
+        <div class="goodnight-wish" id="goodnightWish"></div>
+      </div>
+
+      <!-- Điều khiển đọc giọng nói & chuyển trang -->
+      <div class="reader-controls">
+        <button class="btn-nav" id="btnPrevPage" type="button">← Trang trước</button>
+
+        <div class="tts-controls">
+          <button class="btn-speak" id="btnSpeakToggle" type="button">
+            <span id="speakIcon" aria-hidden="true">🔊</span>
+            <span id="speakLabel">Đọc trang này</span>
+          </button>
+          <button class="btn-autoplay" id="btnAutoPlay" type="button" aria-pressed="false" title="Tự động đọc và chuyển trang">
+            <span aria-hidden="true">▶️</span> Tự kể hết truyện
+          </button>
+        </div>
+
+        <button class="btn-nav primary" id="btnNextPage" type="button">Trang sau →</button>
+      </div>
+
+      <!-- Tốc độ đọc -->
+      <div class="speed-bar" role="group" aria-label="Tốc độ giọng đọc">
+        <span class="speed-label">Giọng đọc:</span>
+        <button class="speed-chip active" data-rate="0.82" type="button">🐢 Chậm dịu</button>
+        <button class="speed-chip" data-rate="0.95" type="button">🌙 Vừa phải</button>
+        <button class="speed-chip" data-rate="1.08" type="button">✨ Tự nhiên</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Modal Hộp Nhạc Ru Ngủ & Hẹn Giờ Tắt -->
+  <div class="modal-backdrop" id="ambientModal" hidden role="dialog" aria-modal="true" aria-labelledby="ambientModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="ambientModalTitle">🎶 Hộp Nhạc Ru &amp; Hẹn Giờ Ngủ</h3>
+        <button class="modal-close" id="btnCloseAmbient" type="button" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <p class="modal-label">Âm thanh ru ngủ (chạy 100% offline)</p>
+        <div class="sound-grid" id="soundOptions">
+          <button class="sound-btn active" data-sound="none" type="button">🔇 Tắt nhạc</button>
+          <button class="sound-btn" data-sound="lullaby" type="button">🎹 Hộp nhạc ru</button>
+          <button class="sound-btn" data-sound="rain" type="button">🌧️ Mưa rơi nhẹ</button>
+          <button class="sound-btn" data-sound="waves" type="button">🌊 Sóng biển êm</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <label class="modal-label" for="volumeSlider">Âm lượng nhạc nền: <span id="volumeVal">40%</span></label>
+        <input type="range" id="volumeSlider" min="5" max="100" value="40" />
+      </div>
+
+      <div class="modal-section">
+        <p class="modal-label">Hẹn giờ tự động tắt (Sleep Timer)</p>
+        <div class="timer-grid" id="timerOptions">
+          <button class="timer-btn active" data-min="0" type="button">Không hẹn</button>
+          <button class="timer-btn" data-min="5" type="button">5 phút</button>
+          <button class="timer-btn" data-min="10" type="button">10 phút</button>
+          <button class="timer-btn" data-min="15" type="button">15 phút</button>
+          <button class="timer-btn" data-min="30" type="button">30 phút</button>
+        </div>
+        <p class="timer-status" id="timerStatus">Chưa bật hẹn giờ tắt.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo nhỏ -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

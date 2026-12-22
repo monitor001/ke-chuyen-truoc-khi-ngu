@@ -1,0 +1,19 @@
+# Kể Chuyện Trước Khi Ngủ (Chuyện Ru Ngủ Cho Bé)
+
+Ứng dụng kể chuyện trước khi ngủ ấm áp, dịu mắt và chạy hoàn toàn offline cho trẻ từ **2–8 tuổi**.
+
+## Tính năng nổi bật
+
+- **20 câu chuyện ru ngủ chọn lọc cho trẻ mầm non** chia đều theo 4 chủ đề (*Bầu trời & Giấc mơ*, *Bạn nhỏ thiên nhiên*, *Cổ tích dịu dàng*, *Yêu thương gia đình*), kèm tranh minh họa SVG ban đêm và câu hỏi thì thầm gắn kết ba mẹ – bé.
+- **Giọng đọc tiếng Việt & Tự kể hết truyện:** hỗ trợ Web Speech API với 3 mức tốc độ (*Chậm dịu*, *Vừa phải*, *Tự nhiên*).
+- **Hộp nhạc ru & Âm thanh thư giãn 100% offline (Web Audio API):** Hộp nhạc ru ngủ, Mưa rơi nhẹ, Sóng biển êm.
+- **Hẹn giờ tự động tắt (Sleep Timer):** 5 / 10 / 15 / 30 phút, tự động nhỏ dần và tắt nhạc + giọng đọc.
+- **Chế độ Đèn Ngủ dịu mắt:** giảm ánh sáng xanh khi đọc truyện trong phòng tối.
+- **Đồng bộ tiến độ:** lưu danh sách truyện đã nghe & yêu thích vào `localStorage` (`ke-chuyen-truoc-khi-ngu-v1`) để đồng bộ với **Siêu App Bé Học**.
+
+## Chạy thử trên máy tính
+
+```bash
+node serve.mjs
+# Mở http://127.0.0.1:5181/
+```

@@ -1,0 +1,455 @@
+import { BEDTIME_STORIES, renderStoryIllustration } from './stories.js';
+import { audioEngine } from './audio.js';
+
+const STORAGE_KEY = 'ke-chuyen-truoc-khi-ngu-v1';
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+const state = {
+  category: 'all',
+  currentStory: null,
+  pageIndex: 0,
+  autoPlay: false,
+  dimMode: false,
+  timerSec: 0,
+  timerInterval: null,
+  progress: loadProgress(),
+};
+
+function loadProgress() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { completedStoryIds: [], favoriteIds: [], lastStoryId: null };
+    const parsed = JSON.parse(raw);
+    return {
+      completedStoryIds: Array.isArray(parsed.completedStoryIds) ? parsed.completedStoryIds : [],
+      favoriteIds: Array.isArray(parsed.favoriteIds) ? parsed.favoriteIds : [],
+      lastStoryId: typeof parsed.lastStoryId === 'string' ? parsed.lastStoryId : null,
+    };
+  } catch {
+    return { completedStoryIds: [], favoriteIds: [], lastStoryId: null };
+  }
+}
+
+function saveProgress() {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  } catch { /* ignore */ }
+}
+
+function showToast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => {
+    el.hidden = true;
+  }, 2600);
+}
+
+function createStarfield() {
+  const layer = $('#starsLayer');
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 42; i += 1) {
+    const dot = document.createElement('span');
+    dot.className = 'star-dot';
+    const size = 1.5 + Math.random() * 2.6;
+    dot.style.width = `${size}px`;
+    dot.style.height = `${size}px`;
+    dot.style.left = `${Math.random() * 100}%`;
+    dot.style.top = `${Math.random() * 88}%`;
+    dot.style.setProperty('--dur', `${2.6 + Math.random() * 4.2}s`);
+    dot.style.animationDelay = `${Math.random() * 3}s`;
+    frag.appendChild(dot);
+  }
+  layer.appendChild(frag);
+}
+
+function updateStatsUI() {
+  const doneCount = state.progress.completedStoryIds.length;
+  const favCount = state.progress.favoriteIds.length;
+  const total = BEDTIME_STORIES.length;
+  $('#topProgressCount').textContent = `${doneCount}/${total}`;
+  $('#statReadCount').textContent = `${doneCount} / ${total}`;
+  $('#statFavCount').textContent = String(favCount);
+
+  if (doneCount === 0) {
+    $('#heroTip').textContent = 'Bật nhạc ru nhẹ và chọn một câu chuyện để cùng bé thư giãn nhé.';
+  } else if (doneCount < total) {
+    $('#heroTip').textContent = `Tuyệt vời! Bé đã nghe ${doneCount} câu chuyện ru ngủ rồi đó 🌙`;
+  } else {
+    $('#heroTip').textContent = `Bé đã sưu tầm đủ ${total} ngôi sao ngủ ngon rồi! Thật giỏi quá ⭐`;
+  }
+}
+
+function renderStoriesGrid() {
+  const grid = $('#storiesGrid');
+  const doneSet = new Set(state.progress.completedStoryIds);
+  const favSet = new Set(state.progress.favoriteIds);
+
+  const list = BEDTIME_STORIES.filter((s) => {
+    if (state.category === 'all') return true;
+    if (state.category === 'fav') return favSet.has(s.id);
+    return s.category === state.category;
+  });
+
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="hero-card" style="grid-column: 1 / -1; padding: 36px;">
+        <div style="font-size: 2.2rem;">🌙</div>
+        <p style="color: var(--text-muted);">Chưa có truyện nào trong mục này. Hãy bấm biểu tượng trái tim 🤍 ở trang truyện để lưu truyện yêu thích nhé!</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = list
+    .map((story) => {
+      const isDone = doneSet.has(story.id);
+      const isFav = favSet.has(story.id);
+      return `
+        <article class="story-card" data-story-id="${story.id}" tabindex="0" role="button" aria-label="Đọc truyện ${story.title}">
+          <div class="story-cover">
+            ${renderStoryIllustration(story, 0)}
+            <div class="card-badges">
+              <span class="badge-pill">${story.emoji} ${story.duration}</span>
+              ${isDone ? '<span class="badge-pill badge-done">⭐ Đã nghe</span>' : ''}
+            </div>
+          </div>
+          <div class="story-body">
+            <h3 class="story-title">${story.title}</h3>
+            <p class="story-summary">${story.summary}</p>
+            <div class="story-footer">
+              <span>${story.categoryLabel} · ${story.age}</span>
+              <span>${isFav ? '❤️' : '🌙'}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  $$('.story-card', grid).forEach((card) => {
+    const open = () => openStory(card.dataset.storyId);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
+function openStory(storyId) {
+  const story = BEDTIME_STORIES.find((s) => s.id === storyId);
+  if (!story) return;
+
+  audioEngine.stopSpeech();
+  state.currentStory = story;
+  state.pageIndex = 0;
+  state.autoPlay = false;
+  state.progress.lastStoryId = story.id;
+  saveProgress();
+
+  $('#libraryView').hidden = true;
+  $('#readerView').hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderReader();
+}
+
+function closeStory() {
+  audioEngine.stopSpeech();
+  state.autoPlay = false;
+  state.currentStory = null;
+  $('#readerView').hidden = true;
+  $('#libraryView').hidden = false;
+  updateStatsUI();
+  renderStoriesGrid();
+}
+
+function markStoryCompleted(storyId) {
+  if (!state.progress.completedStoryIds.includes(storyId)) {
+    state.progress.completedStoryIds.push(storyId);
+    saveProgress();
+    updateStatsUI();
+    showToast('⭐ Bé nhận được 1 Ngôi Sao Ngủ Ngon!');
+  }
+}
+
+function updateSpeakButtons() {
+  const btn = $('#btnSpeakToggle');
+  const autoBtn = $('#btnAutoPlay');
+  btn.classList.toggle('speaking', audioEngine.isSpeaking);
+  $('#speakIcon').textContent = audioEngine.isSpeaking ? '⏹️' : '🔊';
+  $('#speakLabel').textContent = audioEngine.isSpeaking ? 'Dừng đọc' : 'Đọc trang này';
+  autoBtn.setAttribute('aria-pressed', String(state.autoPlay));
+  autoBtn.innerHTML = state.autoPlay
+    ? '<span aria-hidden="true">⏸️</span> Đang tự kể...'
+    : '<span aria-hidden="true">▶️</span> Tự kể hết truyện';
+}
+
+function renderReader() {
+  const story = state.currentStory;
+  if (!story) return;
+
+  const totalPages = story.pages.length;
+  const idx = state.pageIndex;
+  const isLast = idx === totalPages - 1;
+  const isFav = state.progress.favoriteIds.includes(story.id);
+
+  $('#readerCat').textContent = `${story.emoji} ${story.categoryLabel}`;
+  $('#readerDuration').textContent = `${story.duration} · ${story.age}`;
+  $('#btnToggleFav').textContent = isFav ? '❤️' : '🤍';
+  $('#readerTitle').textContent = story.title;
+  $('#readerSubtitle').textContent = story.subtitle;
+  $('#readerIllustration').innerHTML = renderStoryIllustration(story, idx);
+  $('#pageLabel').textContent = `Trang ${idx + 1} / ${totalPages}`;
+  $('#readerText').textContent = story.pages[idx];
+
+  $('#pageDots').innerHTML = story.pages
+    .map((_, i) => `<span class="page-dot ${i === idx ? 'active' : ''}"></span>`)
+    .join('');
+
+  $('#whisperBox').hidden = !isLast;
+  if (isLast) {
+    $('#whisperPrompt').textContent = story.whisper;
+    $('#goodnightWish').textContent = story.goodnight;
+    markStoryCompleted(story.id);
+  }
+
+  $('#btnPrevPage').disabled = idx === 0;
+  $('#btnNextPage').textContent = isLast ? '🌙 Hoàn thành' : 'Trang sau →';
+  updateSpeakButtons();
+}
+
+function speakCurrentPage() {
+  const story = state.currentStory;
+  if (!story) return;
+  const isLast = state.pageIndex === story.pages.length - 1;
+  const text = isLast
+    ? `${story.pages[state.pageIndex]} ${story.goodnight}`
+    : story.pages[state.pageIndex];
+
+  const audioKey = `${story.id}-p${state.pageIndex}`;
+  const ok = audioEngine.speak(text, {
+    audioKey,
+    onStart: () => updateSpeakButtons(),
+    onEnd: () => {
+      updateSpeakButtons();
+      if (state.autoPlay && state.currentStory) {
+        if (state.pageIndex < state.currentStory.pages.length - 1) {
+          state.pageIndex += 1;
+          renderReader();
+          setTimeout(() => {
+            if (state.autoPlay) speakCurrentPage();
+          }, 850);
+        } else {
+          state.autoPlay = false;
+          updateSpeakButtons();
+          showToast('🌙 Đã kể xong câu chuyện. Chúc bé ngủ ngon!');
+        }
+      }
+    },
+    onError: (msg) => {
+      state.autoPlay = false;
+      updateSpeakButtons();
+      if (msg) showToast(msg);
+    },
+  });
+
+  if (!ok) {
+    state.autoPlay = false;
+    updateSpeakButtons();
+  }
+}
+
+function updateAmbientUI() {
+  const active = audioEngine.currentSound !== 'none';
+  $('#btnLullabyQuick').setAttribute('aria-pressed', String(active));
+  $$('#soundOptions .sound-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.sound === audioEngine.currentSound);
+  });
+}
+
+function startSleepTimer(minutes) {
+  clearInterval(state.timerInterval);
+  state.timerInterval = null;
+  state.timerSec = minutes * 60;
+
+  $$('#timerOptions .timer-btn').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.min) === minutes);
+  });
+
+  if (minutes === 0) {
+    $('#timerStatus').textContent = 'Chưa bật hẹn giờ tắt.';
+    return;
+  }
+
+  const updateLabel = () => {
+    const m = Math.floor(state.timerSec / 60);
+    const s = state.timerSec % 60;
+    $('#timerStatus').textContent = `⏳ Tự động tắt nhạc & giọng đọc sau ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  updateLabel();
+  showToast(`⏰ Đã hẹn giờ tắt sau ${minutes} phút`);
+
+  state.timerInterval = setInterval(() => {
+    state.timerSec -= 1;
+    if (state.timerSec <= 0) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+      state.autoPlay = false;
+      audioEngine.fadeOutAll();
+      updateSpeakButtons();
+      updateAmbientUI();
+      $('#timerStatus').textContent = '🌙 Đã hết giờ — nhạc và giọng đọc đã tắt êm dịu.';
+      showToast('🌙 Hết giờ hẹn — chúc bé ngủ thật ngon!');
+      return;
+    }
+    updateLabel();
+  }, 1000);
+}
+
+function bindEvents() {
+  $('#brandHome').addEventListener('click', closeStory);
+  $('#btnBackLibrary').addEventListener('click', closeStory);
+
+  $('#btnRandomStory').addEventListener('click', () => {
+    const pick = BEDTIME_STORIES[Math.floor(Math.random() * BEDTIME_STORIES.length)];
+    openStory(pick.id);
+  });
+
+  // Lọc danh mục
+  $$('#categoryFilters .filter-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.category = btn.dataset.cat;
+      $$('#categoryFilters .filter-chip').forEach((b) => b.classList.toggle('active', b === btn));
+      renderStoriesGrid();
+    });
+  });
+
+  // Điều khiển trong Reader
+  $('#btnPrevPage').addEventListener('click', () => {
+    if (!state.currentStory || state.pageIndex === 0) return;
+    audioEngine.stopSpeech();
+    state.autoPlay = false;
+    state.pageIndex -= 1;
+    renderReader();
+  });
+
+  $('#btnNextPage').addEventListener('click', () => {
+    if (!state.currentStory) return;
+    audioEngine.stopSpeech();
+    state.autoPlay = false;
+    if (state.pageIndex < state.currentStory.pages.length - 1) {
+      state.pageIndex += 1;
+      renderReader();
+    } else {
+      closeStory();
+    }
+  });
+
+  $('#btnToggleFav').addEventListener('click', () => {
+    if (!state.currentStory) return;
+    const id = state.currentStory.id;
+    const idx = state.progress.favoriteIds.indexOf(id);
+    if (idx >= 0) {
+      state.progress.favoriteIds.splice(idx, 1);
+      showToast('Đã bỏ khỏi mục yêu thích');
+    } else {
+      state.progress.favoriteIds.push(id);
+      showToast('❤️ Đã lưu vào truyện yêu thích!');
+    }
+    saveProgress();
+    updateStatsUI();
+    renderReader();
+  });
+
+  $('#btnSpeakToggle').addEventListener('click', () => {
+    if (audioEngine.isSpeaking) {
+      state.autoPlay = false;
+      audioEngine.stopSpeech();
+      updateSpeakButtons();
+    } else {
+      speakCurrentPage();
+    }
+  });
+
+  $('#btnAutoPlay').addEventListener('click', () => {
+    if (state.autoPlay) {
+      state.autoPlay = false;
+      audioEngine.stopSpeech();
+      updateSpeakButtons();
+    } else {
+      state.autoPlay = true;
+      speakCurrentPage();
+    }
+  });
+
+  $$('.speed-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      audioEngine.speechRate = Number(btn.dataset.rate) || 0.85;
+      $$('.speed-chip').forEach((b) => b.classList.toggle('active', b === btn));
+      showToast(`Đã chỉnh giọng đọc: ${btn.textContent.trim()}`);
+    });
+  });
+
+  // Chế độ đèn ngủ
+  $('#btnDimMode').addEventListener('click', () => {
+    state.dimMode = !state.dimMode;
+    document.body.classList.toggle('dim-active', state.dimMode);
+    $('#btnDimMode').setAttribute('aria-pressed', String(state.dimMode));
+    showToast(state.dimMode ? '🕯️ Đã bật chế độ Đèn Ngủ dịu mắt' : 'Đã tắt chế độ Đèn Ngủ');
+  });
+
+  // Bật nhanh nhạc ru
+  $('#btnLullabyQuick').addEventListener('click', () => {
+    if (audioEngine.currentSound === 'none') {
+      audioEngine.playAmbient('lullaby');
+      showToast('🎵 Đang phát Hộp Nhạc Ru Ngủ');
+    } else {
+      audioEngine.stopAmbient();
+      showToast('🔇 Đã tắt nhạc ru');
+    }
+    updateAmbientUI();
+  });
+
+  // Modal âm thanh & hẹn giờ
+  $('#btnOpenAmbient').addEventListener('click', () => {
+    $('#ambientModal').hidden = false;
+  });
+  $('#btnCloseAmbient').addEventListener('click', () => {
+    $('#ambientModal').hidden = true;
+  });
+  $('#ambientModal').addEventListener('click', (e) => {
+    if (e.target === $('#ambientModal')) $('#ambientModal').hidden = true;
+  });
+
+  $$('#soundOptions .sound-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      audioEngine.playAmbient(btn.dataset.sound);
+      updateAmbientUI();
+    });
+  });
+
+  $('#volumeSlider').addEventListener('input', (e) => {
+    const val = Number(e.target.value);
+    $('#volumeVal').textContent = `${val}%`;
+    audioEngine.setVolume(val / 100);
+  });
+
+  $$('#timerOptions .timer-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      startSleepTimer(Number(btn.dataset.min));
+    });
+  });
+}
+
+// Khởi động
+createStarfield();
+updateStatsUI();
+renderStoriesGrid();
+bindEvents();
