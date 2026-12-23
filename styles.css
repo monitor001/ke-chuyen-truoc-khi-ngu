@@ -1024,41 +1024,102 @@ input[type="range"] {
   color: var(--gold);
 }
 
-/* Reader chữ: ẩn minh họa, giọng đọc và thanh tốc độ */
+/* Reader chữ: toàn truyện trên một trang giấy, không ảnh, không audio */
+.reader-view.text-only {
+  max-width: 900px;
+}
+
 .reader-view.text-only .stage-illustration,
 .reader-view.text-only .tts-controls,
-.reader-view.text-only .speed-bar {
-  display: none;
-}
-
-.reader-view.text-only .story-stage {
-  padding: 30px;
-}
-
-.reader-view.text-only .stage-text-card {
-  padding: 26px 28px;
-  background: rgba(11, 17, 36, 0.72);
-}
-
-.reader-view.text-only .story-paragraph {
-  font-size: clamp(1.18rem, 2.4vw, 1.42rem);
-  line-height: 2;
-  color: #fffaf0;
-}
-
-.reader-view.text-only .reader-controls {
-  margin-top: 4px;
-}
-
+.reader-view.text-only .speed-bar,
+.reader-view.text-only .reader-controls,
+.reader-view.text-only .whisper-box,
+.reader-view.text-only .page-dots,
 .reader-view.text-only .btn-fav {
   display: none;
 }
 
+.reader-view.text-only .story-stage {
+  position: relative;
+  padding: 46px 56px 52px;
+  color: #2e2418;
+  background-color: #fbf4e3;
+  background-image:
+    linear-gradient(90deg, transparent 62px, rgba(190, 88, 64, 0.22) 62px, rgba(190, 88, 64, 0.22) 63px, transparent 63px),
+    repeating-linear-gradient(0deg, rgba(120, 92, 56, 0.055) 0, rgba(120, 92, 56, 0.055) 1px, transparent 1px, transparent 31px);
+  border: 1px solid #e4d3ac;
+  border-radius: 3px;
+  box-shadow: 0 24px 60px rgba(2, 6, 18, 0.48), 0 2px 0 #fffdf5 inset;
+}
+
+.reader-view.text-only .story-stage::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(145, 111, 62, 0.18);
+  pointer-events: none;
+}
+
+.reader-view.text-only .stage-header {
+  text-align: center;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(120, 92, 56, 0.22);
+}
+
+.reader-view.text-only .stage-header h2 {
+  color: #5a3517;
+  font-family: 'Baloo 2', 'Nunito', serif;
+  font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+}
+
+.reader-view.text-only .stage-subtitle {
+  color: #8a6846;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.reader-view.text-only .stage-text-card {
+  padding: 0;
+  margin-bottom: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.reader-view.text-only .page-indicator {
+  justify-content: center;
+  margin-bottom: 18px;
+  color: #9a7a52;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reader-view.text-only .story-paragraph {
+  font-family: Arial, 'Segoe UI', Roboto, 'Nunito', sans-serif;
+  font-size: clamp(1.08rem, 2.1vw, 1.28rem);
+  line-height: 1.95;
+  color: #32281b;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+}
+
 @media (max-width: 640px) {
   .reader-view.text-only .story-stage {
-    padding: 18px 14px;
+    padding: 28px 22px 34px;
+    background-image:
+      linear-gradient(90deg, transparent 30px, rgba(190, 88, 64, 0.2) 30px, rgba(190, 88, 64, 0.2) 31px, transparent 31px),
+      repeating-linear-gradient(0deg, rgba(120, 92, 56, 0.05) 0, rgba(120, 92, 56, 0.05) 1px, transparent 1px, transparent 31px);
   }
-  .reader-view.text-only .stage-text-card {
-    padding: 18px 16px;
+  .reader-view.text-only .story-stage::after {
+    inset: 8px;
+  }
+  .reader-view.text-only .stage-header {
+    margin-bottom: 18px;
+  }
+  .reader-view.text-only .story-paragraph {
+    font-size: 1.04rem;
+    line-height: 1.85;
   }
 }

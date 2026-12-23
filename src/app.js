@@ -106,12 +106,11 @@ function renderMomStories() {
           <span class="mom-icon" aria-hidden="true">📖</span>
           <div>
             <h3 class="mom-title">${story.title}</h3>
-            <p class="mom-meta">${story.origin} · ${story.kind} · ${story.age}</p>
+            <p class="mom-meta">${story.origin} · ${story.kind}</p>
           </div>
         </div>
-        <p class="mom-summary">${story.summary}</p>
         <div class="mom-foot">
-          <span>${story.pages.length} trang đọc</span>
+          <span>Trang giấy · ${story.age}</span>
           <span>Mở truyện →</span>
         </div>
       </article>
@@ -269,25 +268,32 @@ function renderReader() {
   $('#readerDuration').textContent = `${story.duration} · ${story.age}`;
   $('#btnToggleFav').textContent = isFav ? '❤️' : '🤍';
   $('#btnToggleFav').hidden = isTextOnly;
-  $('#readerTitle').textContent = story.title;
-  $('#readerSubtitle').textContent = story.subtitle;
+  $('#readerTitle').textContent = story.title.normalize('NFC');
+  $('#readerSubtitle').textContent = (isTextOnly
+    ? `${story.subtitle} · ${story.source}`
+    : story.subtitle).normalize('NFC');
   if (isTextOnly) {
     $('#readerIllustration').innerHTML = '';
   } else {
     $('#readerIllustration').innerHTML = renderStoryIllustration(story, idx, 'stage');
   }
-  $('#pageLabel').textContent = `Trang ${idx + 1} / ${totalPages}`;
-  $('#readerText').textContent = story.pages[idx];
+  $('#pageLabel').textContent = isTextOnly ? 'Một trang giấy' : `Trang ${idx + 1} / ${totalPages}`;
+  const readerContent = isTextOnly
+    ? (story.fullText || story.pages.join('\n\n'))
+    : story.pages[idx];
+  $('#readerText').textContent = readerContent.normalize('NFC');
 
-  $('#pageDots').innerHTML = story.pages
-    .map((_, i) => `<span class="page-dot ${i === idx ? 'active' : ''}"></span>`)
-    .join('');
+  $('#pageDots').innerHTML = isTextOnly
+    ? ''
+    : story.pages
+      .map((_, i) => `<span class="page-dot ${i === idx ? 'active' : ''}"></span>`)
+      .join('');
 
-  $('#whisperBox').hidden = !isLast || !story.whisper;
-  if (isLast && story.whisper) {
+  $('#whisperBox').hidden = isTextOnly || !isLast || !story.whisper;
+  if (!isTextOnly && isLast && story.whisper) {
     $('#whisperPrompt').textContent = story.whisper;
     $('#goodnightWish').textContent = story.goodnight;
-    if (!isTextOnly) markStoryCompleted(story.id);
+    markStoryCompleted(story.id);
   }
 
   $('#btnPrevPage').disabled = idx === 0;

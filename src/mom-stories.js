@@ -2,6 +2,7 @@
 // Nội dung chỉ có chữ: không minh họa, không file âm thanh, không gọi TTS.
 
 import { BEDTIME_STORIES } from './stories.js';
+import { FULL_STORIES } from './full-stories.js';
 
 const COMMON = {
   duration: 'Mẹ đọc cho bé',
@@ -808,8 +809,20 @@ const WORLD = [
     'Mẹ hỏi bé: Vì sao mũi Pinocchio lại dài ra?'),
 ];
 
+function withFullText(story) {
+  const full = FULL_STORIES[story.id];
+  if (!full || !full.text) return story;
+  return {
+    ...story,
+    fullText: full.text,
+    fullTitle: full.title,
+    sourceUrl: full.source,
+    source: 'Toàn văn · truyencotich.top',
+  };
+}
+
 export const MOM_STORIES = [
   ...APP_FOLKTALES,
   ...VN_NEW,
   ...WORLD,
-];
+].map(withFullText);
