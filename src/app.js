@@ -1,8 +1,10 @@
 import { BEDTIME_STORIES } from './stories.js';
 import { renderStoryIllustration } from './illustrations.js?v=1';
+import { MOM_STORIES } from './mom-stories.js';
 import { audioEngine } from './audio.js';
 
 const STORAGE_KEY = 'ke-chuyen-truoc-khi-ngu-v1';
+const ALL_STORIES = [...BEDTIME_STORIES, ...MOM_STORIES];
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -92,10 +94,60 @@ function updateStatsUI() {
   }
 }
 
+function renderMomStories() {
+  const grid = $('#storiesGrid');
+  grid.classList.add('mom-mode');
+
+  const group = (label, items) => `
+    <div class="mom-section-head">${label}<span>${items.length} truyện</span></div>
+    ${items.map((story) => `
+      <article class="mom-card" data-story-id="${story.id}" tabindex="0" role="button" aria-label="Đọc truyện ${story.title}">
+        <div class="mom-card-head">
+          <span class="mom-icon" aria-hidden="true">📖</span>
+          <div>
+            <h3 class="mom-title">${story.title}</h3>
+            <p class="mom-meta">${story.origin} · ${story.kind} · ${story.age}</p>
+          </div>
+        </div>
+        <p class="mom-summary">${story.summary}</p>
+        <div class="mom-foot">
+          <span>${story.pages.length} trang đọc</span>
+          <span>Mở truyện →</span>
+        </div>
+      </article>
+    `).join('')}
+  `;
+
+  const vn = MOM_STORIES.filter((story) => story.originGroup === 'vietnam');
+  const world = MOM_STORIES.filter((story) => story.originGroup === 'world');
+
+  grid.innerHTML = [
+    group('🏮 Truyện cổ tích Việt Nam', vn),
+    group('🌍 Truyện cổ tích thế giới', world),
+  ].join('');
+
+  $$('.mom-card', grid).forEach((card) => {
+    const open = () => openStory(card.dataset.storyId);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
 function renderStoriesGrid() {
   const grid = $('#storiesGrid');
   const doneSet = new Set(state.progress.completedStoryIds);
   const favSet = new Set(state.progress.favoriteIds);
+
+  if (state.category === 'mom') {
+    renderMomStories();
+    return;
+  }
+  grid.classList.remove('mom-mode');
 
   const list = BEDTIME_STORIES.filter((s) => {
     if (state.category === 'all') return true;
@@ -152,7 +204,7 @@ function renderStoriesGrid() {
 }
 
 function openStory(storyId) {
-  const story = BEDTIME_STORIES.find((s) => s.id === storyId);
+  const story = ALL_STORIES.find((s) => s.id === storyId);
   if (!story) return;
 
   clearAutoPlayTimer();
@@ -190,6 +242,7 @@ function markStoryCompleted(storyId) {
 }
 
 function updateSpeakButtons() {
+  if (!state.currentStory || state.currentStory.textOnly) return;
   const btn = $('#btnSpeakToggle');
   const autoBtn = $('#btnAutoPlay');
   btn.classList.toggle('speaking', audioEngine.isSpeaking);
@@ -209,13 +262,20 @@ function renderReader() {
   const idx = state.pageIndex;
   const isLast = idx === totalPages - 1;
   const isFav = state.progress.favoriteIds.includes(story.id);
+  const isTextOnly = Boolean(story.textOnly);
 
+  $('#readerView').classList.toggle('text-only', isTextOnly);
   $('#readerCat').textContent = `${story.emoji} ${story.categoryLabel}`;
   $('#readerDuration').textContent = `${story.duration} · ${story.age}`;
   $('#btnToggleFav').textContent = isFav ? '❤️' : '🤍';
+  $('#btnToggleFav').hidden = isTextOnly;
   $('#readerTitle').textContent = story.title;
   $('#readerSubtitle').textContent = story.subtitle;
-  $('#readerIllustration').innerHTML = renderStoryIllustration(story, idx, 'stage');
+  if (isTextOnly) {
+    $('#readerIllustration').innerHTML = '';
+  } else {
+    $('#readerIllustration').innerHTML = renderStoryIllustration(story, idx, 'stage');
+  }
   $('#pageLabel').textContent = `Trang ${idx + 1} / ${totalPages}`;
   $('#readerText').textContent = story.pages[idx];
 
@@ -223,11 +283,11 @@ function renderReader() {
     .map((_, i) => `<span class="page-dot ${i === idx ? 'active' : ''}"></span>`)
     .join('');
 
-  $('#whisperBox').hidden = !isLast;
-  if (isLast) {
+  $('#whisperBox').hidden = !isLast || !story.whisper;
+  if (isLast && story.whisper) {
     $('#whisperPrompt').textContent = story.whisper;
     $('#goodnightWish').textContent = story.goodnight;
-    markStoryCompleted(story.id);
+    if (!isTextOnly) markStoryCompleted(story.id);
   }
 
   $('#btnPrevPage').disabled = idx === 0;
@@ -480,6 +540,7 @@ function bindEvents() {
 }
 
 // Khởi động
+$('#momFilterChip').textContent = `📖 Truyện mẹ đọc cho bé (${MOM_STORIES.length})`;
 createStarfield();
 updateStatsUI();
 renderStoriesGrid();

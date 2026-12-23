@@ -928,3 +928,137 @@ input[type="range"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* Truyện mẹ đọc cho bé — thư viện chữ, không ảnh, không audio */
+.mom-section-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 2px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(252, 211, 77, 0.18), rgba(139, 92, 246, 0.12));
+  border: 1px solid rgba(252, 211, 77, 0.28);
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.mom-section-head span {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--lavender-soft);
+  color: var(--lavender);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.78rem;
+}
+
+.mom-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mom-card:hover,
+.mom-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(252, 211, 77, 0.48);
+  outline: none;
+}
+
+.mom-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mom-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(252, 211, 77, 0.28);
+  font-size: 1.25rem;
+}
+
+.mom-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #fffbeb;
+}
+
+.mom-meta {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--lavender);
+  font-weight: 700;
+}
+
+.mom-summary {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.mom-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Reader chữ: ẩn minh họa, giọng đọc và thanh tốc độ */
+.reader-view.text-only .stage-illustration,
+.reader-view.text-only .tts-controls,
+.reader-view.text-only .speed-bar {
+  display: none;
+}
+
+.reader-view.text-only .story-stage {
+  padding: 30px;
+}
+
+.reader-view.text-only .stage-text-card {
+  padding: 26px 28px;
+  background: rgba(11, 17, 36, 0.72);
+}
+
+.reader-view.text-only .story-paragraph {
+  font-size: clamp(1.18rem, 2.4vw, 1.42rem);
+  line-height: 2;
+  color: #fffaf0;
+}
+
+.reader-view.text-only .reader-controls {
+  margin-top: 4px;
+}
+
+.reader-view.text-only .btn-fav {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .reader-view.text-only .story-stage {
+    padding: 18px 14px;
+  }
+  .reader-view.text-only .stage-text-card {
+    padding: 18px 16px;
+  }
+}
