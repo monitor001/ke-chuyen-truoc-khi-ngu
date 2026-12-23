@@ -414,6 +414,13 @@ body.dim-active .dim-overlay {
   display: block;
 }
 
+.story-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .card-badges {
   position: absolute;
   top: 10px;
@@ -564,6 +571,15 @@ body.dim-active .dim-overlay {
 .stage-illustration svg {
   width: 100%;
   height: 240px;
+  display: block;
+  animation: pageSceneFade 0.45s ease;
+}
+
+.stage-illustration img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center 42%;
   display: block;
   animation: pageSceneFade 0.45s ease;
 }
@@ -885,6 +901,10 @@ input[type="range"] {
   .stage-illustration svg {
     height: auto;
     aspect-ratio: 420 / 220;
+  }
+  .stage-illustration img {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 }
 

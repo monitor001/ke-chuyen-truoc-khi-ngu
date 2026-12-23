@@ -4,7 +4,7 @@
 
 ## Tính năng nổi bật
 
-- **45 câu chuyện ru ngủ chọn lọc cho trẻ mầm non (2–6 tuổi)** thuộc **7 thể loại** (*Cổ tích Việt Nam*, *Nề nếp & Tự lập*, *Cảm xúc & Tình bạn*, *Bầu trời & Giấc mơ*, *Bạn nhỏ thiên nhiên*, *Cổ tích dịu dàng*, *Yêu thương gia đình*), kèm 45 tranh minh họa SVG ban đêm, giọng đọc **VieNeu-TTS offline** và câu hỏi thì thầm gắn kết ba mẹ – bé.
+- **85 câu chuyện ru ngủ chọn lọc cho trẻ mầm non (2–6 tuổi)** thuộc **7 thể loại** (*Cổ tích Việt Nam*, *Nề nếp & Tự lập*, *Cảm xúc & Tình bạn*, *Bầu trời & Giấc mơ*, *Bạn nhỏ thiên nhiên*, *Cổ tích dịu dàng*, *Yêu thương gia đình*), kèm ảnh minh họa AI (FLUX) cho từng trang, giọng đọc **VieNeu-TTS offline** và câu hỏi thì thầm gắn kết ba mẹ – bé.
 - **Giọng đọc tiếng Việt & Tự kể hết truyện:** ưu tiên giọng đọc **VieNeu-TTS offline** (MP3 đóng gói sẵn) kèm dự phòng Web Speech API với 3 mức tốc độ (*Chậm dịu*, *Vừa phải*, *Tự nhiên*).
 - **Hộp nhạc ru & Âm thanh thư giãn 100% offline (Web Audio API):** Hộp nhạc ru ngủ, Mưa rơi nhẹ, Sóng biển êm.
 - **Hẹn giờ tự động tắt (Sleep Timer):** 5 / 10 / 15 / 30 phút, tự động nhỏ dần và tắt nhạc + giọng đọc.
@@ -17,3 +17,11 @@
 node serve.mjs
 # Mở http://127.0.0.1:5181/
 ```
+
+## Tạo lại ảnh minh họa
+
+```bash
+node scripts/generate-story-images-ai.mjs
+```
+
+Script dùng DeepSeek để viết prompt tiếng Anh theo từng trang và FLUX-1-schnell qua DeepInfra để tạo ảnh. Ảnh lưu trong `assets/images/`; nếu thiếu ảnh, ứng dụng tự quay về tranh SVG cũ.

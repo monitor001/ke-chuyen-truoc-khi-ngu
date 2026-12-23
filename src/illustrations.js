@@ -2,6 +2,8 @@
 // Mỗi trang (pageIndex) được phân tích để chọn bối cảnh, nhân vật, đồ vật và hiệu ứng
 // phù hợp với chính đoạn văn của trang đó (85 truyện × 5 trang = 425 cảnh riêng biệt).
 
+import { GENERATED_STORY_IMAGE_KEYS } from './generated-story-images.js';
+
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function hexToRgb(hex) {
@@ -1714,6 +1716,12 @@ function renderEffects(ctx, accent, rng) {
 
 export function renderStoryIllustration(story, pageIndex = 0, scope = 'card') {
   const safeStory = story || {};
+  if (GENERATED_STORY_IMAGE_KEYS.has(`${safeStory.id}:${pageIndex}`)) {
+    const src = `./assets/images/${safeStory.id}-p${pageIndex}.jpg`;
+    const alt = `${safeStory.title || 'Minh họa truyện'} - trang ${pageIndex + 1}`;
+    const loading = scope === 'card' ? 'lazy' : 'eager';
+    return `<img class="story-illustration-img" src="${esc(src)}" alt="${esc(alt)}" loading="${loading}" decoding="async" />`;
+  }
   const pages = Array.isArray(safeStory.pages) ? safeStory.pages : [];
   const page = pages[pageIndex] || '';
   const palette = Array.isArray(safeStory.palette) && safeStory.palette.length >= 3 ? safeStory.palette : ['#1e1b4b', '#312e81', '#fde68a'];
