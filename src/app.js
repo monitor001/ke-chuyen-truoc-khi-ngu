@@ -1,4 +1,5 @@
-import { BEDTIME_STORIES, renderStoryIllustration } from './stories.js';
+import { BEDTIME_STORIES } from './stories.js';
+import { renderStoryIllustration } from './illustrations.js?v=1';
 import { audioEngine } from './audio.js';
 
 const STORAGE_KEY = 'ke-chuyen-truoc-khi-ngu-v1';
