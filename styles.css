@@ -597,6 +597,79 @@ body.dim-active .dim-overlay {
   margin-bottom: 16px;
 }
 
+/* Ảnh minh họa làm nền, chữ kể chuyện phủ lên phía dưới để giữ trọn khung hình 16:9. */
+.stage-visual {
+  position: relative;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #111936;
+}
+
+.stage-visual .stage-illustration {
+  aspect-ratio: 16 / 9;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.stage-visual .stage-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.stage-visual .stage-illustration svg {
+  width: 100%;
+  height: 100%;
+}
+
+.stage-visual .page-indicator {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  width: auto;
+  margin: 0;
+  padding: 6px 12px;
+  gap: 10px;
+  border-radius: 999px;
+  background: rgba(7, 12, 30, 0.6);
+  color: #fef3c7;
+  font-size: 0.78rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.stage-visual .stage-text-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 14px 22px 18px;
+  background: linear-gradient(180deg, rgba(7, 12, 30, 0.18) 0%, rgba(7, 12, 30, 0.7) 42%, rgba(7, 12, 30, 0.95) 100%);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.stage-visual .story-paragraph {
+  color: #fffaf0;
+  line-height: 1.65;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.stage-visual .page-dot {
+  background: rgba(255, 255, 255, 0.4);
+}
+
 .page-indicator {
   display: flex;
   align-items: center;
@@ -906,6 +979,19 @@ input[type="range"] {
     height: auto;
     aspect-ratio: 16 / 9;
   }
+  .stage-visual .page-indicator {
+    top: 8px;
+    left: 8px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+  .stage-visual .stage-text-card {
+    padding: 10px 12px 12px;
+  }
+  .stage-visual .story-paragraph {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
 }
 
 @media (max-width: 430px) {
@@ -1057,6 +1143,41 @@ input[type="range"] {
 .reader-view.text-only .page-dots,
 .reader-view.text-only .btn-fav {
   display: none;
+}
+
+.reader-view.text-only .stage-visual {
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.reader-view.text-only .stage-visual .stage-text-card {
+  position: static;
+  padding: 0;
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.reader-view.text-only .stage-visual .page-indicator {
+  position: static;
+  width: auto;
+  padding: 0;
+  gap: 0;
+  margin: 0 0 18px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.reader-view.text-only .stage-visual .story-paragraph {
+  text-shadow: none;
 }
 
 .reader-view.text-only .story-stage {
