@@ -231,6 +231,107 @@ function closeStory() {
   renderStoriesGrid();
 }
 
+function getVisibleStoryList() {
+  if (state.category === 'mom') {
+    return [
+      ...MOM_STORIES.filter((story) => story.originGroup === 'vietnam'),
+      ...MOM_STORIES.filter((story) => story.originGroup === 'world'),
+    ];
+  }
+  const favSet = new Set(state.progress.favoriteIds);
+  return BEDTIME_STORIES.filter((story) => {
+    if (state.category === 'all') return true;
+    if (state.category === 'fav') return favSet.has(story.id);
+    return story.category === state.category;
+  });
+}
+
+function getAdjacentStory(delta) {
+  if (!state.currentStory) return null;
+  let list = getVisibleStoryList();
+  if (list.length < 2 || !list.some((story) => story.id === state.currentStory.id)) {
+    list = ALL_STORIES;
+  }
+  const idx = list.findIndex((story) => story.id === state.currentStory.id);
+  if (idx < 0) return null;
+  return list[(idx + delta + list.length) % list.length];
+}
+
+function changePage(delta) {
+  if (!state.currentStory) return;
+  clearAutoPlayTimer();
+  audioEngine.stopSpeech();
+  state.autoPlay = false;
+  const story = state.currentStory;
+  const next = state.pageIndex + delta;
+  if (next >= 0 && next < story.pages.length) {
+    state.pageIndex = next;
+    renderReader();
+    return;
+  }
+  const target = getAdjacentStory(delta > 0 ? 1 : -1);
+  if (target && target.id !== story.id) {
+    openStory(target.id);
+  }
+}
+
+function isReaderSwipeBlocked(target) {
+  return Boolean(target && target.closest
+    && target.closest('button, a, input, select, textarea, label, [role="button"]'));
+}
+
+function setupReaderSwipe() {
+  const stage = document.querySelector('.story-stage');
+  if (!stage) return;
+  let drag = null;
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (isReaderSwipeBlocked(e.target)) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), axis: null };
+    try { stage.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!drag.axis) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) drag.axis = 'x';
+      else if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) drag.axis = 'y';
+    }
+  });
+
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    const elapsed = Date.now() - drag.t;
+    const horizontal = drag.axis === 'x' || (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2);
+    const threshold = Math.min(90, Math.max(42, stage.clientWidth * 0.14));
+    const isSwipe = horizontal && Math.abs(dx) >= threshold && elapsed < 900;
+    drag = null;
+    try { stage.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+    if (!isSwipe || !state.currentStory || $('#readerView').hidden) return;
+    changePage(dx < 0 ? 1 : -1);
+  };
+
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', (e) => {
+    if (drag && e.pointerId === drag.id) drag = null;
+  });
+}
+
+function handleReaderKeydown(e) {
+  if (!state.currentStory || $('#readerView').hidden) return;
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const target = e.target;
+  if (target && target.closest && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  if (!$('#ambientModal').hidden) return;
+  e.preventDefault();
+  changePage(e.key === 'ArrowRight' ? 1 : -1);
+}
+
 function markStoryCompleted(storyId) {
   if (!state.progress.completedStoryIds.includes(storyId)) {
     state.progress.completedStoryIds.push(storyId);
@@ -543,6 +644,9 @@ function bindEvents() {
       startSleepTimer(Number(btn.dataset.min));
     });
   });
+
+  setupReaderSwipe();
+  window.addEventListener('keydown', handleReaderKeydown);
 }
 
 // Khởi động
