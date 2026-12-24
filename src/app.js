@@ -4,7 +4,11 @@ import { MOM_STORIES } from './mom-stories.js';
 import { audioEngine } from './audio.js';
 
 const STORAGE_KEY = 'ke-chuyen-truoc-khi-ngu-v1';
-const ALL_STORIES = [...BEDTIME_STORIES, ...MOM_STORIES];
+// Danh sách "mẹ đọc cho bé" lấy từ kho truyện dài; rà soát nội dung trước khi
+// hiển thị. Truyện có chi tiết người lớn/không phù hợp trẻ nhỏ bị ẩn khỏi thư viện.
+const HIDDEN_MOM_STORY_IDS = new Set(['me-scheherazade']);
+const SAFE_MOM_STORIES = MOM_STORIES.filter((story) => !HIDDEN_MOM_STORY_IDS.has(story.id));
+const ALL_STORIES = [...BEDTIME_STORIES, ...SAFE_MOM_STORIES];
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -117,8 +121,8 @@ function renderMomStories() {
     `).join('')}
   `;
 
-  const vn = MOM_STORIES.filter((story) => story.originGroup === 'vietnam');
-  const world = MOM_STORIES.filter((story) => story.originGroup === 'world');
+  const vn = SAFE_MOM_STORIES.filter((story) => story.originGroup === 'vietnam');
+  const world = SAFE_MOM_STORIES.filter((story) => story.originGroup === 'world');
 
   grid.innerHTML = [
     group('🏮 Truyện cổ tích Việt Nam', vn),
@@ -234,8 +238,8 @@ function closeStory() {
 function getVisibleStoryList() {
   if (state.category === 'mom') {
     return [
-      ...MOM_STORIES.filter((story) => story.originGroup === 'vietnam'),
-      ...MOM_STORIES.filter((story) => story.originGroup === 'world'),
+      ...SAFE_MOM_STORIES.filter((story) => story.originGroup === 'vietnam'),
+      ...SAFE_MOM_STORIES.filter((story) => story.originGroup === 'world'),
     ];
   }
   const favSet = new Set(state.progress.favoriteIds);
@@ -650,7 +654,7 @@ function bindEvents() {
 }
 
 // Khởi động
-$('#momFilterChip').textContent = `📖 Truyện mẹ đọc cho bé (${MOM_STORIES.length})`;
+$('#momFilterChip').textContent = `📖 Truyện mẹ đọc cho bé (${SAFE_MOM_STORIES.length})`;
 createStarfield();
 updateStatsUI();
 renderStoriesGrid();
