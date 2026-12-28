@@ -2,7 +2,7 @@ import { BEDTIME_STORIES } from './stories.js';
 import { renderStoryIllustration } from './illustrations.js?v=1';
 import { MOM_STORIES } from './mom-stories.js';
 import { audioEngine } from './audio.js';
-import { createPrintBook } from './print-book.js?v=5';
+import { createPrintBook } from './print-book.js?v=6';
 
 const STORAGE_KEY = 'ke-chuyen-truoc-khi-ngu-v1';
 // Danh sách "mẹ đọc cho bé" lấy từ kho truyện dài; rà soát nội dung trước khi

@@ -658,3 +658,43 @@ body.print-booklet .pb-sheets {
     box-shadow: none !important;
   }
 }
+
+/* ============================================================
+   CHẾ ĐỘ "1 TỜ A4 ĐỨNG — CẢ TRUYỆN TRANH"
+   Tờ A4 dọc (210 × 297 mm), lưới tối đa 1 cột × 2 hàng (2 khung/tờ).
+   ============================================================ */
+@page a4-portrait {
+  size: A4 portrait;
+  margin: 0;
+}
+@media screen {
+  body.print-comic-portrait .pb-sheet--comic {
+    width: 210mm;
+    height: 297mm;
+  }
+  body.print-comic-portrait .pb-sheets {
+    zoom: 0.62;
+  }
+}
+@media print {
+  body.print-comic-portrait {
+    page: a4-portrait;
+  }
+  body.print-comic-portrait .pb-sheet--comic {
+    display: grid !important;
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2.5mm !important;
+    padding: 3.5mm !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  body.print-comic-portrait .pb-sheet--comic:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

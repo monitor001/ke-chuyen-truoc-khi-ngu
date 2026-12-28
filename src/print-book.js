@@ -183,15 +183,57 @@ function makePanelNode(item, cols) {
 
 /* ================== Bố cục tờ in ================== */
 
+// Lưới chế độ "cả truyện trên A4":
+//   - A4 ngang: tối đa 2 cột × 3 hàng = 6 khung/tờ
+//   - A4 đứng : tối đa 1 cột × 2 hàng = 2 khung/tờ
 const SHEET_COLS = 2;
 const SHEET_ROWS = 3;
-const SHEET_PANELS_PER_SHEET = SHEET_COLS * SHEET_ROWS; // tối đa 2 cột × 3 hàng = 6 khung/tờ
+const SHEET_PANELS_PER_SHEET = SHEET_COLS * SHEET_ROWS;
+const PORTRAIT_COLS = 1;
+const PORTRAIT_ROWS = 2;
+const PORTRAIT_PANELS_PER_SHEET = PORTRAIT_COLS * PORTRAIT_ROWS;
+
+function isPortraitMode(mode) {
+  return mode === 'sheet-portrait';
+}
+
+/**
+ * Bỏ trang kết (closing) nếu nó đứng một mình trên một tờ (không liên quan nội dung truyện).
+ * Ví dụ: truyện có bìa + 5 trang + trang kết, lưới A4 ngang 6 khung/tờ: tờ 1 đầy 6 khung,
+ * trang kết lẻ sang tờ 2 một mình -> bỏ trang kết.
+ * Chế độ 2 trang A5/tờ: trang kết lẻ trên tờ A4 cuối (không có trang A5 nào khác) -> bỏ.
+ */
+function dropLonelyClosing(items, mode) {
+  if (!items.length) return items;
+  const last = items[items.length - 1];
+  if (last.kind !== 'closing') return items;
+
+  let perSheet;
+  if (mode === 'sheet-portrait') perSheet = PORTRAIT_PANELS_PER_SHEET;
+  else if (mode === 'sheet') perSheet = SHEET_PANELS_PER_SHEET;
+  else if (mode === 'spread') perSheet = 2; // 2 trang A5/tờ
+  else return items; // booklet: trang kết luôn cặp với trang khác
+
+  const closingSheet = Math.floor((items.length - 1) / perSheet);
+  const itemsOnClosingSheet = items.length - closingSheet * perSheet;
+  if (itemsOnClosingSheet !== 1) return items;
+  const withoutClosing = items.slice(0, -1);
+  if (withoutClosing.length === 0) return items;
+  return withoutClosing;
+}
 
 function computeSheetCounts(items, mode) {
   const pageCount = items.length;
-  if (mode === 'sheet') {
-    const sheets = Math.max(1, Math.ceil(pageCount / SHEET_PANELS_PER_SHEET));
-    return { sheets, faces: sheets, blanks: sheets * SHEET_PANELS_PER_SHEET - pageCount, columns: SHEET_COLS, rows: SHEET_ROWS };
+  if (mode === 'sheet' || mode === 'sheet-portrait') {
+    const perSheet = isPortraitMode(mode) ? PORTRAIT_PANELS_PER_SHEET : SHEET_PANELS_PER_SHEET;
+    const sheets = Math.max(1, Math.ceil(pageCount / perSheet));
+    return {
+      sheets,
+      faces: sheets,
+      blanks: sheets * perSheet - pageCount,
+      columns: isPortraitMode(mode) ? PORTRAIT_COLS : SHEET_COLS,
+      rows: isPortraitMode(mode) ? PORTRAIT_ROWS : SHEET_ROWS,
+    };
   }
   if (mode === 'booklet') {
     const pad = (4 - (pageCount % 4)) % 4;
@@ -206,11 +248,13 @@ function computeSheetCounts(items, mode) {
 function layoutSheets(items, mode) {
   const pageCount = items.length;
   const out = [];
-  if (mode === 'sheet') {
-    // Lưới tối đa 2 cột × 3 hàng (6 khung/tờ). Nhiều hơn 6 khung -> chia sang tờ A4 tiếp theo.
-    for (let start = 0; start < pageCount; start += SHEET_PANELS_PER_SHEET) {
-      const chunk = items.slice(start, start + SHEET_PANELS_PER_SHEET);
-      out.push({ face: null, sheet: start / SHEET_PANELS_PER_SHEET + 1, pages: chunk, columns: SHEET_COLS, rows: SHEET_ROWS });
+  if (mode === 'sheet' || mode === 'sheet-portrait') {
+    const perSheet = isPortraitMode(mode) ? PORTRAIT_PANELS_PER_SHEET : SHEET_PANELS_PER_SHEET;
+    const cols = isPortraitMode(mode) ? PORTRAIT_COLS : SHEET_COLS;
+    const rows = isPortraitMode(mode) ? PORTRAIT_ROWS : SHEET_ROWS;
+    for (let start = 0; start < pageCount; start += perSheet) {
+      const chunk = items.slice(start, start + perSheet);
+      out.push({ face: null, sheet: start / perSheet + 1, pages: chunk, columns: cols, rows });
     }
     return out;
   }
@@ -260,7 +304,8 @@ export function createPrintBook(options) {
   }
 
   const MODE_HINTS = {
-    sheet: 'Chọn khổ A4 · hướng ngang (Landscape) · mỗi truyện in gọn trong 1 tờ A4 (bìa + các tranh + trang cuối).',
+    sheet: 'Chọn khổ A4 · hướng ngang (Landscape) · lưới tối đa 2 cột × 3 hàng (6 khung/tờ); truyện dài hơn tự sang tờ A4 tiếp theo.',
+    'sheet-portrait': 'Chọn khổ A4 · hướng đứng (Portrait) · lưới tối đa 1 cột × 2 hàng (2 khung/tờ); truyện dài hơn tự sang tờ A4 tiếp theo.',
     spread: 'Chọn khổ A4 · hướng ngang (Landscape) · 2 trang A5 cạnh nhau trên 1 tờ A4, rồi cắt đôi thành 2 tờ A5.',
     booklet: 'In 2 mặt · lật cạnh ngắn (Flip on short edge) · rồi gấp đôi tờ A4 thành sách A5.',
   };
@@ -270,10 +315,22 @@ export function createPrintBook(options) {
     opening: false,
     mode: defaultMode,
     story: null,
-    items: [],
+    itemsBase: [],
+    itemsSheet: [],
+    itemsPortrait: [],
+    itemsSpread: [],
+    itemsBooklet: [],
     sheetAvailable: false,
     sheetCounts: null,
   };
+
+  function itemsForMode(mode) {
+    if (mode === 'sheet') return state.itemsSheet;
+    if (mode === 'sheet-portrait') return state.itemsPortrait;
+    if (mode === 'spread') return state.itemsSpread;
+    if (mode === 'booklet') return state.itemsBooklet;
+    return state.itemsBase;
+  }
 
   /** Dựng danh sách các phần của truyện: bìa, các trang nội dung, trang cuối. */
   function buildItems(story) {
@@ -341,6 +398,9 @@ export function createPrintBook(options) {
     if (mode === 'sheet') {
       return `${title} · ${contentCount} trang nội dung · CẢ TRUYỆN trên ${counts.sheets} tờ A4 (1 mặt, tối đa 2 cột × 3 hàng) · chữ in trên tranh`;
     }
+    if (mode === 'sheet-portrait') {
+      return `${title} · ${contentCount} trang nội dung · CẢ TRUYỆN trên ${counts.sheets} tờ A4 đứng (1 mặt, tối đa 1 cột × 2 hàng) · chữ in trên tranh`;
+    }
     if (mode === 'booklet') {
       const padText = counts.blanks ? ` + ${counts.blanks} trang trắng bù` : '';
       return `${title} · ${contentCount} trang nội dung${padText} · ${counts.sheets} tờ A4 (${counts.faces} mặt in) · gấp A4 thành sách A5`;
@@ -350,23 +410,30 @@ export function createPrintBook(options) {
 
   function setModeAvailability(available) {
     if (!modeEl) return;
-    const opt = modeEl.querySelector('option[value="sheet"]');
-    if (opt) {
+    for (const value of ['sheet', 'sheet-portrait']) {
+      const opt = modeEl.querySelector(`option[value="${value}"]`);
+      if (!opt) continue;
       opt.disabled = !available;
-      opt.textContent = available
-        ? '1 tờ A4 — cả truyện tranh (chữ trên tranh)'
-        : '1 tờ A4 — cả truyện tranh (chỉ cho truyện có ảnh ngắn)';
+      if (value === 'sheet') {
+        opt.textContent = available
+          ? '1 tờ A4 ngang — cả truyện tranh (chữ trên tranh)'
+          : '1 tờ A4 ngang — cả truyện tranh (chỉ cho truyện có ảnh ngắn)';
+      } else {
+        opt.textContent = available
+          ? '1 tờ A4 đứng — cả truyện tranh (1 cột × 2 hàng)'
+          : '1 tờ A4 đứng — cả truyện tranh (chỉ cho truyện có ảnh ngắn)';
+      }
     }
   }
 
   function render() {
     if (!sheetsEl || !state.story) return;
-    const items = state.items;
     const mode = state.mode;
+    const items = itemsForMode(mode);
     const counts = computeSheetCounts(items, mode);
     state.sheetCounts = counts;
     const layout = layoutSheets(items, mode);
-    const sheetAvailable = state.sheetAvailable;
+    const isComic = mode === 'sheet' || mode === 'sheet-portrait';
 
     sheetsEl.innerHTML = '';
     for (const sheetDef of layout) {
@@ -378,14 +445,14 @@ export function createPrintBook(options) {
         badges.appendChild(el('span', 'pb-sheet-number', `Tờ ${sheetDef.sheet}/${counts.sheets}`));
         sheetEl.appendChild(badges);
       }
-      if (mode === 'sheet') {
+      if (isComic) {
         sheetEl.classList.add('pb-sheet--comic');
         sheetEl.style.setProperty('--cols', String(sheetDef.columns));
         sheetEl.style.setProperty('--rows', String(sheetDef.rows));
         for (const item of sheetDef.pages) {
           sheetEl.appendChild(makePanelNode(item, sheetDef.columns));
         }
-        // Bù ô trống để lưới luôn tối đa 2 cột × 3 hàng.
+        // Bù ô trống cho đủ lưới.
         const fill = sheetDef.columns * sheetDef.rows - sheetDef.pages.length;
         for (let k = 0; k < fill; k += 1) {
           sheetEl.appendChild(el('div', 'pb-panel pb-panel--blank'));
@@ -410,27 +477,32 @@ export function createPrintBook(options) {
       if (typeof onBeforeOpen === 'function') onBeforeOpen();
 
       state.story = story;
-      state.items = buildItems(story);
-      state.sheetAvailable = isSheetAvailable(state.items);
+      state.itemsBase = buildItems(story);
+      state.itemsSheet = dropLonelyClosing(state.itemsBase, 'sheet');
+      state.itemsPortrait = dropLonelyClosing(state.itemsBase, 'sheet-portrait');
+      state.itemsSpread = dropLonelyClosing(state.itemsBase, 'spread');
+      state.itemsBooklet = state.itemsBase;
+      state.sheetAvailable = isSheetAvailable(state.itemsBase);
       state.mode = state.sheetAvailable
-        ? (defaultMode === 'sheet' || defaultMode === 'spread' || defaultMode === 'booklet' ? defaultMode : 'sheet')
+        ? (['sheet', 'sheet-portrait', 'spread', 'booklet'].includes(defaultMode) ? defaultMode : 'sheet')
         : 'spread';
       setModeAvailability(state.sheetAvailable);
 
       // Nạp sẵn ảnh để bản in không bị trắng trang.
       const imageNodes = [];
-      for (const it of state.items) {
+      for (const it of state.itemsBase) {
         if (it.art && it.art.kind === 'img' && it.art.src) imageNodes.push(it.art.src);
       }
       await Promise.all(imageNodes.map(preloadImage));
 
-      if (storyAdapter.afterOpen) storyAdapter.afterOpen(story, state.items);
+      if (storyAdapter.afterOpen) storyAdapter.afterOpen(story, state.itemsBase);
       state.open = true;
       if (modeEl) modeEl.value = state.mode;
       printRoot.setAttribute('aria-hidden', 'false');
       document.body.classList.add('print-preview');
       document.body.classList.toggle('print-booklet', state.mode === 'booklet');
       document.body.classList.toggle('print-comic', state.mode === 'sheet');
+      document.body.classList.toggle('print-comic-portrait', state.mode === 'sheet-portrait');
       render();
       const scroller = $('.pb-scroll', printRoot);
       if (scroller) scroller.scrollTop = 0;
@@ -445,21 +517,26 @@ export function createPrintBook(options) {
     if (!state.open) return;
     state.open = false;
     state.story = null;
-    state.items = [];
+    state.itemsBase = [];
+    state.itemsSheet = [];
+    state.itemsPortrait = [];
+    state.itemsSpread = [];
+    state.itemsBooklet = [];
     state.sheetCounts = null;
     printRoot.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('print-preview', 'print-booklet', 'print-comic');
+    document.body.classList.remove('print-preview', 'print-booklet', 'print-comic', 'print-comic-portrait');
     if (sheetsEl) sheetsEl.innerHTML = '';
     if (typeof onClose === 'function') onClose();
   }
 
   function setMode(mode) {
-    let next = ['sheet', 'spread', 'booklet'].includes(mode) ? mode : 'spread';
-    if (next === 'sheet' && !state.sheetAvailable) next = 'spread';
+    let next = ['sheet', 'sheet-portrait', 'spread', 'booklet'].includes(mode) ? mode : 'spread';
+    if ((next === 'sheet' || next === 'sheet-portrait') && !state.sheetAvailable) next = 'spread';
     state.mode = next;
     if (modeEl) modeEl.value = next;
     document.body.classList.toggle('print-booklet', next === 'booklet');
     document.body.classList.toggle('print-comic', next === 'sheet');
+    document.body.classList.toggle('print-comic-portrait', next === 'sheet-portrait');
     if (state.open) {
       render();
       const scroller = printRoot ? $('.pb-scroll', printRoot) : null;
