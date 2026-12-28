@@ -396,17 +396,6 @@ body.print-booklet .pb-sheets {
   gap: 42px;
   padding-top: 10mm;
 }
-body.print-a5 .pb-sheet {
-  width: 148mm;
-  height: 210mm;
-}
-body.print-a5 .pb-sheet .pb-page {
-  width: 148mm;
-  height: 210mm;
-}
-body.print-a5 .pb-sheets {
-  zoom: 0.9;
-}
 @media screen and (max-width: 700px) {
   .pb-sheets { zoom: 0.46; }
   .pb-toolbar { align-items: flex-start; flex-direction: column; }
@@ -472,24 +461,5 @@ body.print-a5 .pb-sheets {
   body.print-preview * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-  }
-}
-
-/* Chế độ A5/tờ: mỗi trang A5 in ngay trên một tờ A5 dọc. */
-@page a5 {
-  size: A5 portrait;
-  margin: 0;
-}
-@media print {
-  body.print-a5 {
-    page: a5;
-  }
-  body.print-a5 .pb-sheet {
-    width: 148mm !important;
-    height: 210mm !important;
-  }
-  body.print-a5 .pb-sheet .pb-page {
-    width: 148mm !important;
-    height: 210mm !important;
   }
 }

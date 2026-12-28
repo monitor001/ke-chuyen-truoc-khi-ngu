@@ -136,9 +136,6 @@ function makeClosingNode(appName, story, closing) {
 /* ================== Bố cục tờ in ================== */
 
 function computeSheetCounts(pageCount, mode) {
-  if (mode === 'a5') {
-    return { sheets: pageCount, faces: pageCount, blanks: 0 };
-  }
   if (mode === 'booklet') {
     const pad = (4 - (pageCount % 4)) % 4;
     const total = pageCount + pad;
@@ -152,12 +149,6 @@ function computeSheetCounts(pageCount, mode) {
 function layoutSheets(items, mode) {
   const pageCount = items.length;
   const out = [];
-  if (mode === 'a5') {
-    for (let i = 0; i < pageCount; i += 1) {
-      out.push({ face: null, sheet: i + 1, pages: [items[i]] });
-    }
-    return out;
-  }
   if (mode === 'booklet') {
     const pad = (4 - (pageCount % 4)) % 4;
     const total = pageCount + pad;
@@ -198,7 +189,6 @@ export function createPrintBook(options) {
   }
 
   const MODE_HINTS = {
-    a5: 'Chọn khổ A5 · hướng dọc (Portrait) · mỗi trang A5 in trên một tờ A5.',
     spread: 'Chọn khổ A4 · hướng ngang (Landscape) · rồi cắt đôi tờ giấy thành 2 trang A5.',
     booklet: 'In 2 mặt · lật cạnh ngắn (Flip on short edge) · rồi gấp đôi tờ A4 theo chiều dọc.',
   };
@@ -256,10 +246,7 @@ export function createPrintBook(options) {
       const padText = counts.blanks ? ` + ${counts.blanks} trang trắng bù` : '';
       return `${title} · ${contentCount} trang nội dung${padText} · ${counts.sheets} tờ A4 (${counts.faces} mặt in) · gấp A4 thành sách A5`;
     }
-    if (mode === 'a5') {
-      return `${title} · ${contentCount} trang nội dung · ${items.length} tờ A5 · 1 trang A5/tờ`;
-    }
-    return `${title} · ${contentCount} trang nội dung · ${counts.sheets} tờ A4 · 2 trang A5/tờ`;
+    return `${title} · ${contentCount} trang nội dung · ${counts.sheets} tờ A4 · 2 trang A5/tờ (A4 ngang, cắt đôi)`;
   }
 
   function render() {
@@ -316,7 +303,7 @@ export function createPrintBook(options) {
       printRoot.setAttribute('aria-hidden', 'false');
       document.body.classList.add('print-preview');
       document.body.classList.toggle('print-booklet', state.mode === 'booklet');
-      document.body.classList.toggle('print-a5', state.mode === 'a5');
+      document.body.classList.remove('print-a5');
       render();
       const scroller = $('.pb-scroll', printRoot);
       if (scroller) scroller.scrollTop = 0;
@@ -340,11 +327,11 @@ export function createPrintBook(options) {
   }
 
   function setMode(mode) {
-    const next = ['a5', 'booklet', 'spread'].includes(mode) ? mode : 'spread';
+    const next = mode === 'booklet' ? 'booklet' : 'spread';
     state.mode = next;
     if (modeEl) modeEl.value = next;
     document.body.classList.toggle('print-booklet', next === 'booklet');
-    document.body.classList.toggle('print-a5', next === 'a5');
+    document.body.classList.remove('print-a5');
     if (state.open) {
       render();
       const scroller = printRoot ? $('.pb-scroll', printRoot) : null;
