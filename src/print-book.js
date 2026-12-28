@@ -183,10 +183,15 @@ function makePanelNode(item, cols) {
 
 /* ================== Bố cục tờ in ================== */
 
+const SHEET_COLS = 2;
+const SHEET_ROWS = 3;
+const SHEET_PANELS_PER_SHEET = SHEET_COLS * SHEET_ROWS; // tối đa 2 cột × 3 hàng = 6 khung/tờ
+
 function computeSheetCounts(items, mode) {
   const pageCount = items.length;
   if (mode === 'sheet') {
-    return { sheets: 1, faces: 1, blanks: 0, columns: pickColumns(items.length) };
+    const sheets = Math.max(1, Math.ceil(pageCount / SHEET_PANELS_PER_SHEET));
+    return { sheets, faces: sheets, blanks: sheets * SHEET_PANELS_PER_SHEET - pageCount, columns: SHEET_COLS, rows: SHEET_ROWS };
   }
   if (mode === 'booklet') {
     const pad = (4 - (pageCount % 4)) % 4;
@@ -198,29 +203,16 @@ function computeSheetCounts(items, mode) {
   return { sheets, faces: sheets, blanks: sheets * 2 - pageCount };
 }
 
-/** Chọn số cột để mỗi khung gần tỉ lệ 16:9 nhất (trên tờ A4 ngang 297×210). */
-function pickColumns(count) {
-  const usableW = 287;
-  const usableH = 198;
-  let best = 2;
-  let bestDiff = Infinity;
-  for (let cols = 1; cols <= Math.min(count, 4); cols += 1) {
-    const rows = Math.ceil(count / cols);
-    const ratio = (usableW / cols) / (usableH / rows);
-    const diff = Math.abs(ratio - 16 / 9);
-    if (diff < bestDiff) {
-      bestDiff = diff;
-      best = cols;
-    }
-  }
-  return best;
-}
-
 function layoutSheets(items, mode) {
   const pageCount = items.length;
   const out = [];
   if (mode === 'sheet') {
-    return [{ face: null, sheet: 1, pages: items, columns: pickColumns(items.length) }];
+    // Lưới tối đa 2 cột × 3 hàng (6 khung/tờ). Nhiều hơn 6 khung -> chia sang tờ A4 tiếp theo.
+    for (let start = 0; start < pageCount; start += SHEET_PANELS_PER_SHEET) {
+      const chunk = items.slice(start, start + SHEET_PANELS_PER_SHEET);
+      out.push({ face: null, sheet: start / SHEET_PANELS_PER_SHEET + 1, pages: chunk, columns: SHEET_COLS, rows: SHEET_ROWS });
+    }
+    return out;
   }
   if (mode === 'booklet') {
     const pad = (4 - (pageCount % 4)) % 4;
@@ -347,7 +339,7 @@ export function createPrintBook(options) {
     const contentCount = items.filter((it) => it.index >= 0).length;
     const counts = computeSheetCounts(items, mode);
     if (mode === 'sheet') {
-      return `${title} · ${contentCount} trang nội dung · CẢ TRUYỆN trên ${counts.sheets} tờ A4 (1 mặt) · chữ in trên tranh`;
+      return `${title} · ${contentCount} trang nội dung · CẢ TRUYỆN trên ${counts.sheets} tờ A4 (1 mặt, tối đa 2 cột × 3 hàng) · chữ in trên tranh`;
     }
     if (mode === 'booklet') {
       const padText = counts.blanks ? ` + ${counts.blanks} trang trắng bù` : '';
@@ -389,8 +381,14 @@ export function createPrintBook(options) {
       if (mode === 'sheet') {
         sheetEl.classList.add('pb-sheet--comic');
         sheetEl.style.setProperty('--cols', String(sheetDef.columns));
+        sheetEl.style.setProperty('--rows', String(sheetDef.rows));
         for (const item of sheetDef.pages) {
           sheetEl.appendChild(makePanelNode(item, sheetDef.columns));
+        }
+        // Bù ô trống để lưới luôn tối đa 2 cột × 3 hàng.
+        const fill = sheetDef.columns * sheetDef.rows - sheetDef.pages.length;
+        for (let k = 0; k < fill; k += 1) {
+          sheetEl.appendChild(el('div', 'pb-panel pb-panel--blank'));
         }
       } else {
         for (const item of sheetDef.pages) {
