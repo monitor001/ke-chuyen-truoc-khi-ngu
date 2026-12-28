@@ -1,0 +1,495 @@
+/* Bản in A4/A5 cho bố mẹ đọc cùng bé — dùng chung cho 2 app kể chuyện.
+   Phong cách tham khảo app "Truyện Tranh Cổ Tích":
+   - trang giấy trắng, ảnh tràn hết chiều ngang trang
+   - chữ kể dùng font Andika (dễ đọc cho trẻ), màu nâu đậm, chữ cái đầu to màu đỏ
+   - không nền/khung màu để tiết kiệm mực
+   Bố cục: mỗi tờ A4 ngang (297 × 210 mm) = 2 trang A5 (148 × 210 mm) cạnh nhau.
+   Chế độ booklet: in 2 mặt, lật cạnh ngắn, gấp đôi tờ A4. */
+
+@font-face {
+  font-family: "Andika";
+  src: url("./assets/fonts/Andika-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Andika";
+  src: url("./assets/fonts/Andika-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+.pb-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(20, 16, 12, 0.92);
+  color: #27221d;
+  font-family: "Andika", "Segoe UI", system-ui, Arial, sans-serif;
+}
+.pb-root[aria-hidden="true"] {
+  display: none;
+}
+
+.pb-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #fff8e7;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
+  flex: none;
+}
+.pb-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 13px;
+  min-width: 0;
+}
+.pb-heading strong {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.pb-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b6054;
+  white-space: nowrap;
+}
+.pb-mode-select {
+  border: 1px solid rgba(122, 92, 68, 0.25);
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #27221d;
+  cursor: pointer;
+}
+.pb-info,
+.pb-hint {
+  color: #6b6054;
+  font-size: 12px;
+}
+.pb-actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.pb-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 92, 68, 0.25);
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #27221d;
+  cursor: pointer;
+}
+.pb-btn-primary {
+  background: #f97316;
+  border-color: #ea580c;
+  color: #fff;
+}
+.pb-btn:hover {
+  filter: brightness(0.97);
+}
+
+.pb-scroll {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: auto;
+  padding: 18px;
+}
+.pb-sheets {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  zoom: 0.72;
+}
+
+.pb-sheet {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 1mm;
+  width: 297mm;
+  height: 210mm;
+  background: #fff;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+}
+
+.pb-sheet-badges {
+  position: absolute;
+  top: -9mm;
+  left: 2mm;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.pb-face-label {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f97316;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pb-sheet.pb-face-back .pb-face-label {
+  background: #8a5a2b;
+}
+.pb-sheet-number {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 248, 231, 0.92);
+  color: #27221d;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Trang A5: khổ sách tranh 148 × 210 mm. --u = 1% bề rộng trang. */
+.pb-page {
+  position: relative;
+  flex: none;
+  width: 148mm;
+  height: 210mm;
+  overflow: hidden;
+  background: #fff;
+  --u: 1.48mm;
+}
+.pb-page.is-blank {
+  background: #fff;
+}
+.pb-page-number {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * 1.1);
+  transform: translateX(-50%);
+  z-index: 6;
+  max-width: 92%;
+  padding: calc(var(--u) * 0.28) calc(var(--u) * 1.35);
+  border-radius: 999px;
+  background: rgba(255, 250, 238, 0.92);
+  box-shadow: 0 0 0 0.2mm rgba(122, 92, 68, 0.18);
+  font-family: "Andika", "Segoe UI", Arial, sans-serif;
+  font-size: calc(var(--u) * 2.2);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #6b4428;
+  white-space: nowrap;
+}
+
+/* ---- Trang bìa: ảnh tràn ngang ở trên, tiêu đề in bên dưới ---- */
+.pb-cover {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pb-cover-art {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex: none;
+  overflow: hidden;
+}
+.pb-cover-art img,
+.pb-cover-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.pb-cover-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--u) * 4) calc(var(--u) * 7);
+}
+.pb-cover-kicker {
+  margin: 0 0 calc(var(--u) * 1.1);
+  font-size: calc(var(--u) * 1.55);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a5a2b;
+}
+.pb-cover-title {
+  margin: 0;
+  font-size: calc(var(--u) * 6.4);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #5a3520;
+}
+.pb-cover-subtitle {
+  margin: calc(var(--u) * 1.6) 0 0;
+  font-size: calc(var(--u) * 2.45);
+  line-height: 1.3;
+  color: #6b4428;
+}
+.pb-cover-meta {
+  margin: calc(var(--u) * 1.6) 0 0;
+  font-size: calc(var(--u) * 1.8);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #b8442c;
+}
+.pb-cover-desc {
+  margin: calc(var(--u) * 2.6) 0 0;
+  font-size: calc(var(--u) * 2.2);
+  line-height: 1.45;
+  color: #3a2a1e;
+}
+.pb-cover-hint {
+  margin: calc(var(--u) * 2.6) 0 0;
+  font-size: calc(var(--u) * 1.8);
+  line-height: 1.4;
+  color: #8a5a2b;
+}
+
+/* ---- Trang nội dung: ảnh tràn ngang trang + chữ kể in bên dưới ---- */
+.pb-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pb-art {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex: none;
+  overflow: hidden;
+}
+.pb-art img,
+.pb-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.pb-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: calc(var(--u) * 3.4) calc(var(--u) * 6.5) calc(var(--u) * 8);
+}
+.pb-text-p {
+  margin: 0;
+  font-size: calc(var(--u) * 3.5);
+  line-height: 1.38;
+  color: #3a2a1e;
+}
+/* Chữ cái đầu lớn màu đỏ (drop cap) như truyện tranh in */
+.pb-text-p::first-letter {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #b8442c;
+  line-height: 0.95;
+  padding-right: 0.04em;
+}
+.pb-tag-p {
+  margin: 0;
+}
+
+.pb-promptbox {
+  margin: calc(var(--u) * 1.8) calc(var(--u) * 6.5) 0;
+  padding: 0;
+}
+.pb-prompt {
+  margin: 0;
+  font-size: calc(var(--u) * 2.2);
+  line-height: 1.4;
+  color: #6b4428;
+}
+.pb-vocabrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 1.2);
+  margin: calc(var(--u) * 1.6) calc(var(--u) * 6.5) 0;
+}
+.pb-vocabtag {
+  padding: 0;
+  font-size: calc(var(--u) * 1.9);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #8a5a2b;
+}
+
+/* Trang không có ảnh (truyện chữ "mẹ đọc cho bé"): chữ in trang giấy trắng */
+.pb-content.is-textonly .pb-text {
+  flex: 1 1 auto;
+  padding: calc(var(--u) * 6.5) calc(var(--u) * 7) calc(var(--u) * 9);
+}
+.pb-content.is-textonly .pb-text-p {
+  font-size: calc(var(--u) * 3.3);
+  line-height: 1.55;
+  color: #3a2a1e;
+  white-space: pre-wrap;
+}
+
+/* ---- Trang cuối (bìa sau): lời nhắn gọn trên giấy trắng ---- */
+.pb-closing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  padding: calc(var(--u) * 6) calc(var(--u) * 8);
+}
+.pb-closing-kicker {
+  margin: 0 0 calc(var(--u) * 4);
+  font-size: calc(var(--u) * 1.7);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a5a2b;
+}
+.pb-closing-title {
+  margin: 0;
+  font-size: calc(var(--u) * 5.4);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #5a3520;
+}
+.pb-closing-text {
+  margin: calc(var(--u) * 2.4) 0 0;
+  font-size: calc(var(--u) * 2.9);
+  line-height: 1.45;
+  color: #3a2a1e;
+}
+.pb-goodnight {
+  margin: calc(var(--u) * 3.2) 0 0;
+  font-size: calc(var(--u) * 2.7);
+  font-weight: 700;
+  line-height: 1.45;
+  color: #b8442c;
+}
+
+/* ---- Xem trước trên màn hình ---- */
+body.print-booklet .pb-sheets {
+  gap: 42px;
+  padding-top: 10mm;
+}
+body.print-a5 .pb-sheet {
+  width: 148mm;
+  height: 210mm;
+}
+body.print-a5 .pb-sheet .pb-page {
+  width: 148mm;
+  height: 210mm;
+}
+body.print-a5 .pb-sheets {
+  zoom: 0.9;
+}
+@media screen and (max-width: 700px) {
+  .pb-sheets { zoom: 0.46; }
+  .pb-toolbar { align-items: flex-start; flex-direction: column; }
+}
+
+/* ---- Khi in ra giấy ---- */
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.print-preview > :not(.pb-root) {
+    display: none !important;
+  }
+  body.print-preview .pb-root {
+    position: static !important;
+    inset: auto !important;
+    z-index: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #27221d !important;
+  }
+  body.print-preview .pb-toolbar { display: none !important; }
+  body.print-preview .pb-sheet-badges { display: none !important; }
+  body.print-preview .pb-scroll {
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  body.print-preview .pb-sheets {
+    display: block !important;
+    zoom: 1 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+  body.print-preview .pb-sheet {
+    width: 297mm !important;
+    height: 210mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  body.print-preview .pb-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  body.print-preview .pb-page {
+    width: 148mm !important;
+    height: 210mm !important;
+  }
+  body.print-preview * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Chế độ A5/tờ: mỗi trang A5 in ngay trên một tờ A5 dọc. */
+@page a5 {
+  size: A5 portrait;
+  margin: 0;
+}
+@media print {
+  body.print-a5 {
+    page: a5;
+  }
+  body.print-a5 .pb-sheet {
+    width: 148mm !important;
+    height: 210mm !important;
+  }
+  body.print-a5 .pb-sheet .pb-page {
+    width: 148mm !important;
+    height: 210mm !important;
+  }
+}

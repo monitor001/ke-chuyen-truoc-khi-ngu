@@ -2,6 +2,7 @@ import { BEDTIME_STORIES } from './stories.js';
 import { renderStoryIllustration } from './illustrations.js?v=1';
 import { MOM_STORIES } from './mom-stories.js';
 import { audioEngine } from './audio.js';
+import { createPrintBook } from './print-book.js?v=1';
 
 const STORAGE_KEY = 'ke-chuyen-truoc-khi-ngu-v1';
 // Danh sách "mẹ đọc cho bé" lấy từ kho truyện dài; rà soát nội dung trước khi
@@ -220,6 +221,7 @@ function openStory(storyId) {
 
   $('#libraryView').hidden = true;
   $('#readerView').hidden = false;
+  if (btnPrintTop) btnPrintTop.hidden = false;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   renderReader();
 }
@@ -229,6 +231,7 @@ function closeStory() {
   audioEngine.stopSpeech();
   state.autoPlay = false;
   state.currentStory = null;
+  if (btnPrintTop) btnPrintTop.hidden = true;
   $('#readerView').hidden = true;
   $('#libraryView').hidden = false;
   updateStatsUI();
@@ -652,6 +655,180 @@ function bindEvents() {
   setupReaderSwipe();
   window.addEventListener('keydown', handleReaderKeydown);
 }
+
+/* ============ IN TRUYỆN CHO BỐ MẸ ============ */
+// In ra giấy khổ A4/A5 (Ctrl+P hoặc nút In) để bố mẹ đọc cùng bé trước giờ đi ngủ.
+
+/**
+ * Chia văn bản dài thành các trang A5 vừa đọc (giữ nguyên câu chữ, ưu tiên cắt theo
+ * đoạn rồi theo câu, cuối cùng mới cắt theo từ — không làm mất chữ nào).
+ */
+function paginateTextForPrint(text, maxLen = 900) {
+  const clean = String(text || '').replace(/\r/g, '').normalize('NFC').trim();
+  if (!clean) return [''];
+
+  const splitLong = (para) => {
+    if (para.length <= maxLen) return [para];
+    const pieces = [];
+    const sentences = para.split(/(?<=[.!?…])\s+/).filter(Boolean);
+    let buffer = '';
+    const flush = () => {
+      if (buffer.trim()) pieces.push(buffer.trim());
+      buffer = '';
+    };
+    for (const sentence of sentences) {
+      if ((buffer ? buffer + ' ' : '').length + sentence.length <= maxLen) {
+        buffer = buffer ? `${buffer} ${sentence}` : sentence;
+        continue;
+      }
+      flush();
+      if (sentence.length <= maxLen) {
+        buffer = sentence;
+        continue;
+      }
+      for (const word of sentence.split(/\s+/).filter(Boolean)) {
+        if ((buffer ? buffer + ' ' : '').length + word.length <= maxLen) {
+          buffer = buffer ? `${buffer} ${word}` : word;
+        } else {
+          flush();
+          buffer = word;
+        }
+      }
+    }
+    flush();
+    return pieces;
+  };
+
+  const paragraphs = clean.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+  const pages = [];
+  let current = '';
+  const pushCurrent = () => {
+    if (current.trim()) pages.push(current.trim());
+    current = '';
+  };
+  for (const para of paragraphs) {
+    for (const piece of splitLong(para)) {
+      const candidate = current ? `${current}\n\n${piece}` : piece;
+      if (candidate.length <= maxLen) {
+        current = candidate;
+      } else {
+        pushCurrent();
+        current = piece;
+      }
+    }
+  }
+  pushCurrent();
+  return pages.length ? pages : [''];
+}
+
+const printPagesByStory = new WeakMap();
+
+/** Danh sách trang in của một truyện. Truyện chữ (mẹ đọc cho bé) được chia theo đoạn. */
+function getPrintPagesForStory(story) {
+  let pages = printPagesByStory.get(story);
+  if (pages) return pages;
+  if (story.textOnly) {
+    const source = story.fullText || story.pages.join('\n\n');
+    pages = paginateTextForPrint(source).map((text) => ({ text, imageIndex: -1 }));
+  } else {
+    pages = story.pages.map((text, i) => ({ text, imageIndex: i }));
+  }
+  printPagesByStory.set(story, pages);
+  return pages;
+}
+
+function bedtimeArtForPrint(story, pageIndex) {
+  if (story.textOnly || story.noImage) return null;
+  const markup = renderStoryIllustration(story, pageIndex, 'print');
+  if (/^\s*<img/i.test(markup)) {
+    const srcMatch = markup.match(/src="([^"]+)"/);
+    const altMatch = markup.match(/alt="([^"]*)"/);
+    if (srcMatch) {
+      return {
+        kind: 'img',
+        src: srcMatch[1].replace(/&amp;/g, '&'),
+        alt: altMatch ? altMatch[1] : `${story.title} - trang ${pageIndex + 1}`,
+      };
+    }
+  }
+  return { kind: 'svg', markup };
+}
+
+const printStoryAdapter = {
+  pageCount(story) {
+    return getPrintPagesForStory(story).length;
+  },
+  title(story) {
+    return story.title;
+  },
+  cover(story) {
+    const meta = [story.categoryLabel, story.age].filter(Boolean).join(' · ');
+    return {
+      kicker: 'KỂ CHUYỆN TRƯỚC KHI NGỦ',
+      subtitle: story.subtitle,
+      meta,
+      description: story.summary,
+      art: story.textOnly ? null : bedtimeArtForPrint(story, 0),
+      hint: story.textOnly
+        ? 'Truyện chữ để bố mẹ đọc cho bé nghe — mỗi trang là một đoạn văn.'
+        : 'Bố mẹ đọc cùng bé: xem tranh rồi đọc lời kể ở từng trang.',
+    };
+  },
+  pageImage(story, i) {
+    const page = getPrintPagesForStory(story)[i];
+    if (!page || page.imageIndex < 0) return null;
+    return bedtimeArtForPrint(story, page.imageIndex);
+  },
+  pageText(story, i) {
+    const page = getPrintPagesForStory(story)[i];
+    return page ? page.text : '';
+  },
+  closing(story) {
+    return {
+      heading: story.whisper ? '🌙 Thì thầm trước khi ngủ' : null,
+      prompt: story.whisper || null,
+      footer: story.goodnight || 'Chúc bé ngủ thật ngon!',
+    };
+  },
+};
+
+const printBook = createPrintBook({
+  appName: 'Kể Chuyện Trước Khi Ngủ',
+  appIcon: '🌙',
+  storyAdapter: printStoryAdapter,
+  printRoot: $('#printRoot'),
+  sheetsEl: $('#printSheets'),
+  infoEl: $('#printInfo'),
+  hintEl: $('#printHint'),
+  modeEl: $('#printMode'),
+  defaultMode: 'spread',
+  variant: 'bedtime',
+  onBeforeOpen() {
+    clearAutoPlayTimer();
+    audioEngine.stopSpeech();
+    state.autoPlay = false;
+    // Tắt nhạc ru khi chuẩn bị bản in để không lẫn tiếng.
+    if (audioEngine.currentSound !== 'none') audioEngine.stopAmbient();
+    updateAmbientUI();
+    updateSpeakButtons();
+  },
+  onClose() {
+    const btn = $('#btnPrintStoryView');
+    if (btn && state.currentStory) btn.focus();
+  },
+});
+const btnPrintTop = $('#btnPrintStory');
+if (btnPrintTop) btnPrintTop.addEventListener('click', () => {
+  if (state.currentStory) printBook.open(state.currentStory);
+});
+const btnPrintStoryView = $('#btnPrintStoryView');
+if (btnPrintStoryView) btnPrintStoryView.addEventListener('click', () => {
+  if (state.currentStory) printBook.open(state.currentStory);
+});
+printBook.attachShortcut({
+  getStory: () => $('#readerView') && !$('#readerView').hidden ? state.currentStory : null,
+  onNoStory: () => showToast('Mở một câu chuyện rồi nhấn Ctrl+P (hoặc nút In truyện) để in cho bố mẹ đọc cùng bé nhé!'),
+});
 
 // Khởi động
 $('#momFilterChip').textContent = `📖 Truyện mẹ đọc cho bé (${SAFE_MOM_STORIES.length})`;

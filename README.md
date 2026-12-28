@@ -9,6 +9,7 @@
 - **Hộp nhạc ru & Âm thanh thư giãn 100% offline (Web Audio API):** Hộp nhạc ru ngủ, Mưa rơi nhẹ, Sóng biển êm.
 - **Hẹn giờ tự động tắt (Sleep Timer):** 5 / 10 / 15 / 30 phút, tự động nhỏ dần và tắt nhạc + giọng đọc.
 - **Chế độ Đèn Ngủ dịu mắt:** giảm ánh sáng xanh khi đọc truyện trong phòng tối.
+- **In truyện cho bố mẹ đọc cùng bé (Ctrl+P hoặc nút 🖨️ In):** in truyện ra giấy khổ A4/A5 để bố mẹ đọc cùng bé trên giấy, không cần nhìn màn hình. Bản in phỏng theo cách in của **Truyện Tranh Cổ Tích**: trang giấy trắng, ảnh minh họa tràn hết chiều ngang trang (mọi ảnh cùng tỉ lệ 16:9), chữ kể in ngay bên dưới bằng font **Andika** dành cho trẻ em, màu nâu đậm, chữ cái đầu lớn màu đỏ (drop cap). Có **3 kiểu in**: **1 trang A5/tờ** (in thẳng khổ A5 dọc), **2 trang A5/tờ** (cắt đôi tờ A4 ngang) và **gấp A4 thành sách A5 (booklet)** (in 2 mặt, lật cạnh ngắn, gấp đôi tờ A4). Bản in có trang bìa, đánh số trang `Trang 1/M` và lời chúc ngủ ngon ở cuối. Truyện chữ "mẹ đọc cho bé" (không ảnh, văn bản dài) được tự động chia thành các trang A5 vừa đọc mà không mất chữ.
 - **Đồng bộ tiến độ:** lưu danh sách truyện đã nghe & yêu thích vào `localStorage` (`ke-chuyen-truoc-khi-ngu-v1`) để đồng bộ với **Siêu App Bé Học**.
 
 ## Chạy thử trên máy tính
