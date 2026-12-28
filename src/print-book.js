@@ -2,21 +2,22 @@
 // - APP Ke Chuyen Theo Tranh (kể chuyện theo tranh)
 // - APP Ke Chuyen Truoc Khi Ngu (kể chuyện trước khi ngủ)
 //
-// Mục tiêu: in ra giấy khổ A4 để bố mẹ cùng bé đọc, không cần nhìn màn hình.
-// Mỗi tờ A4 ngang (297 × 210 mm) gồm 2 trang A5 (148 × 210 mm) đặt cạnh nhau,
-// đúng cỡ sách tranh để cầm đọc cùng bé. Hai kiểu in:
-//   - "spread" : 2 trang A5/tờ (mặc định — cắt đôi tờ A4 thành 2 trang A5)
-//   - "booklet": gấp A4 thành sách A5 (in 2 mặt, lật cạnh ngắn, gấp đôi tờ A4)
+// Mục tiêu: in ra giấy để bố mẹ cùng bé đọc, không cần nhìn màn hình.
+// Ba kiểu in:
+//   - "sheet"  : 1 tờ A4 ngang chứa CẢ TRUYỆN (bìa + các tranh + trang cuối)
+//                dạng trang truyện tranh, chữ kể in đè lên tranh — thuận tiện
+//                nhất: mỗi truyện chỉ một tờ A4.
+//   - "spread" : 2 trang A5 cạnh nhau trên 1 tờ A4 ngang (cắt đôi ra 2 tờ A5),
+//                mỗi trang A5 kiểu sách tranh: ảnh tràn ngang + chữ ở dưới.
+//   - "booklet": gấp A4 thành sách A5 (in 2 mặt, lật cạnh ngắn, gấp đôi tờ A4).
 //
 // Phong cách in tham khảo app "Truyện Tranh Cổ Tích":
-//   - trang giấy trắng, ảnh tràn hết chiều ngang trang (như sách tranh in thật)
-//   - chữ kể in trực tiếp trên trang bằng font Andika (thân thiện trẻ em),
-//     màu nâu đậm, chữ cái đầu lớn màu đỏ (drop cap)
-//   - không khung/ô màu nền để tiết kiệm mực
-//   - mọi ảnh (bìa + nội dung) cùng một tỉ lệ 16:9 cố định
+//   - font Andika (dành cho trẻ học đọc), chữ nâu đậm, chữ cái đầu đỏ (drop cap)
+//   - không nền/khung màu để tiết kiệm mực
+//   - mọi ảnh cùng một tỉ lệ 16:9
 //
 // API:
-//   const printBook = createPrintBook({ appName, appIcon, storyAdapter, ... });
+//   const printBook = createPrintBook({ appName, storyAdapter, ... });
 //   printBook.open(story)  -> mở bản xem trước bản in
 //   printBook.close()      -> đóng
 //   printBook.attachShortcut({ getStory, onNoStory }) -> bắt Ctrl+P / ⌘P
@@ -24,7 +25,7 @@
 // storyAdapter (do từng app truyền vào) cung cấp nội dung:
 //   pageCount(story)        -> number
 //   title(story)            -> string
-//   cover(story)            -> { subtitle?, meta?, description?, hint?, art?: {kind:'img',src,alt}|{kind:'svg',markup} }
+//   cover(story)            -> { kicker?, subtitle?, meta?, description?, hint?, art? }
 //   pageImage(story, i)     -> { kind:'img', src, alt } | { kind:'svg', markup } | null
 //   pageText(story, i)      -> string
 //   pageExtra(story, i)     -> { prompt?, vocab?[] } | null   (tùy chọn)
@@ -69,52 +70,54 @@ function makeArtBox(art) {
   return box;
 }
 
-function makeCoverNode(adapterTitle, cover) {
+/* ================== Dựng nội dung từng phần của truyện ================== */
+
+function makeCoverBody(item) {
+  const body = el('div', 'pb-cover-body');
+  body.appendChild(el('p', 'pb-cover-kicker', normalizeText(item.cover.kicker || 'Sách tranh cho bé')));
+  body.appendChild(el('h1', 'pb-cover-title', normalizeText(item.cover.title || item.title || '')));
+  if (item.cover.subtitle) body.appendChild(el('p', 'pb-cover-subtitle', normalizeText(item.cover.subtitle)));
+  if (item.cover.meta) body.appendChild(el('p', 'pb-cover-meta', normalizeText(item.cover.meta)));
+  if (item.cover.description) body.appendChild(el('p', 'pb-cover-desc', normalizeText(item.cover.description)));
+  if (item.cover.hint) body.appendChild(el('p', 'pb-cover-hint', normalizeText(item.cover.hint)));
+  return body;
+}
+
+function makeCoverNode(item) {
   const node = el('div', 'pb-cover');
-  if (cover.art) {
-    const art = makeArtBox(cover.art);
+  if (item.art) {
+    const art = makeArtBox(item.art);
     art.classList.add('pb-cover-art');
     node.appendChild(art);
   }
-  const body = el('div', 'pb-cover-body');
-  body.appendChild(el('p', 'pb-cover-kicker', normalizeText(cover.kicker || 'Sách tranh cho bé')));
-  body.appendChild(el('h1', 'pb-cover-title', normalizeText(cover.title || adapterTitle || '')));
-  if (cover.subtitle) body.appendChild(el('p', 'pb-cover-subtitle', normalizeText(cover.subtitle)));
-  if (cover.meta) body.appendChild(el('p', 'pb-cover-meta', normalizeText(cover.meta)));
-  if (cover.description) body.appendChild(el('p', 'pb-cover-desc', normalizeText(cover.description)));
-  if (cover.hint) body.appendChild(el('p', 'pb-cover-hint', normalizeText(cover.hint)));
-  node.appendChild(body);
+  node.appendChild(makeCoverBody(item));
   return node;
 }
 
-function makeContentNode(adapter, story, i) {
-  // Giống sách tranh in: ảnh tràn ngang trang ở trên, chữ kể in ngay bên dưới
-  // bằng font Andika, màu nâu đậm, chữ cái đầu to màu đỏ.
+function makeContentNode(item) {
+  // Trang A5 kiểu sách tranh: ảnh tràn ngang trang ở trên, chữ kể bên dưới.
   const node = el('div', 'pb-content');
-
-  const art = adapter.pageImage ? adapter.pageImage(story, i) : null;
-  if (art) {
-    const artBox = makeArtBox(art);
+  if (item.art) {
+    const artBox = makeArtBox(item.art);
     artBox.classList.add('pb-visual');
     node.appendChild(artBox);
+  } else {
+    node.classList.add('is-textonly');
   }
 
-  const text = adapter.pageText ? adapter.pageText(story, i) : '';
   const textBox = el('div', 'pb-text');
-  if (!art) node.classList.add('is-textonly');
-  textBox.appendChild(el('p', 'pb-text-p', normalizeText(text)));
+  textBox.appendChild(el('p', 'pb-text-p', normalizeText(item.text)));
   node.appendChild(textBox);
 
-  const extra = adapter.pageExtra ? adapter.pageExtra(story, i) : null;
-  if (extra) {
-    if (extra.prompt) {
+  if (item.extra) {
+    if (item.extra.prompt) {
       const promptBox = el('div', 'pb-promptbox');
-      promptBox.appendChild(el('p', 'pb-prompt', `💬 ${normalizeText(extra.prompt)}`));
+      promptBox.appendChild(el('p', 'pb-prompt', `💬 ${normalizeText(item.extra.prompt)}`));
       node.appendChild(promptBox);
     }
-    if (Array.isArray(extra.vocab) && extra.vocab.length) {
+    if (Array.isArray(item.extra.vocab) && item.extra.vocab.length) {
       const vocabRow = el('div', 'pb-vocabrow');
-      for (const word of extra.vocab) {
+      for (const word of item.extra.vocab) {
         vocabRow.appendChild(el('span', 'pb-vocabtag', normalizeText(`# ${word}`)));
       }
       node.appendChild(vocabRow);
@@ -123,19 +126,68 @@ function makeContentNode(adapter, story, i) {
   return node;
 }
 
-function makeClosingNode(appName, story, closing) {
-  if (!closing) return null;
+function makeClosingNode(item) {
   const node = el('div', 'pb-closing');
-  node.appendChild(el('p', 'pb-closing-kicker', normalizeText(`${appName} · ${story.title || ''}`)));
-  if (closing.heading) node.appendChild(el('h2', 'pb-closing-title', normalizeText(closing.heading)));
-  if (closing.prompt) node.appendChild(el('p', 'pb-closing-text', normalizeText(closing.prompt)));
-  if (closing.footer) node.appendChild(el('p', 'pb-goodnight', normalizeText(closing.footer)));
+  node.appendChild(el('p', 'pb-closing-kicker', normalizeText(`${item.appName} · ${item.title || ''}`)));
+  if (item.closing.heading) node.appendChild(el('h2', 'pb-closing-title', normalizeText(item.closing.heading)));
+  if (item.closing.prompt) node.appendChild(el('p', 'pb-closing-text', normalizeText(item.closing.prompt)));
+  if (item.closing.footer) node.appendChild(el('p', 'pb-goodnight', normalizeText(item.closing.footer)));
   return node;
+}
+
+/* ================== Trang A4 "cả truyện tranh" (chữ in đè tranh) ================== */
+
+function makePanelNode(item, cols) {
+  const panel = el('div', 'pb-panel');
+  panel.classList.add(`pb-panel--${item.kind}`);
+  panel.classList.add(`pb-cols-${cols}`);
+  if (item.kind === 'cover') {
+    if (item.art) {
+      const art = makeArtBox(item.art);
+      art.classList.add('pb-panel-art');
+      panel.appendChild(art);
+    }
+    const cap = el('div', 'pb-panel-cap pb-panel-cap--cover');
+    const body = makeCoverBody(item);
+    body.classList.add('pb-panel-cover-body');
+    cap.appendChild(body);
+    panel.appendChild(cap);
+    return panel;
+  }
+  if (item.kind === 'closing') {
+    const close = makeClosingNode(item);
+    close.classList.add('pb-panel-closing');
+    panel.appendChild(close);
+    return panel;
+  }
+  // Trang nội dung: ảnh làm nền, chữ kể in đè lên ảnh (chữ nâu + quầng kem).
+  if (item.art) {
+    const art = makeArtBox(item.art);
+    art.classList.add('pb-panel-art');
+    panel.appendChild(art);
+  }
+  const cap = el('div', 'pb-panel-cap');
+  cap.appendChild(el('p', 'pb-panel-text', normalizeText(item.text)));
+  if (item.extra) {
+    if (item.extra.prompt) {
+      cap.appendChild(el('p', 'pb-panel-prompt', `💬 ${normalizeText(item.extra.prompt)}`));
+    }
+    if (Array.isArray(item.extra.vocab) && item.extra.vocab.length) {
+      cap.appendChild(el('p', 'pb-panel-vocab', normalizeText(item.extra.vocab.map((w) => `# ${w}`).join('  ·  '))));
+    }
+  }
+  panel.appendChild(cap);
+  if (item.label) panel.appendChild(el('span', 'pb-panel-number', item.label));
+  return panel;
 }
 
 /* ================== Bố cục tờ in ================== */
 
-function computeSheetCounts(pageCount, mode) {
+function computeSheetCounts(items, mode) {
+  const pageCount = items.length;
+  if (mode === 'sheet') {
+    return { sheets: 1, faces: 1, blanks: 0, columns: pickColumns(items.length) };
+  }
   if (mode === 'booklet') {
     const pad = (4 - (pageCount % 4)) % 4;
     const total = pageCount + pad;
@@ -146,9 +198,30 @@ function computeSheetCounts(pageCount, mode) {
   return { sheets, faces: sheets, blanks: sheets * 2 - pageCount };
 }
 
+/** Chọn số cột để mỗi khung gần tỉ lệ 16:9 nhất (trên tờ A4 ngang 297×210). */
+function pickColumns(count) {
+  const usableW = 287;
+  const usableH = 198;
+  let best = 2;
+  let bestDiff = Infinity;
+  for (let cols = 1; cols <= Math.min(count, 4); cols += 1) {
+    const rows = Math.ceil(count / cols);
+    const ratio = (usableW / cols) / (usableH / rows);
+    const diff = Math.abs(ratio - 16 / 9);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = cols;
+    }
+  }
+  return best;
+}
+
 function layoutSheets(items, mode) {
   const pageCount = items.length;
   const out = [];
+  if (mode === 'sheet') {
+    return [{ face: null, sheet: 1, pages: items, columns: pickColumns(items.length) }];
+  }
   if (mode === 'booklet') {
     const pad = (4 - (pageCount % 4)) % 4;
     const total = pageCount + pad;
@@ -169,6 +242,12 @@ function layoutSheets(items, mode) {
   return out;
 }
 
+/** Chế độ 1 tờ A4 "cả truyện tranh" chỉ dùng khi mọi trang đều có ảnh và truyện ngắn. */
+function isSheetAvailable(items) {
+  if (items.length < 2 || items.length > 9) return false;
+  return items.filter((it) => it.kind === 'content').every((it) => Boolean(it.art));
+}
+
 export function createPrintBook(options) {
   const {
     appName,
@@ -178,7 +257,7 @@ export function createPrintBook(options) {
     infoEl,
     hintEl,
     modeEl,
-    defaultMode = 'spread',
+    defaultMode = 'sheet',
     variant = '',
     onBeforeOpen,
     onClose,
@@ -189,8 +268,9 @@ export function createPrintBook(options) {
   }
 
   const MODE_HINTS = {
-    spread: 'Chọn khổ A4 · hướng ngang (Landscape) · rồi cắt đôi tờ giấy thành 2 trang A5.',
-    booklet: 'In 2 mặt · lật cạnh ngắn (Flip on short edge) · rồi gấp đôi tờ A4 theo chiều dọc.',
+    sheet: 'Chọn khổ A4 · hướng ngang (Landscape) · mỗi truyện in gọn trong 1 tờ A4 (bìa + các tranh + trang cuối).',
+    spread: 'Chọn khổ A4 · hướng ngang (Landscape) · 2 trang A5 cạnh nhau trên 1 tờ A4, rồi cắt đôi thành 2 tờ A5.',
+    booklet: 'In 2 mặt · lật cạnh ngắn (Flip on short edge) · rồi gấp đôi tờ A4 thành sách A5.',
   };
 
   const state = {
@@ -199,24 +279,43 @@ export function createPrintBook(options) {
     mode: defaultMode,
     story: null,
     items: [],
+    sheetAvailable: false,
     sheetCounts: null,
   };
 
-  /** Dựng danh sách trang A5 theo thứ tự truyện (có bìa, nội dung, lời nhắn cuối). */
+  /** Dựng danh sách các phần của truyện: bìa, các trang nội dung, trang cuối. */
   function buildItems(story) {
     const items = [];
     const total = storyAdapter.pageCount(story);
+    const title = storyAdapter.title(story);
 
     const cover = storyAdapter.cover ? storyAdapter.cover(story) : null;
     if (cover) {
-      items.push({ node: makeCoverNode(storyAdapter.title(story), cover), label: '', index: -1 });
+      items.push({
+        kind: 'cover',
+        index: -1,
+        label: '',
+        title,
+        appName,
+        cover: { ...cover, title: cover.title || title },
+        art: cover.art || null,
+      });
     }
     for (let i = 0; i < total; i += 1) {
-      items.push({ node: makeContentNode(storyAdapter, story, i), label: '', index: i });
+      items.push({
+        kind: 'content',
+        index: i,
+        label: '',
+        title,
+        text: normalizeText(storyAdapter.pageText ? storyAdapter.pageText(story, i) : ''),
+        art: storyAdapter.pageImage ? storyAdapter.pageImage(story, i) : null,
+        extra: storyAdapter.pageExtra ? storyAdapter.pageExtra(story, i) : null,
+      });
     }
     const closing = storyAdapter.closing ? storyAdapter.closing(story) : null;
-    const closingNode = makeClosingNode(appName, story, closing);
-    if (closingNode) items.push({ node: closingNode, label: '', index: -1 });
+    if (closing) {
+      items.push({ kind: 'closing', index: -1, label: '', title, appName, closing });
+    }
 
     // Đánh số: chỉ các trang nội dung, dạng "Trang 1/M".
     const contentCount = items.filter((it) => it.index >= 0).length;
@@ -233,7 +332,12 @@ export function createPrintBook(options) {
   function makePageElement(item) {
     const pageEl = el('div', 'pb-page');
     pageEl.dataset.pageIndex = item.index >= 0 ? String(item.index) : '';
-    if (item.node) pageEl.appendChild(item.node);
+    pageEl.dataset.kind = item.kind;
+    let node;
+    if (item.kind === 'cover') node = makeCoverNode(item);
+    else if (item.kind === 'closing') node = makeClosingNode(item);
+    else node = makeContentNode(item);
+    pageEl.appendChild(node);
     if (item.label) pageEl.appendChild(el('span', 'pb-page-number', item.label));
     return pageEl;
   }
@@ -241,7 +345,10 @@ export function createPrintBook(options) {
   function infoText(story, items, mode) {
     const title = normalizeText(storyAdapter.title(story));
     const contentCount = items.filter((it) => it.index >= 0).length;
-    const counts = computeSheetCounts(items.length, mode);
+    const counts = computeSheetCounts(items, mode);
+    if (mode === 'sheet') {
+      return `${title} · ${contentCount} trang nội dung · CẢ TRUYỆN trên ${counts.sheets} tờ A4 (1 mặt) · chữ in trên tranh`;
+    }
     if (mode === 'booklet') {
       const padText = counts.blanks ? ` + ${counts.blanks} trang trắng bù` : '';
       return `${title} · ${contentCount} trang nội dung${padText} · ${counts.sheets} tờ A4 (${counts.faces} mặt in) · gấp A4 thành sách A5`;
@@ -249,13 +356,25 @@ export function createPrintBook(options) {
     return `${title} · ${contentCount} trang nội dung · ${counts.sheets} tờ A4 · 2 trang A5/tờ (A4 ngang, cắt đôi)`;
   }
 
+  function setModeAvailability(available) {
+    if (!modeEl) return;
+    const opt = modeEl.querySelector('option[value="sheet"]');
+    if (opt) {
+      opt.disabled = !available;
+      opt.textContent = available
+        ? '1 tờ A4 — cả truyện tranh (chữ trên tranh)'
+        : '1 tờ A4 — cả truyện tranh (chỉ cho truyện có ảnh ngắn)';
+    }
+  }
+
   function render() {
     if (!sheetsEl || !state.story) return;
     const items = state.items;
     const mode = state.mode;
-    const counts = computeSheetCounts(items.length, mode);
+    const counts = computeSheetCounts(items, mode);
     state.sheetCounts = counts;
     const layout = layoutSheets(items, mode);
+    const sheetAvailable = state.sheetAvailable;
 
     sheetsEl.innerHTML = '';
     for (const sheetDef of layout) {
@@ -267,9 +386,17 @@ export function createPrintBook(options) {
         badges.appendChild(el('span', 'pb-sheet-number', `Tờ ${sheetDef.sheet}/${counts.sheets}`));
         sheetEl.appendChild(badges);
       }
-      for (const item of sheetDef.pages) {
-        if (item) sheetEl.appendChild(makePageElement(item));
-        else sheetEl.appendChild(el('div', 'pb-page is-blank'));
+      if (mode === 'sheet') {
+        sheetEl.classList.add('pb-sheet--comic');
+        sheetEl.style.setProperty('--cols', String(sheetDef.columns));
+        for (const item of sheetDef.pages) {
+          sheetEl.appendChild(makePanelNode(item, sheetDef.columns));
+        }
+      } else {
+        for (const item of sheetDef.pages) {
+          if (item) sheetEl.appendChild(makePageElement(item));
+          else sheetEl.appendChild(el('div', 'pb-page is-blank'));
+        }
       }
       sheetsEl.appendChild(sheetEl);
     }
@@ -285,17 +412,19 @@ export function createPrintBook(options) {
       if (typeof onBeforeOpen === 'function') onBeforeOpen();
 
       state.story = story;
-      state.mode = defaultMode;
       state.items = buildItems(story);
+      state.sheetAvailable = isSheetAvailable(state.items);
+      state.mode = state.sheetAvailable
+        ? (defaultMode === 'sheet' || defaultMode === 'spread' || defaultMode === 'booklet' ? defaultMode : 'sheet')
+        : 'spread';
+      setModeAvailability(state.sheetAvailable);
 
       // Nạp sẵn ảnh để bản in không bị trắng trang.
       const imageNodes = [];
       for (const it of state.items) {
-        if (it.node && it.node.querySelectorAll) {
-          $$('img', it.node).forEach((img) => imageNodes.push(img));
-        }
+        if (it.art && it.art.kind === 'img' && it.art.src) imageNodes.push(it.art.src);
       }
-      await Promise.all(imageNodes.map((img) => preloadImage(img.src)));
+      await Promise.all(imageNodes.map(preloadImage));
 
       if (storyAdapter.afterOpen) storyAdapter.afterOpen(story, state.items);
       state.open = true;
@@ -303,7 +432,7 @@ export function createPrintBook(options) {
       printRoot.setAttribute('aria-hidden', 'false');
       document.body.classList.add('print-preview');
       document.body.classList.toggle('print-booklet', state.mode === 'booklet');
-      document.body.classList.remove('print-a5');
+      document.body.classList.toggle('print-comic', state.mode === 'sheet');
       render();
       const scroller = $('.pb-scroll', printRoot);
       if (scroller) scroller.scrollTop = 0;
@@ -321,17 +450,18 @@ export function createPrintBook(options) {
     state.items = [];
     state.sheetCounts = null;
     printRoot.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('print-preview', 'print-booklet', 'print-a5');
+    document.body.classList.remove('print-preview', 'print-booklet', 'print-comic');
     if (sheetsEl) sheetsEl.innerHTML = '';
     if (typeof onClose === 'function') onClose();
   }
 
   function setMode(mode) {
-    const next = mode === 'booklet' ? 'booklet' : 'spread';
+    let next = ['sheet', 'spread', 'booklet'].includes(mode) ? mode : 'spread';
+    if (next === 'sheet' && !state.sheetAvailable) next = 'spread';
     state.mode = next;
     if (modeEl) modeEl.value = next;
     document.body.classList.toggle('print-booklet', next === 'booklet');
-    document.body.classList.remove('print-a5');
+    document.body.classList.toggle('print-comic', next === 'sheet');
     if (state.open) {
       render();
       const scroller = printRoot ? $('.pb-scroll', printRoot) : null;
@@ -361,14 +491,14 @@ export function createPrintBook(options) {
   /**
    * Bắt Ctrl+P / ⌘P ở bất kỳ đâu trong app:
    * - Đang mở truyện -> mở bản xem trước bản in (không mở hộp in thô của trình duyệt).
-   * - Đang ở thư viện -> chặn in trang web, gọi onNoStory() để app báo người dùng mở truyện trước.
+   * - Đang ở thư viện -> chặn in trang web, gọi onNoStory() để app báo mở truyện trước.
    * - Đang mở bản xem trước -> để trình duyệt in bản xem trước như bình thường.
    */
   function attachShortcut({ getStory, onNoStory }) {
     document.addEventListener('keydown', (ev) => {
       if (!(ev.ctrlKey || ev.metaKey)) return;
       if (ev.key.toLowerCase() !== 'p') return;
-      if (state.open) return; // để trình duyệt mở hộp in với nội dung .pb-root
+      if (state.open) return;
       ev.preventDefault();
       const story = typeof getStory === 'function' ? getStory() : null;
       if (!story) {

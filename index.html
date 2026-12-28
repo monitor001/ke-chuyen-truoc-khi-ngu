@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="stylesheet" href="./styles.css?v=9" />
-  <link rel="stylesheet" href="./print-book.css?v=2" />
+  <link rel="stylesheet" href="./print-book.css?v=3" />
 </head>
 <body>
   <!-- Bầu trời sao lung linh -->
@@ -225,7 +225,8 @@
         <label class="pb-mode">
           <span>Kiểu in</span>
           <select id="printMode" class="pb-mode-select" aria-label="Kiểu in">
-            <option value="spread" selected>2 trang A5/tờ — 1 tờ A4 ngang, cắt đôi</option>
+            <option value="sheet" selected>1 tờ A4 — cả truyện tranh (chữ trên tranh)</option>
+            <option value="spread">2 trang A5/tờ — 1 tờ A4 ngang, cắt đôi</option>
             <option value="booklet">Gấp A4 thành sách A5 (booklet)</option>
           </select>
         </label>
@@ -242,6 +243,6 @@
     </div>
   </div>
 
-<script type="module" src="./src/app.js?v=9"></script>
+<script type="module" src="./src/app.js?v=10"></script>
 </body>
 </html>

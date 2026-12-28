@@ -2,7 +2,7 @@ import { BEDTIME_STORIES } from './stories.js';
 import { renderStoryIllustration } from './illustrations.js?v=1';
 import { MOM_STORIES } from './mom-stories.js';
 import { audioEngine } from './audio.js';
-import { createPrintBook } from './print-book.js?v=2';
+import { createPrintBook } from './print-book.js?v=3';
 
 const STORAGE_KEY = 'ke-chuyen-truoc-khi-ngu-v1';
 // Danh sách "mẹ đọc cho bé" lấy từ kho truyện dài; rà soát nội dung trước khi
@@ -801,7 +801,7 @@ const printBook = createPrintBook({
   infoEl: $('#printInfo'),
   hintEl: $('#printHint'),
   modeEl: $('#printMode'),
-  defaultMode: 'spread',
+  defaultMode: 'sheet',
   variant: 'bedtime',
   onBeforeOpen() {
     clearAutoPlayTimer();
